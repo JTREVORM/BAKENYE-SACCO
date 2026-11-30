@@ -243,7 +243,7 @@ function Check({
         name={name}
         defaultChecked={defaultChecked}
         onChange={(e) => onChange?.(e.target.checked)}
-        className="text-primary focus:ring-primary border-outline mt-0.5 h-5 w-5 shrink-0 rounded"
+        className="text-primary focus:ring-primary border-control-border mt-0.5 h-5 w-5 shrink-0 rounded"
       />
       <span className="min-w-0">
         <span className="text-body-md text-on-surface block font-semibold">{label}</span>

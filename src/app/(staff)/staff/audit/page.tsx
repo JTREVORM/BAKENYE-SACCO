@@ -123,7 +123,7 @@ async function Log({ sp }: { sp: { q?: string; module?: string; page?: string } 
                   {r.actor_name ?? 'System'}
                   {r.actor_role ? ` · ${roleLabel(r.actor_role)}` : ''}
                 </p>
-                <p className="text-label-md font-label-md text-on-surface-variant/70 normal-case">
+                <p className="text-label-md font-label-md text-on-surface-variant normal-case">
                   {formatDateTime(r.created_at)}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">

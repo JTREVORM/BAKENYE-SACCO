@@ -12,7 +12,10 @@
 .dashboard :global([data-hero] p:last-of-type) { font-size: 16px; max-width: 560px; color: #e2eafa; margin-top: 16px; }
 .content { display: flex; flex-direction: column; gap: 20px; padding-bottom: 12px; }
 .accountHeader { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 82px; padding: 14px 32px; border-bottom: 1px solid #e5ebf4; }
-.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #637896; }
+/* Was 11px at #637896 — 4.32:1, under the 4.5:1 floor, and a tracked
+ * uppercase eyebrow above the title besides. It is now the page's supporting
+ * line at a readable size and a passing colour (5.68:1). */
+.eyebrow { font-size: 12px; font-weight: 500; color: #5a6782; }
 .accountTitle { font-size: 20px; font-weight: 700; margin-top: 2px; }
 .profile { display: flex; align-items: center; gap: 12px; max-width: 430px; font-size: 14px; }
 .profile > :last-child { flex-shrink: 0; }

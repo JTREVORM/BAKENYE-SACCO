@@ -134,7 +134,7 @@ function CategoryDialog({ kind, category, label }: { kind: Kind; category?: Cate
             <label className="flex items-center gap-3">
               <input type="hidden" name="is_active" value="false" />
               <input type="checkbox" name="is_active" value="true" defaultChecked={category.is_active !== false}
-                className="h-5 w-5 rounded border-outline text-primary focus:ring-primary" />
+                className="h-5 w-5 rounded border-control-border text-primary focus:ring-primary" />
               <span className="text-body-md text-on-surface">Offered on forms (untick to retire)</span>
             </label>
           ) : null}

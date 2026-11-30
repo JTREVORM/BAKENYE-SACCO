@@ -39,7 +39,7 @@ export default async function ApplyPage() {
     .maybeSingle();
 
   return (
-    <MemberShell title="Loan Application" backHref="/loans" unreadCount={unread}>
+    <MemberShell titleAsHeading title="Loan Application" backHref="/loans" unreadCount={unread}>
       <div className="py-4">
         {blocking ? (
           <div className="flex flex-col gap-4 py-6">

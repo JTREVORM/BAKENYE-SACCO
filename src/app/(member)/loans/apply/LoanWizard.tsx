@@ -302,7 +302,7 @@ export function LoanWizard({
           aria-label="Application progress"
         >
           <div
-            className="bg-primary h-full rounded-full transition-all duration-300"
+            className="bg-primary h-full rounded-full transition-[width] duration-slow ease-standard"
             style={{ width: `${((step + 1) / STEP_TITLES.length) * 100}%` }}
           />
         </div>
@@ -344,7 +344,7 @@ export function LoanWizard({
                   />
                   <div
                     className={clsx(
-                      'bg-surface-container-lowest shadow-card flex items-start gap-4 rounded-xl border-2 p-5 transition-all hover:shadow-lg',
+                      'bg-surface-container-lowest shadow-card flex items-start gap-4 rounded-xl border-2 p-5 transition-[background-color,border-color,box-shadow] duration-fast hover:shadow-card-hover',
                       checked ? 'border-primary bg-primary-fixed' : 'border-transparent',
                     )}
                   >

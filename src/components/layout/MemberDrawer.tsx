@@ -104,7 +104,7 @@ export function MemberDrawer({ unreadCount = 0, homeActive = false }: { unreadCo
                 <br />
                 {nameBottom}
               </span>
-              <span className="text-secondary-fixed-dim mt-0.5 block text-[10.5px] font-medium italic leading-snug">
+              <span className="text-secondary-fixed-dim mt-0.5 block text-[11px] font-medium italic leading-snug">
                 {brand.motto}
               </span>
             </span>
@@ -130,7 +130,7 @@ export function MemberDrawer({ unreadCount = 0, homeActive = false }: { unreadCo
               <DrawerLink key={item.href} {...item} active={isActive(item.href)} />
             ))}
 
-            <p className="text-label-sm px-3 pb-1.5 pt-5 uppercase tracking-wider text-white/40">
+            <p className="text-label-sm px-3 pb-1.5 pt-5 uppercase tracking-wider text-white/70">
               More
             </p>
 
@@ -223,7 +223,7 @@ function DrawerLink({
       />
       <span className="flex-1 truncate">{label}</span>
       {badge > 0 ? (
-        <span className="bg-error text-on-error flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold">
+        <span className="bg-error text-on-error flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold">
           {badge > 99 ? '99+' : badge}
         </span>
       ) : null}

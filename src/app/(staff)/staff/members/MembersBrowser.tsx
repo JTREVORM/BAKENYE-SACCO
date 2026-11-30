@@ -177,7 +177,7 @@ export function MembersBrowser({
                       <p className="text-label-md font-label-md text-on-surface-variant tabular truncate normal-case">
                         {m.member_no} · {formatPhone(m.phone)}
                       </p>
-                      <p className="text-label-md font-label-md text-on-surface-variant/80 truncate normal-case">
+                      <p className="text-label-md font-label-md text-on-surface-variant truncate normal-case">
                         Joined {formatDate(m.joined_on)}
                       </p>
                     </div>

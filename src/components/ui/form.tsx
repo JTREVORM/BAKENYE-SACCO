@@ -1,11 +1,45 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { clsx } from '@/lib/clsx';
 import { groupDigits, ungroupDigits } from '@/lib/money';
 import { Icon } from './primitives';
 import type { IconName } from '@/lib/icons';
+
+/* ---------------------------------------------------------------------------
+ * Field description context
+ *
+ * `Field` renders its hint and its error with ids — `{htmlFor}-hint` and
+ * `{htmlFor}-error` — so that a control can point at them. Almost nothing did.
+ * `Input` pointed at `-error` and only when `invalid`; `Textarea`, `Select` and
+ * `MoneyInput` pointed at neither. Nothing anywhere pointed at `-hint`, so the
+ * sentence under a field — often the only place the expected format is stated —
+ * was never announced. Across the product that is 111 hints and 124 errors on
+ * 223 `Field`s.
+ *
+ * It was done correctly by hand in exactly one place, the sign-in form, which
+ * is how we know the pattern was understood and simply never lifted into the
+ * primitive. So lift it: `Field` publishes the ids it rendered, and every
+ * control reads them. No call site changes, and the association now exists
+ * whether or not the caller remembered it.
+ *
+ * `describedBy` is the composed value; a control merges it with any
+ * `aria-describedby` its caller passed rather than overwriting it. Each control
+ * destructures that prop out of its rest spread — left in `rest`, the trailing
+ * `{...rest}` would put the caller's value back over the merged one and quietly
+ * drop the Field's ids on exactly the forms that had bothered to set their own.
+ * ------------------------------------------------------------------------- */
+type FieldDescription = { describedBy?: string; invalid: boolean };
+
+const FieldContext = createContext<FieldDescription | null>(null);
+
+/** Merge the Field's description ids with whatever the caller passed. */
+function useDescribedBy(own: string | undefined): { describedBy?: string; invalid?: boolean } {
+  const field = useContext(FieldContext);
+  const ids = [field?.describedBy, own].filter(Boolean).join(' ');
+  return { describedBy: ids || undefined, invalid: field?.invalid || undefined };
+}
 
 /* ---------------------------------------------------------------------------
  * Button
@@ -184,7 +218,18 @@ export function Field({
   children: React.ReactNode;
   className?: string;
 }) {
+  // Only an id that was actually rendered may be referenced: pointing
+  // aria-describedby at a missing id is worse than pointing at nothing.
+  const describedBy = htmlFor
+    ? error
+      ? `${htmlFor}-error`
+      : hint
+        ? `${htmlFor}-hint`
+        : undefined
+    : undefined;
+
   return (
+    <FieldContext.Provider value={{ describedBy, invalid: !!error }}>
     <div className={clsx('flex flex-col gap-1.5', className)}>
       <label
         htmlFor={htmlFor}
@@ -238,6 +283,7 @@ export function Field({
         </p>
       ) : null}
     </div>
+    </FieldContext.Provider>
   );
 }
 
@@ -250,9 +296,16 @@ export function Field({
  * outline to recolour. It is the one place the brand navy appears on a form
  * control, so it is unmistakable which field has the keyboard.
  */
+/* `placeholder:text-on-surface-variant` is at full strength deliberately. It
+ * was `/70`, which composites #5a6782 toward the field's own background and
+ * lands at 2.83:1 — under the 4.5:1 WCAG 1.4.3 floor, on every input in the
+ * product. A placeholder is text and gets no exemption. At full strength the
+ * same token measures 5.06:1 on `surface-container` and is still visibly
+ * lighter than `on-surface` (17.7:1), which is the distinction the opacity was
+ * reaching for. */
 const CONTROL_BASE =
   'w-full bg-surface-container rounded-full px-5 shadow-neu-inset ' +
-  'text-body-lg font-body-lg text-on-surface placeholder:text-on-surface-variant/70 ' +
+  'text-body-lg font-body-lg text-on-surface placeholder:text-on-surface-variant ' +
   'outline-none border-0 transition-[box-shadow,background-color] ' +
   'focus:ring-2 focus:ring-primary/40 ' +
   'disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-neu-inset-sm';
@@ -269,12 +322,14 @@ const CONTROL_INVALID = 'ring-2 ring-error/60 focus:ring-error/70';
 export function Input({
   invalid,
   className,
+  'aria-describedby': callerDescribedBy,
   ...rest
 }: React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }) {
+  const described = useDescribedBy(callerDescribedBy);
   return (
     <input
-      aria-describedby={invalid && rest.id ? `${rest.id}-error` : undefined}
-      aria-invalid={invalid || undefined}
+      {...described.describedBy ? { 'aria-describedby': described.describedBy } : null}
+      aria-invalid={invalid || described.invalid || undefined}
       className={clsx(
         CONTROL_BASE,
         CONTROL_HEIGHT,
@@ -289,11 +344,14 @@ export function Input({
 export function Textarea({
   invalid,
   className,
+  'aria-describedby': callerDescribedBy,
   ...rest
 }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }) {
+  const described = useDescribedBy(callerDescribedBy);
   return (
     <textarea
-      aria-invalid={invalid || undefined}
+      {...described.describedBy ? { 'aria-describedby': described.describedBy } : null}
+      aria-invalid={invalid || described.invalid || undefined}
       rows={3}
       className={clsx(
         CONTROL_BASE,
@@ -312,11 +370,14 @@ export function Select({
   invalid,
   className,
   children,
+  'aria-describedby': callerDescribedBy,
   ...rest
 }: React.SelectHTMLAttributes<HTMLSelectElement> & { invalid?: boolean }) {
+  const described = useDescribedBy(callerDescribedBy);
   return (
     <select
-      aria-invalid={invalid || undefined}
+      {...described.describedBy ? { 'aria-describedby': described.describedBy } : null}
+      aria-invalid={invalid || described.invalid || undefined}
       className={clsx(
         CONTROL_BASE,
         CONTROL_HEIGHT,
@@ -350,6 +411,7 @@ export function MoneyInput({
   onValueChange,
   invalid,
   className,
+  'aria-describedby': callerDescribedBy,
   ...rest
 }: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'defaultValue'> & {
   name: string;
@@ -358,6 +420,7 @@ export function MoneyInput({
   onValueChange?: (value: number | null) => void;
   invalid?: boolean;
 }) {
+  const described = useDescribedBy(callerDescribedBy);
   const [display, setDisplay] = useState(() =>
     defaultValue != null && defaultValue !== '' ? groupDigits(String(defaultValue)) : '',
   );
@@ -386,7 +449,8 @@ export function MoneyInput({
         // system suggested carries cents.
         inputMode="decimal"
         autoComplete="off"
-        aria-invalid={invalid || undefined}
+        {...described.describedBy ? { 'aria-describedby': described.describedBy } : null}
+        aria-invalid={invalid || described.invalid || undefined}
         value={display}
         onChange={(e) => {
           const next = groupDigits(e.target.value);
@@ -515,66 +579,3 @@ export function StickyActions({
   return <div className={clsx('sticky-actions z-30 flex gap-3', className)}>{children}</div>;
 }
 
-/* ---------------------------------------------------------------------------
- * Radio card — the loan-type and repayment-period pickers in the Stitch wizard.
- * ------------------------------------------------------------------------- */
-export function RadioCard({
-  name,
-  value,
-  checked,
-  onChange,
-  title,
-  description,
-  meta,
-  icon,
-}: {
-  name: string;
-  value: string;
-  checked: boolean;
-  onChange: (value: string) => void;
-  title: string;
-  description?: string;
-  meta?: React.ReactNode;
-  icon?: IconName;
-}) {
-  return (
-    <label
-      className={clsx(
-        // Chosen reads as pressed in, unchosen as standing proud — the state is
-        // legible from the shape alone, before the radio dot is even seen.
-        'flex cursor-pointer items-start gap-3 rounded-2xl p-4 transition-[box-shadow,background-color]',
-        checked
-          ? 'bg-primary-fixed shadow-neu-inset ring-2 ring-primary/40'
-          : 'bg-surface shadow-neu hover:shadow-card-hover',
-      )}
-    >
-      <input
-        type="radio"
-        name={name}
-        value={value}
-        checked={checked}
-        onChange={() => onChange(value)}
-        className="text-primary focus:ring-primary mt-0.5 h-5 w-5 shrink-0 border-outline"
-      />
-      {icon ? (
-        <span
-          className={clsx(
-            'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
-            checked ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant',
-          )}
-        >
-          <Icon name={icon} size={20} />
-        </span>
-      ) : null}
-      <span className="min-w-0 flex-1">
-        <span className="text-button-text font-button-text text-on-surface block">{title}</span>
-        {description ? (
-          <span className="text-body-md font-body-md text-on-surface-variant mt-0.5 block">
-            {description}
-          </span>
-        ) : null}
-        {meta ? <span className="mt-2 block">{meta}</span> : null}
-      </span>
-    </label>
-  );
-}

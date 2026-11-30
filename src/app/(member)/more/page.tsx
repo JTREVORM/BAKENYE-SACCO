@@ -29,7 +29,7 @@ export default async function MorePage() {
   ]);
 
   return (
-    <MemberShell unreadCount={unread}>
+    <MemberShell titleAsHeading title="More" unreadCount={unread}>
       <div className="flex flex-col gap-6 py-4">
         {/* Profile summary */}
         <Link
@@ -44,7 +44,7 @@ export default async function MorePage() {
             <p className="text-label-md font-label-md text-on-surface-variant tabular truncate normal-case">
               {user.memberNo}
             </p>
-            <p className="text-label-md font-label-md text-on-surface-variant/80 truncate normal-case">
+            <p className="text-label-md font-label-md text-on-surface-variant truncate normal-case">
               Total equity <Money value={m?.total_equity} />
             </p>
           </div>
@@ -64,7 +64,7 @@ export default async function MorePage() {
               </span>
               <span className="text-body-md font-body-md text-on-surface flex-1">{item.label}</span>
               {item.href === '/notifications' && unread > 0 ? (
-                <span className="bg-error text-on-error flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold">
+                <span className="bg-error text-on-error flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold">
                   {unread > 99 ? '99+' : unread}
                 </span>
               ) : null}

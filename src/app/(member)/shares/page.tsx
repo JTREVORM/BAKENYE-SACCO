@@ -98,9 +98,9 @@ export default async function SharesPage() {
               <Icon name="add_circle" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-body-lg font-body-lg text-on-surface font-semibold">
+              <h2 className="text-body-lg font-body-lg text-on-surface font-semibold">
                 Buy more shares
-              </h3>
+              </h2>
               <p className="text-body-md font-body-md text-on-surface-variant">
                 Grow your stake in the SACCO
               </p>

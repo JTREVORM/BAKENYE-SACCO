@@ -77,20 +77,23 @@ export function Sidebar({
                 className={clsx(
                   'group relative flex min-h-[46px] items-center gap-3 overflow-hidden rounded-xl text-button-text transition-colors duration-150',
                   tight ? 'justify-center px-0' : 'px-3.5',
+                  // The active item used to be marked by a 3px gold bar down
+                  // its left edge. A bar down one side of a rounded box is a
+                  // shape we do not use anywhere else, and the reason it was
+                  // there — that the translucent pill washes out in bright
+                  // sunlight on a phone — is a real one, so the fix is to make
+                  // the pill itself survive the sunlight rather than to prop it
+                  // up with a second marker.
+                  //
+                  // The tint is now twice as strong and carries a full hairline
+                  // ring instead of a top-edge highlight, so the active item is
+                  // a closed shape at any brightness. The gold stays where it
+                  // was already doing the work: on the icon.
                   active
-                    ? 'bg-white/[0.14] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                    ? 'bg-white/[0.16] text-white ring-1 ring-inset ring-white/25'
                     : 'text-white/65 hover:bg-white/[0.07] hover:text-white',
                 )}
               >
-                {/* The gold rail marker: legible even where the translucent
-                  active pill washes out in bright sunlight. */}
-                <span
-                  aria-hidden="true"
-                  className={clsx(
-                    'bg-gold-gradient absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full transition-opacity',
-                    active ? 'opacity-100' : 'opacity-0',
-                  )}
-                />
                 <Icon
                   name={item.icon}
                   size={21}
@@ -244,7 +247,7 @@ function BrandLockup({ onClose, collapsed = false }: { onClose?: () => void; col
             <br />
             {nameBottom}
           </span>
-          <span className="text-secondary-fixed-dim mt-0.5 block text-[10.5px] font-medium italic leading-snug">
+          <span className="text-secondary-fixed-dim mt-0.5 block text-[11px] font-medium italic leading-snug">
             {brand.motto}
           </span>
         </span>
@@ -295,7 +298,7 @@ function SidebarFooter({ collapsed = false }: { collapsed?: boolean }) {
             className="h-full w-full rounded-full object-contain"
           />
         </span>
-        <p className="min-w-0 flex-1 text-[11.5px] font-semibold leading-snug text-secondary-fixed">
+        <p className="min-w-0 flex-1 text-[12px] font-semibold leading-snug text-secondary-fixed">
           Stronger Members
           <br />
           Brighter Futures

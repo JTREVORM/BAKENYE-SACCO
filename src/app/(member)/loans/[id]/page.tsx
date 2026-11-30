@@ -22,7 +22,7 @@ export default async function MemberLoanPage({ params }: { params: Promise<{ id:
   const canRepay = isOwn && ['active', 'disbursed', 'defaulted'].includes(data.loan.status);
 
   return (
-    <MemberShell title={data.loan.loan_no} backHref="/loans" unreadCount={unread}>
+    <MemberShell titleAsHeading title={data.loan.loan_no} backHref="/loans" unreadCount={unread}>
       <LoanDetail
         data={data}
         transactionBasePath="/transactions"

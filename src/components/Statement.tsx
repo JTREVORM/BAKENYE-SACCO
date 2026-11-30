@@ -110,7 +110,7 @@ export function Statement({
                       <p className="text-label-md font-label-md text-on-surface-variant normal-case">
                         {formatDate(r.occurred_on)}
                       </p>
-                      <p className="text-label-md font-label-md text-on-surface-variant/70 tabular normal-case">
+                      <p className="text-label-md font-label-md text-on-surface-variant tabular normal-case">
                         {r.reference}
                       </p>
                     </div>
@@ -206,7 +206,7 @@ export function Statement({
         reported separately.
       </p>
       {footer ? (
-        <p className="text-label-md font-label-md text-on-surface-variant/70 -mt-4 text-center normal-case">{footer}</p>
+        <p className="text-label-md font-label-md text-on-surface-variant -mt-4 text-center normal-case">{footer}</p>
       ) : null}
 
       <StatementActions

@@ -89,7 +89,7 @@ export default function PreviewPage() {
                     value={FIXTURE_MEMBERS[0].share_value}
                     className="text-headline-lg-mobile font-headline-lg-mobile text-on-surface mt-1 block"
                   />
-                  <p className="text-label-md font-label-md text-on-surface-variant/80 mt-0.5 normal-case">
+                  <p className="text-label-md font-label-md text-on-surface-variant mt-0.5 normal-case">
                     10 shares
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default function PreviewPage() {
                     value={FIXTURE_MEMBERS[0].loan_balance}
                     className="text-headline-lg-mobile font-headline-lg-mobile text-error mt-1 block"
                   />
-                  <p className="text-label-md font-label-md text-on-surface-variant/80 mt-0.5 normal-case">
+                  <p className="text-label-md font-label-md text-on-surface-variant mt-0.5 normal-case">
                     1 active loan
                   </p>
                 </div>

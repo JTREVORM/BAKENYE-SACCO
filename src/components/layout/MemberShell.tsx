@@ -18,6 +18,7 @@ import { clsx } from '@/lib/clsx';
 export function MemberShell({
   children,
   title,
+  titleAsHeading,
   backHref,
   unreadCount = 0,
   headerAction,
@@ -28,6 +29,8 @@ export function MemberShell({
 }: {
   children: React.ReactNode;
   title?: string;
+  /** See `TopAppBar`. */
+  titleAsHeading?: boolean;
   backHref?: string;
   unreadCount?: number;
   headerAction?: React.ReactNode;
@@ -44,6 +47,7 @@ export function MemberShell({
         {desktopHeader ? <div className="hidden md:block">{desktopHeader}</div> : null}
         <TopAppBar
           title={title}
+          titleAsHeading={titleAsHeading}
           backHref={backHref}
           unreadCount={unreadCount}
           action={headerAction}

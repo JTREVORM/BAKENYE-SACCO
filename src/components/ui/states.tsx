@@ -17,6 +17,7 @@ export function EmptyState({
   action,
   className,
   compact = false,
+  headingLevel = 2,
 }: {
   icon?: IconName;
   title: string;
@@ -24,7 +25,15 @@ export function EmptyState({
   action?: React.ReactNode;
   className?: string;
   compact?: boolean;
+  /**
+   * The heading level this state's title occupies. Defaults to 2 for the same
+   * reason `Panel` does: an empty state is usually the whole content of its
+   * page section, and a hard-coded `h3` under a `PageTitle`'s `h1` left a hole
+   * in the outline. Pass 3 where it genuinely sits inside a titled panel.
+   */
+  headingLevel?: 2 | 3 | 4;
 }) {
+  const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   return (
     <div
       className={clsx(
@@ -42,7 +51,7 @@ export function EmptyState({
           <Icon name={icon} size={26} />
         </span>
       </div>
-      <h3 className="text-title-md text-on-surface">{title}</h3>
+      <Heading className="text-title-md text-on-surface">{title}</Heading>
       {description ? (
         <p className="mt-1.5 max-w-sm text-body-md font-body-md text-on-surface-variant">
           {description}
@@ -63,12 +72,16 @@ export function ErrorState({
   description = 'Please check your connection and try again.',
   action,
   className,
+  headingLevel = 2,
 }: {
   title?: string;
   description?: string;
   action?: React.ReactNode;
   className?: string;
+  /** See `EmptyState`. */
+  headingLevel?: 2 | 3 | 4;
 }) {
+  const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   return (
     <div
       role="alert"
@@ -80,7 +93,7 @@ export function ErrorState({
       <div className="bg-error-container text-on-error-container mb-4 flex h-14 w-14 items-center justify-center rounded-full">
         <Icon name="cloud_off" size={26} />
       </div>
-      <h3 className="text-title-md text-on-surface">{title}</h3>
+      <Heading className="text-title-md text-on-surface">{title}</Heading>
       <p className="mt-1.5 max-w-sm text-body-md font-body-md text-on-surface-variant">
         {description}
       </p>

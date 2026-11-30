@@ -285,7 +285,7 @@ function BrandAssurances({ className }: { className?: string }) {
           <p className="text-[11px] font-bold leading-tight text-white sm:text-[12px] lg:text-[13px]">
             {f.title}
           </p>
-          <p className="text-[10px] leading-snug text-white/75 lg:text-[11px]">{f.detail}</p>
+          <p className="text-[11px] leading-snug text-white/75 lg:text-[11px]">{f.detail}</p>
         </li>
       ))}
     </ul>

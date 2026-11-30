@@ -223,7 +223,7 @@ async function IncomeLedger({ from, to }: { from: string; to: string }) {
               <div className="min-w-0">
                 <p className="text-body-md font-body-md text-on-surface truncate font-semibold">{r.income_categories?.name ?? 'Income'}</p>
                 <p className="text-body-md font-body-md text-on-surface-variant break-words">{r.description}</p>
-                <p className="text-label-md font-label-md text-on-surface-variant/70 mt-1 normal-case">
+                <p className="text-label-md font-label-md text-on-surface-variant mt-1 normal-case">
                   {formatDate(r.received_on)} · {PAYMENT_METHOD_LABELS[r.method]}
                   {r.members ? ` · ${r.members.full_name} (${r.members.member_no})` : ''}
                 </p>
@@ -308,7 +308,7 @@ async function ExpenseLedger({
                 <div className="min-w-0">
                   <p className="text-body-md font-body-md text-on-surface break-words font-semibold">{expenseCategoryLabel(r.expense_categories?.name ?? 'Expense', r.custom_expense)}</p>
                   <p className="text-body-md font-body-md text-on-surface-variant break-words">{r.description}</p>
-                  <p className="text-label-md font-label-md text-on-surface-variant/70 mt-1 normal-case">
+                  <p className="text-label-md font-label-md text-on-surface-variant mt-1 normal-case">
                     {r.payment_no ? `${r.payment_no} · ` : ''}
                     {formatDate(r.spent_on)} · {PAYMENT_METHOD_LABELS[r.method]}
                     {r.app_users ? ` · submitted by ${r.app_users.full_name}` : ''}

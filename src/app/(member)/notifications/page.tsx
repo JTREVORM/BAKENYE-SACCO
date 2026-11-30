@@ -66,7 +66,7 @@ export default async function NotificationsPage() {
                     <span className="text-body-md font-body-md text-on-surface-variant mt-0.5 block">
                       {n.body}
                     </span>
-                    <span className="text-label-md font-label-md text-on-surface-variant/70 mt-1 block normal-case">
+                    <span className="text-label-md font-label-md text-on-surface-variant mt-1 block normal-case">
                       {formatAgo(n.created_at)}
                     </span>
                   </span>

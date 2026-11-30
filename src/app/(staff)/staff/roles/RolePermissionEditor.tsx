@@ -118,7 +118,7 @@ export function RolePermissionEditor({
                         checked={on}
                         disabled={disabled}
                         onChange={(e) => toggle(p.key, e.target.checked)}
-                        className="text-primary focus:ring-primary border-outline mt-0.5 h-5 w-5 shrink-0 rounded disabled:opacity-60"
+                        className="text-primary focus:ring-primary border-control-border mt-0.5 h-5 w-5 shrink-0 rounded disabled:opacity-60"
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-1.5">

@@ -94,7 +94,7 @@ export function CollectSearch({
                     <p className="text-label-md font-label-md text-on-surface-variant tabular truncate normal-case">
                       {m.member_no} · {formatPhone(m.phone)}
                     </p>
-                    <p className="text-label-md font-label-md text-on-surface-variant/80 truncate normal-case">
+                    <p className="text-label-md font-label-md text-on-surface-variant truncate normal-case">
                       {formatUGX(m.savings_balance)} in savings
                       {m.last_saved_on ? ` · last saved ${formatDate(m.last_saved_on)}` : ''}
                     </p>

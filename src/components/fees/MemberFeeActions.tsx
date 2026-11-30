@@ -149,7 +149,7 @@ function PayDialog({
                       return n;
                     })
                   }
-                  className="text-primary focus:ring-primary border-outline h-5 w-5 rounded"
+                  className="text-primary focus:ring-primary border-control-border h-5 w-5 rounded"
                 />
                 <span className="text-body-md text-on-surface flex-1 font-semibold">{c.fee_name}</span>
                 <span className="tabular text-body-md font-semibold">{formatUGX(c.amount)}</span>

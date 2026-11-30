@@ -57,15 +57,20 @@ export function TransactionRow({
       </div>
 
       <div className="min-w-0 flex-1">
-        <h4 className={clsx('text-body-md font-body-md text-on-surface font-semibold', !detailed && 'truncate')}>
+        {/* A `p`, not a heading. This is the type label on one row of a
+            ledger; as an `h4` it put twenty identical "Monthly Savings"
+            headings into the page outline, under an `h1` with nothing in
+            between, and gave a screen-reader user a heading list that was
+            all noise. The row's own structure carries the meaning. */}
+        <p className={clsx('text-body-md font-body-md text-on-surface font-semibold', !detailed && 'truncate')}>
           {txn.expense_category_label ?? TXN_LABELS[txn.type]}
-        </h4>
+        </p>
         <p className={clsx('text-label-md font-label-md text-on-surface-variant normal-case', !detailed && 'truncate')}>
           {showMember && txn.member_name ? `${txn.member_name} · ` : ''}
           {formatRelativeDay(txn.created_at)}
         </p>
         {detailed && txn.description ? <p className="mt-1 break-words text-body-md text-on-surface-variant">{txn.description}</p> : null}
-        <p className={clsx('text-label-md font-label-md text-on-surface-variant/70 tabular normal-case', detailed ? 'break-all' : 'truncate')}>
+        <p className={clsx('text-label-md font-label-md text-on-surface-variant tabular normal-case', detailed ? 'break-all' : 'truncate')}>
           {txn.reference}
         </p>
       </div>

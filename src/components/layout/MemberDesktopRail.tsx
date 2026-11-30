@@ -59,7 +59,7 @@ export function MemberDesktopRail({ unreadCount = 0, homeActive = false }: { unr
             <br />
             {nameBottom}
           </span>
-          <span className="text-secondary-fixed-dim mt-0.5 block text-[10.5px] font-medium italic leading-snug">
+          <span className="text-secondary-fixed-dim mt-0.5 block text-[11px] font-medium italic leading-snug">
             {brand.motto}
           </span>
         </span>
@@ -76,7 +76,7 @@ export function MemberDesktopRail({ unreadCount = 0, homeActive = false }: { unr
             <RailLink key={item.href} {...item} active={isActive(item.href)} />
           ))}
 
-          <p className="px-3 pb-1.5 pt-5 text-label-sm uppercase tracking-wider text-white/40">
+          <p className="px-3 pb-1.5 pt-5 text-label-sm uppercase tracking-wider text-white/70">
             More
           </p>
 
@@ -150,7 +150,7 @@ function RailLink({
       />
       <span className="flex-1 truncate">{label}</span>
       {badge > 0 ? (
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-[10px] font-bold text-on-error">
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-[11px] font-bold text-on-error">
           {badge > 99 ? '99+' : badge}
         </span>
       ) : null}

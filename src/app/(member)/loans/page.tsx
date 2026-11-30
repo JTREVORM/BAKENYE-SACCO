@@ -45,7 +45,7 @@ export default async function LoansPage() {
     <MemberShell unreadCount={unread}>
       <div className="space-y-6 py-6">
         <div>
-          <h2 className="text-headline-lg font-headline-lg text-on-surface">My Loans</h2>
+          <h1 className="text-headline-lg font-headline-lg text-on-surface">My Loans</h1>
           <p className="text-body-md font-body-md text-on-surface-variant mt-1">
             Manage your active loans and track repayments.
           </p>
@@ -151,7 +151,13 @@ function ActiveLoanCard({ loan, productName }: { loan: LoanBalanceRow; productNa
             'text-label-md font-label-md flex shrink-0 items-center gap-1 rounded border px-2 py-1 shadow-sm',
             overdue
               ? 'bg-error-container text-on-error-container border-error'
-              : 'bg-tertiary-container text-on-tertiary-container border-tertiary',
+              // `on-tertiary-container` is designed to sit on the pale
+              // `tertiary-fixed` tint, where it measures 6.76:1. On the
+              // saturated `tertiary-container` it was dark green on mid green
+              // at 2.05:1 — the worst contrast in the product. The red branch
+              // above already pairs a dark ink with a pale container; this is
+              // now the same construction.
+              : 'bg-tertiary-fixed text-on-tertiary-container border-tertiary',
           )}
         >
           <span

@@ -136,7 +136,7 @@ export function AccountFormButton({
 
             <label className="flex items-start gap-3 rounded-2xl bg-surface-container-low p-3.5 shadow-neu-inset-sm">
               <input type="checkbox" name="is_default" defaultChecked={account?.is_default ?? false}
-                className="mt-0.5 h-5 w-5 rounded border-outline text-primary focus:ring-primary" />
+                className="mt-0.5 h-5 w-5 rounded border-control-border text-primary focus:ring-primary" />
               <span className="text-body-md text-on-surface">
                 <span className="font-semibold">Default {ACCOUNT_TYPE_META[type].noun}</span>
                 <span className="block text-label-md font-normal text-on-surface-variant">

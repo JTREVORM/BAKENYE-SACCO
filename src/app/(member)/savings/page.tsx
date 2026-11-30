@@ -116,9 +116,9 @@ export default async function SavingsPage() {
 
         {/* Month by month. */}
         <section>
-          <h3 className="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">
+          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">
             Savings by Month
-          </h3>
+          </h2>
           {saved.length === 0 ? (
             <div className="bg-surface-container-lowest border-surface-container-high rounded-xl border">
               <EmptyState

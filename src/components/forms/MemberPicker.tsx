@@ -105,7 +105,7 @@ export function MemberPicker({
             <p className="text-label-md font-label-md text-on-surface-variant tabular truncate normal-case">
               {selected.member_no} · {formatPhone(selected.phone)}
             </p>
-            <p className="text-label-md font-label-md text-on-surface-variant/80 truncate normal-case">
+            <p className="text-label-md font-label-md text-on-surface-variant truncate normal-case">
               Savings <Money value={selected.savings_balance} /> · Shares{' '}
               <Money value={selected.share_value} />
             </p>
@@ -142,6 +142,7 @@ export function MemberPicker({
           onChange={(e) => search(e.target.value)}
           onFocus={() => query.trim().length >= 2 && setOpen(true)}
           placeholder="Search Member ID or Name"
+          aria-label="Search member by ID or name"
           autoComplete="off"
           className="pl-12"
           invalid={!!error}

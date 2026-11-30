@@ -69,6 +69,79 @@ disproved — see *Checked and found not to be defects* at the end of this file.
 
 ---
 
+## Phase 2 resolution log — 2026-11-30
+
+What Phase 2 actually changed, and what it deliberately did not. Nothing here was closed on
+inspection alone; each was re-measured against the running application afterwards.
+
+### Resolved
+
+| ID | Fix | Where |
+| --- | --- | --- |
+| UI-001 | `Field` publishes its hint and error ids through React context; `Input`, `Textarea`, `Select` and `MoneyInput` read them and set `aria-describedby` and `aria-invalid` themselves | `ui/form.tsx` |
+| UI-002 | The selected loan-term chip pairs `on-tertiary-container` with `tertiary-fixed` (6.76:1) instead of `tertiary-container` (2.05:1) | `(member)/loans/page.tsx` |
+| UI-003 | New `control-border` token `#78849d` — 3.76:1 on `surface`, 3.35:1 on `background` — applied to **11** checkbox and radio sites, not the 3 Phase 1 found | `tailwind.config.ts` + 7 files |
+| UI-004 | Reduced motion now pins transforms and keeps colour, shadow and opacity transitioning at 100ms, instead of deleting every transition in the product | `globals.css` |
+| UI-005 | The disclosure chevron takes `on-surface-variant` (5.68:1) in place of `outline` (2.94:1) | `ui/primitives.tsx` |
+| UI-007 | The member profile page adopts `Panel`; both the local `Card` and the unused exported one are gone | `(member)/profile/page.tsx`, `ui/primitives.tsx` |
+| UI-008 | `SignedMoney`, `SectionHeader`, `DetailRow`, `Toolbar`, `RadioCard` deleted — 164 lines | `ui/primitives.tsx`, `ui/form.tsx` |
+| UI-009 | `darkMode: 'class'` removed, with the reasoning recorded where it stood | `tailwind.config.ts` |
+| UI-010 | The header comment no longer claims an `accent` token; it names the `secondary*` ramp and states the opacity rule | `tailwind.config.ts` |
+| UI-011 | The gold top bar is gone from the recovery card, and its six raw hexes are tokens | `auth/RecoverySupport.tsx` |
+| UI-012 | The member-register notice takes a full hairline and a leading icon in place of the left bar and its raw hex | `staff/reports/members/page.tsx` |
+| UI-015 | Both `transition-all` declarations name their properties and use the new duration tokens | `LoanWizard.tsx` |
+| UI-018 | `CONTROL_BASE` carries `placeholder:text-on-surface-variant` at full strength, and the opacity modifier is gone from **18** further text sites. Three white-on-navy values below the floor (`/40`, `/45`) were also raised | `ui/form.tsx` + 15 files |
+| UI-020 | `Panel`, `EmptyState` and `ErrorState` take `headingLevel`, defaulting to 2. A ledger row's type label is a `p`, not an `h4` | `ui/primitives.tsx`, `ui/states.tsx`, `member/TransactionRow.tsx` |
+| UI-021 | The brand in the top bar is a `p`; the page's `h1` is the page's own | `layout/TopAppBar.tsx` |
+| UI-026 | The staff global search gains an `sr-only` label; the member picker gains an `aria-label` | `layout/StaffShell.tsx`, `forms/MemberPicker.tsx` |
+| UI-029 | The sidebar's gold rail bar is gone. The active item is now a stronger tint with a full inset ring, so it survives the sunlight the bar was added for | `layout/Sidebar.tsx` |
+
+### Resolved, and larger than Phase 1 recorded
+
+| ID | What Phase 1 said | What Phase 2 found |
+| --- | --- | --- |
+| UI-003 | 3 checkbox sites | **11**. Phase 1's grep pattern missed eight |
+| UI-027 | "52 rendered font sizes" | Ten sites below the 11px floor were raised (10px and 10.5px badges and straplines). **The arbitrary-value sweep is not finished** — see below |
+
+### Deliberately not done
+
+| ID | Why |
+| --- | --- |
+| **UI-006** | **Escalated to MAJOR-02.** Phase 1 recorded "~20 raw hexes in `AuthShell`". The real figure is **57 in `login.module.css` alone**, 21 more in `AuthShell`. That is not a token swap; it is the glassmorphic sign-in scene's entire visual language, and whether the signed-out experience keeps a separate language is a decision for the client, not a refactor. The small, self-contained part — `RecoverySupport` — was done (UI-011) |
+| UI-014 | Phase 4. A CSS-only mitigation was attempted and **reverted** — see below |
+| UI-016 | Container-queries plugin: adopt-or-drop is a decision, not a defect |
+| UI-017, UI-023, UI-024, UI-025, UI-030 | Phase 3 — information architecture and flows |
+| UI-013 | CSS-module renaming touches `StaffShell`'s imports for no user-visible gain; better folded into Phase 3's shell work |
+| UI-019 | **Re-measure before acting.** Both checkboxes sit inside a `<label>` that wraps the whole row, so the activation target is the row, not the 20px box. Phase 1's probe measured the `input` element only. The contrast half (UI-003) was real and is fixed; the target-size half may be a false positive |
+| UI-022 | The brief forbids altering component validation. Mirroring the server's `min`/`max` client-side is a validation change and needs its own authorization |
+| UI-028 | The login scene again — folded into MAJOR-02 |
+| UI-031 | Authorization logic; needs approval |
+| MAJOR-01 | Deferred by instruction to a financial-correctness workstream. **No display-only rounding was added**, as instructed |
+
+### Reverted during verification
+
+A CSS-only mitigation for UI-014 — holding `.material-symbols-outlined` to a 1em box with
+`overflow: hidden` so a leaked glyph name could not overlap its neighbours — was implemented, then
+**backed out after measurement**. A glyph's line box is about 1.1em tall, so the rule turned every
+icon in the product into a clipping container. A pixel comparison confirmed no ink was lost, but
+the repository's own responsive audit fell from **45/45 to 9/45** on 110 icon spans. Permanently
+reddening the project's quality signal to mitigate a rare third-party failure is a bad trade, and
+the real fix (self-hosting the subset) belongs to Phase 4.
+
+What was kept from that attempt is `flex-shrink: 0` on the icon class, which fixed a real defect
+found on the way: icons used as flex children were being compressed below their own width in tight
+rows — 16px glyphs squeezed into 14px on the membership-fees tiles.
+
+### New in Phase 2
+
+| ID | Severity | Issue |
+| --- | --- | --- |
+| **MAJOR-02** | **MAJOR** | The signed-out experience is a second visual language, not merely untokenised: 78 raw hex values across `login.module.css` and `AuthShell.tsx`, built on glassmorphism, zero-offset glows and fluid `clamp()` type that the application interior uses nowhere. Re-tokenising it means deciding whether that language stays. **Needs a decision before Phase 3.** |
+| UI-032 | MINOR | Icons were compressed below their own width as flex children in tight rows. **Fixed** in Phase 2 (`flex-shrink: 0`) |
+| UI-033 | MINOR | Ten text sites rendered below the 11px floor, including notification count badges at 10px. **Fixed** in Phase 2 |
+
+---
+
 ## MAJOR
 
 ### MAJOR-01 — Sub-shilling amounts are stored and displayed in a currency with no subunit

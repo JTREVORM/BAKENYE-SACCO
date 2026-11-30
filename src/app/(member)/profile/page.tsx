@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { requireMember } from '@/lib/auth';
 import { getMemberFinancials, getUnreadCount } from '@/lib/queries';
 import { MemberShell } from '@/components/layout/MemberShell';
-import { Icon, Avatar, Money } from '@/components/ui/primitives';
+import { Icon, Avatar, Money, Panel } from '@/components/ui/primitives';
 import { MemberStatusBadge } from '@/components/ui/status';
 import { SignOutButton } from '@/components/SignOutButton';
 import { ChangePasswordForm } from '@/components/auth/ChangePasswordForm';
@@ -85,7 +85,7 @@ export default async function ProfilePage() {
           <Stat label="Loan" value={m.loan_balance} tone={Number(m.loan_balance) > 0 ? 'error' : 'neutral'} />
         </section>
 
-        <Card title="Membership">
+        <Panel padded={false} title="Membership">
           <Item icon="badge" label="Member number" value={m.member_no} mono />
           <Item icon="event" label="Membership date" value={formatDate(m.joined_on)} />
           <Item icon="verified_user" label="Status" value={<MemberStatusBadge status={m.status} />} />
@@ -101,9 +101,9 @@ export default async function ProfilePage() {
             label="Monthly savings"
             value="Open — save any amount, any time"
           />
-        </Card>
+        </Panel>
 
-        <Card title="Personal information">
+        <Panel padded={false} title="Personal information">
           <Item icon="person" label="Full name" value={m.full_name} />
           <Item icon="phone" label="Phone number" value={formatPhone(m.phone)} mono />
           <Item icon="mail" label="Email" value={m.email ?? 'Not recorded'} />
@@ -111,9 +111,9 @@ export default async function ProfilePage() {
           <Item icon="cake" label="Date of birth" value={m.date_of_birth ? formatDate(m.date_of_birth) : 'Not recorded'} />
           <Item icon="work" label="Occupation" value={m.occupation ?? 'Not recorded'} />
           <Item icon="location_on" label="Address" value={m.address ?? 'Not recorded'} />
-        </Card>
+        </Panel>
 
-        <Card title="Next of kin">
+        <Panel padded={false} title="Next of kin">
           {m.next_of_kin_name ? (
             <>
               <Item icon="handshake" label="Name" value={m.next_of_kin_name} />
@@ -123,7 +123,7 @@ export default async function ProfilePage() {
           ) : (
             <p className="text-body-md text-on-surface-variant px-4 py-3">No next of kin is recorded.</p>
           )}
-        </Card>
+        </Panel>
 
         <section className="bg-surface-container-lowest border-surface-container-high shadow-card overflow-hidden rounded-xl border">
           <div className="border-surface-container-high bg-surface-container-low/50 border-b px-4 py-3">
@@ -167,16 +167,6 @@ function Stat({ label, value, tone = 'neutral' }: { label: string; value: unknow
   );
 }
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="bg-surface-container-lowest border-surface-container-high shadow-card overflow-hidden rounded-xl border">
-      <div className="border-surface-container-high bg-surface-container-low/50 border-b px-4 py-3">
-        <h2 className="text-button-text font-button-text text-on-surface">{title}</h2>
-      </div>
-      <dl className="divide-surface-container-high divide-y">{children}</dl>
-    </section>
-  );
-}
 
 function Item({
   icon,

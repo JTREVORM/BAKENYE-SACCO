@@ -23,7 +23,7 @@ export default async function RepayPage({
 
   if (!loan) {
     return (
-      <MemberShell title="Repay Loan" backHref="/loans" unreadCount={unread}>
+      <MemberShell titleAsHeading title="Repay Loan" backHref="/loans" unreadCount={unread}>
         <EmptyState
           icon="payments"
           title="No loan to repay"
@@ -36,7 +36,7 @@ export default async function RepayPage({
   const overdue = toNumber(loan.overdue_amount);
 
   return (
-    <MemberShell title="Repay Loan" backHref={`/loans/${loan.loan_id}`} unreadCount={unread}>
+    <MemberShell titleAsHeading title="Repay Loan" backHref={`/loans/${loan.loan_id}`} unreadCount={unread}>
       <PaymentGuide
         title="Repay Your Loan"
         subtitle={`Payment towards loan ${loan.loan_no}.`}

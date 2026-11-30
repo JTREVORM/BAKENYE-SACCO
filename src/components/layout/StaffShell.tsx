@@ -122,7 +122,7 @@ export function StaffShell({
               >
                 <Icon name="notifications" size={22} filled={false} />
                 {unreadCount > 0 ? (
-                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[10px] font-bold text-on-error ring-2 ring-surface">
+                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[11px] font-bold text-on-error ring-2 ring-surface">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 ) : null}
@@ -298,13 +298,18 @@ function GlobalSearch() {
         className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"
         filled={false}
       />
+      {/* The placeholder is not an accessible name: it disappears on the first
+          keystroke and some screen readers never announce it. */}
+      <label htmlFor="staff-global-search" className="sr-only">
+        Search members by name, ID, or phone
+      </label>
       <input
         id="staff-global-search"
         type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search members by name, ID, or phone…"
-        className="h-12 w-full rounded-full border-0 bg-surface-container py-2 pl-12 pr-4 text-body-md text-on-surface shadow-neu-inset-sm outline-none transition-shadow placeholder:text-on-surface-variant/80 focus:ring-2 focus:ring-primary/40"
+        className="h-12 w-full rounded-full border-0 bg-surface-container py-2 pl-12 pr-4 text-body-md text-on-surface shadow-neu-inset-sm outline-none transition-shadow placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/40"
       />
     </form>
   );

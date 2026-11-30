@@ -170,7 +170,7 @@ export default async function GuaranteesPage() {
                       value={g.guaranteed_amount}
                       className="text-body-lg font-body-lg text-on-surface font-bold"
                     />
-                    <p className="text-label-md font-label-md text-on-surface-variant/70 mt-1 normal-case">
+                    <p className="text-label-md font-label-md text-on-surface-variant mt-1 normal-case">
                       of {formatUGX(g.principal)}
                     </p>
                   </div>

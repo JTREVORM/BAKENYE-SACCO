@@ -144,9 +144,15 @@ export default async function MemberRegisterPage({
         </label>
         <button className={pageLinkClass} type="submit">Apply filter</button>
       </form>
-      <div className="mb-4 rounded-xl border-l-4 border-[#bf9644] bg-surface-container-low p-4 text-body-md text-on-surface">
+      {/* A full hairline and a leading icon, not a bar down one side: the bar
+          is a shape this product uses nowhere else, and it carried a raw hex
+          that matched no token. */}
+      <div className="mb-4 flex items-start gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-4 text-body-md text-on-surface">
+        <Icon name="info" size={20} className="mt-0.5 shrink-0 text-primary" />
+        <div className="min-w-0">
         <p className="font-semibold">{rangeLabel} · Page {page} of {pageCount}</p>
         <p className="mt-1">This view and its printout contain only this page. Totals cover every member in the selected status filter. Download the full CSV for the complete filtered register.</p>
+        </div>
       </div>
 
       {rows.length === 0 ? (

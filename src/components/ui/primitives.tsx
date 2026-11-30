@@ -42,68 +42,7 @@ export function Money({
   return <span className={clsx('tabular', className)}>{formatUGX(value, { sign, cents })}</span>;
 }
 
-/**
- * A signed amount that colours itself: green in, red out.
- *
- * The colour is doing real work here, so it is never applied to a figure whose
- * direction we do not actually know — pass an explicit `direction` rather than
- * inferring one from a formatting flag.
- */
-export function SignedMoney({
-  value,
-  direction,
-  className,
-}: {
-  value: unknown;
-  direction: 'in' | 'out';
-  className?: string;
-}) {
-  return (
-    <span
-      className={clsx(
-        'tabular font-semibold',
-        direction === 'in' ? 'text-tertiary' : 'text-error',
-        className,
-      )}
-    >
-      {direction === 'in' ? '+' : '−'} {formatUGX(value)}
-    </span>
-  );
-}
 
-/* ---------------------------------------------------------------------------
- * Card — the standard surface.
- *
- * Moulded out of the page rather than drawn on it: no border, and the paired
- * light/dark shadow does the separating. A border on top of that shadow draws
- * the same edge twice and flattens the card back into a box.
- * ------------------------------------------------------------------------- */
-export function Card({
-  children,
-  className,
-  as: As = 'div',
-  padded = true,
-  interactive = false,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  as?: 'div' | 'section' | 'article' | 'li';
-  padded?: boolean;
-  interactive?: boolean;
-}) {
-  return (
-    <As
-      className={clsx(
-        'rounded-2xl bg-surface shadow-neu',
-        padded && 'p-5',
-        interactive && 'card-interactive',
-        className,
-      )}
-    >
-      {children}
-    </As>
-  );
-}
 
 /**
  * Card with a titled header rule — the default container for a named block
@@ -119,6 +58,7 @@ export function Panel({
   bodyClassName,
   padded = true,
   id,
+  headingLevel = 2,
 }: {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -130,7 +70,21 @@ export function Panel({
   padded?: boolean;
   /** Anchor target, for in-page jump navigation such as the settings screen. */
   id?: string;
+  /**
+   * The heading level this panel's title occupies.
+   *
+   * It used to be a hard-coded `h3`, while `PageTitle` renders the `h1` and
+   * nothing in the system rendered an `h2` at all — so every page built from a
+   * PageTitle and a Panel, which is most of them, emitted h1 then h3 and left a
+   * hole in its outline. 26 of 76 routes did exactly that, and
+   * `/staff/transactions` managed h1 straight to h4.
+   *
+   * A panel is a top-level section of its page, so 2 is the right default.
+   * A panel genuinely nested inside another section passes 3.
+   */
+  headingLevel?: 2 | 3 | 4;
 }) {
+  const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   return (
     <section
       id={id}
@@ -144,7 +98,7 @@ export function Panel({
             </span>
           ) : null}
           <div className="min-w-0">
-            <h3 className="text-title-md text-on-surface leading-tight">{title}</h3>
+            <Heading className="text-title-md text-on-surface leading-tight">{title}</Heading>
             {subtitle ? (
               <p className="text-label-md text-on-surface-variant font-normal leading-snug">
                 {subtitle}
@@ -238,7 +192,11 @@ export function KpiCard({
           <Icon
             name="chevron_right"
             size={18}
-            className="shrink-0 text-outline transition-colors group-hover:text-primary"
+            // `text-outline` measured 2.94:1 here, under the 3:1 floor WCAG
+            // 1.4.11 sets for a meaningful icon. This chevron is the only thing
+            // saying the row opens, and on a touch screen there is no hover to
+            // reveal it, so it has to carry its own weight at rest.
+            className="shrink-0 text-on-surface-variant transition-colors group-hover:text-primary"
           />
         ) : null}
       </div>
@@ -569,32 +527,6 @@ export function Avatar({
   );
 }
 
-/* ---------------------------------------------------------------------------
- * Section header — "Recent Transactions" + "View All".
- * ------------------------------------------------------------------------- */
-export function SectionHeader({
-  title,
-  action,
-  className,
-  subtitle,
-}: {
-  title: string;
-  action?: React.ReactNode;
-  className?: string;
-  subtitle?: string;
-}) {
-  return (
-    <div className={clsx('mb-4 flex items-end justify-between gap-3', className)}>
-      <div className="min-w-0">
-        <h3 className="text-title-md text-on-surface">{title}</h3>
-        {subtitle ? (
-          <p className="mt-0.5 text-label-md font-normal text-on-surface-variant">{subtitle}</p>
-        ) : null}
-      </div>
-      {action}
-    </div>
-  );
-}
 
 /** The "View all →" affordance, so it looks identical everywhere. */
 export function ViewAllLink({ href, children = 'View all' }: { href: string; children?: string }) {
@@ -711,32 +643,6 @@ export function PageTitle({
   );
 }
 
-/* ---------------------------------------------------------------------------
- * Definition row — the "label / value" pattern in profile and review screens.
- * ------------------------------------------------------------------------- */
-export function DetailRow({
-  label,
-  value,
-  className,
-}: {
-  label: string;
-  value: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={clsx(
-        'flex items-start justify-between gap-4 border-b border-outline-variant/70 py-2.5 last:border-0',
-        className,
-      )}
-    >
-      <dt className="shrink-0 text-body-md font-body-md text-on-surface-variant">{label}</dt>
-      <dd className="min-w-0 text-right text-body-md font-semibold text-on-surface">
-        {value ?? '—'}
-      </dd>
-    </div>
-  );
-}
 
 /* ---------------------------------------------------------------------------
  * Quick action tile
@@ -890,24 +796,3 @@ export function DataTable({
   );
 }
 
-/* ---------------------------------------------------------------------------
- * Toolbar — the search + filters + action row above a table.
- * ------------------------------------------------------------------------- */
-export function Toolbar({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={clsx(
-        'mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-surface p-3 shadow-neu',
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}

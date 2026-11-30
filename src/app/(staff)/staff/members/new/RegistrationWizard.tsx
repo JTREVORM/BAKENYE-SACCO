@@ -269,7 +269,7 @@ export function RegistrationWizard({
               {phoneClash && canOverridePhone ? (
                 <div className="bg-warning-container/40 flex flex-col gap-3 rounded-2xl p-4">
                   <label className="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" checked={v.allow_shared_phone} onChange={(e) => set('allow_shared_phone', e.target.checked)} className="text-primary focus:ring-primary border-outline mt-0.5 h-5 w-5 shrink-0 rounded" />
+                    <input type="checkbox" checked={v.allow_shared_phone} onChange={(e) => set('allow_shared_phone', e.target.checked)} className="text-primary focus:ring-primary border-control-border mt-0.5 h-5 w-5 shrink-0 rounded" />
                     <span className="text-body-md text-on-surface">
                       <strong>Allow two members to share this number.</strong> Only where SACCO policy allows it -
                       for example a spouse without a phone. The override and its reason are recorded.
@@ -366,7 +366,7 @@ export function RegistrationWizard({
                                 return n;
                               })
                             }
-                            className="text-primary focus:ring-primary border-outline h-5 w-5 shrink-0 rounded disabled:opacity-70"
+                            className="text-primary focus:ring-primary border-control-border h-5 w-5 shrink-0 rounded disabled:opacity-70"
                           />
                           <span className="min-w-0 flex-1">
                             <span className="text-body-lg text-on-surface block font-semibold">{f.name}</span>
@@ -707,7 +707,7 @@ function ChoiceCard({
           checked={checked}
           disabled={disabled}
           onChange={onSelect}
-          className="text-primary focus:ring-primary border-outline h-5 w-5"
+          className="text-primary focus:ring-primary border-control-border h-5 w-5"
         />
       </span>
       <span className="text-body-lg text-on-surface font-semibold">{title}</span>

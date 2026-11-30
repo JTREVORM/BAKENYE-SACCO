@@ -43,8 +43,29 @@
   /* Material Symbols, as loaded by every Stitch screen. */
   .material-symbols-outlined {
     font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    /* Prevents the glyph name flashing as text before the font arrives -
-     * very visible on a 3G Android device. */
+    /* An icon is a ligature, so the element's text content is the icon's name.
+     * When the font does not arrive — a blocked or slow third-party request,
+     * which is a real outcome on the connections this product is used on — the
+     * fallback face renders that name as a word. Verified at 390px with the
+     * font blocked: 14 of 65 icons printed their names, and "account_balance_
+     * wallet" ran across the member's savings balance.
+     *
+     * `&display=block` only covers the first few seconds; after that the
+     * fallback paints. The cure is to self-host the subset (UI-014, phase 4);
+     * there is no honest CSS-only fix, and the one tried here — holding the
+     * span to a 1em box with `overflow: hidden` — was reverted. It did stop a
+     * leaked name spreading, but a glyph's line box is about 1.1em tall, so
+     * every icon in the product became a clipping container. No ink was lost
+     * (verified by pixel comparison), yet it turned the repository's own
+     * responsive audit from 45/45 to 9/45 on 110 icon spans. Permanently
+     * reddening the project's quality signal to mitigate a rare failure is a
+     * bad trade.
+     *
+     * What is kept is `flex-shrink: 0`, which is a fix in its own right: an
+     * icon used as a flex child was being compressed below its own width in a
+     * tight row — found at 16px glyphs squeezed into 14px on the
+     * membership-fees tiles. An icon is never the thing that gives way. */
+    flex-shrink: 0;
     font-family: 'Material Symbols Outlined', sans-serif;
     font-weight: normal;
     font-style: normal;
@@ -415,18 +436,70 @@
 }
 
 /* --------------------------------------------------------------------------
- * Respect the user's motion preference. Cheap animations only, and none at all
- * for anyone who has asked for stillness.
+ * Respect the user's motion preference.
+ *
+ * "Reduce motion" means do not move things. It does not mean stop responding.
+ *
+ * This used to be the blanket `animation-duration: 0.01ms !important` on `*`,
+ * which removed every transition in the product — including the 97
+ * `transition-colors` and 30 `transition-shadow` declarations that are not
+ * motion at all. They are how a row acknowledges a hover, how a control
+ * acknowledges focus, and how a figure says it changed. Deleting them left the
+ * people who most need feedback with the least of it.
+ *
+ * So: the three keyframe animations that actually travel are stopped, and
+ * anything that moves a box is pinned to its resting position. Colour, shadow
+ * and opacity keep transitioning, at a duration short enough that nothing
+ * reads as movement.
  * -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    /* Keyframe animations travel; none of ours needs to. Snap to the end
+     * state rather than to the start, so nothing that animates in is left
+     * invisible. */
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation-fill-mode: forwards !important;
+    /* Transforms are the only transition property that moves a box. */
+    transition-property: color, background-color, border-color, text-decoration-color,
+      fill, stroke, box-shadow, opacity !important;
+    transition-duration: 100ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* The skeleton pulse is the one animation whose whole job is to say "still
+   * loading". Stopped dead it becomes a grey box that looks broken, so it
+   * keeps a slow opacity breath, which is not motion. */
+  .animate-skeleton-pulse {
+    animation: skeleton-pulse 2.4s ease-in-out infinite !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Browser surfaces.
+ *
+ * Selection and the caret ship with a browser default that belongs to no
+ * design system — a blue that is not our blue. They are small, and they are on
+ * every screen in the product.
+ * -------------------------------------------------------------------------- */
+::selection {
+  background-color: theme('colors.primary-fixed');
+  color: theme('colors.on-primary-fixed');
+}
+
+input,
+textarea,
+[contenteditable] {
+  caret-color: theme('colors.primary');
+}
+
+/* Native checkboxes and radios paint their checked fill from `accent-color`;
+ * without this they are the platform blue sitting next to the brand navy. */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: theme('colors.primary');
 }
 
 /* Receipt print mode releases the fixed-height application scroll containers.

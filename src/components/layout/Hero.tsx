@@ -104,16 +104,22 @@ export function BrandHero({
 }) {
   return (
     <HeroShell artwork="landscape" priority aside={figures}>
-      <p className="text-secondary-fixed-dim text-label-md font-semibold uppercase tracking-[0.16em]">
-        {eyebrow}
-      </p>
-      <h1 className="mt-2 text-[26px] font-bold uppercase leading-[1.12] tracking-tight text-white md:text-[36px]">
+      {/* The tracked-uppercase eyebrow that used to float above this heading is
+          gone. It was a decorative device — a tiny label propping up a heading
+          that does not need propping — but what it said was not decorative, so
+          it has moved down to the line that already carries this screen's
+          supporting detail. Nothing is lost; a label is. */}
+      <h1 className="text-[26px] font-bold uppercase leading-[1.12] tracking-tight text-white md:text-[36px]">
         {nameTop}
         <br />
         {nameBottom}
       </h1>
       <GoldRule className="mt-4" />
-      <p className="text-body-lg mt-4 max-w-md text-white/80">{description}</p>
+      <p className="text-body-lg mt-4 max-w-md text-white/80">
+        <span className="text-secondary-fixed-dim font-semibold">{eyebrow}</span>
+        <span className="text-white/50"> · </span>
+        {description}
+      </p>
     </HeroShell>
   );
 }
@@ -149,7 +155,7 @@ export function HeroFigures({
             <Icon
               name="chevron_right"
               size={18}
-              className="shrink-0 text-white/45 transition-colors group-hover:text-white"
+              className="shrink-0 text-white/70 transition-colors group-hover:text-white"
             />
           </Link>
         </div>
@@ -197,13 +203,22 @@ export function WelcomeHero({
         ) : null
       }
     >
-      <p className="text-secondary-fixed-dim text-label-md font-semibold uppercase tracking-[0.16em]">
+      {/* The page now names itself in its own heading, and the greeting has
+          moved to the line below.
+
+          This was an eyebrow — "Cashier Dashboard" in tracked uppercase —
+          sitting above "Welcome back, Moses". The greeting is warm and it is
+          not a page title: a clerk who runs six different dashboards, or a
+          screen-reader user listing headings, learned nothing about where they
+          were from the only `h1` on the screen. Swapping the two keeps every
+          word and puts the one that identifies the page where a page title
+          belongs. */}
+      <h1 className="text-[26px] font-bold leading-[1.15] tracking-tight text-white md:text-[36px]">
         {roleName} Dashboard
-      </p>
-      <h1 className="mt-2 text-[26px] font-bold leading-[1.15] tracking-tight text-white md:text-[36px]">
-        Welcome back, {first}
       </h1>
       <p className="text-body-lg mt-2 text-white/80">
+        Welcome back, {first}
+        <span className="text-white/50"> · </span>
         {today} <span className="text-white/50">·</span> {subtitle}
       </p>
       <GoldRule className="mt-4" />
@@ -231,10 +246,10 @@ export function MemberHero({
 
   return (
     <HeroShell artwork="community" priority>
-      <p className="text-secondary-fixed-dim text-label-md font-semibold uppercase tracking-[0.16em]">
-        Member Dashboard
-      </p>
-      <h1 className="mt-2 text-[24px] font-bold leading-[1.15] tracking-tight text-white md:text-[32px]">
+      {/* Same change as the staff hero above: the heading names the screen,
+          the greeting keeps its warmth on the line below, and the tracked
+          uppercase label is gone. */}
+      <h1 className="text-[24px] font-bold leading-[1.15] tracking-tight text-white md:text-[32px]">
         Welcome, {first}
       </h1>
       <div className="mt-3 flex flex-wrap items-center gap-2.5">

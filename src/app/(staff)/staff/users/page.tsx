@@ -150,7 +150,7 @@ async function UserList({
                       </Badge>
                       {!u.password_set_at ? <Badge tone="warning">Setup pending</Badge> : null}
                     </div>
-                    <p className="text-label-md font-label-md text-on-surface-variant/70 mt-2 normal-case">
+                    <p className="text-label-md font-label-md text-on-surface-variant mt-2 normal-case">
                       {u.last_login_at ? `Last signed in ${formatAgo(u.last_login_at)}` : 'Never signed in'}
                     </p>
                   </div>

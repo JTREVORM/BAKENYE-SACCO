@@ -126,9 +126,9 @@ export function LoanDetail({
 
       {/* Terms */}
       <section className="bg-surface overflow-hidden rounded-xl shadow-neu-sm">
-        <h3 className="text-button-text font-button-text text-on-surface border-outline-variant bg-surface-container-low border-b px-4 py-3">
+        <h2 className="text-button-text font-button-text text-on-surface border-outline-variant bg-surface-container-low border-b px-4 py-3">
           Loan Terms
-        </h3>
+        </h2>
         <dl className="divide-outline-variant/70 divide-y px-4">
           <Line label="Member" value={`${data.memberName} (${data.memberNo})`} />
           <Line label="Principal" value={formatUGX(loan.principal)} />

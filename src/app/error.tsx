@@ -51,7 +51,7 @@ export default function GlobalError({
       </p>
 
       {error.digest ? (
-        <p className="text-label-md font-label-md text-on-surface-variant/70 tabular mt-4 normal-case">
+        <p className="text-label-md font-label-md text-on-surface-variant tabular mt-4 normal-case">
           Reference: {error.digest}
         </p>
       ) : null}

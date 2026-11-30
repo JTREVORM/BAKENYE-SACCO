@@ -19,6 +19,7 @@ import { getBrand } from '@/lib/brand';
  */
 export async function TopAppBar({
   title,
+  titleAsHeading = false,
   backHref,
   unreadCount = 0,
   action,
@@ -26,6 +27,8 @@ export async function TopAppBar({
 }: {
   /** When set, replaces the wordmark — used on detail and wizard screens. */
   title?: string;
+  /** True only where this bar is the page's sole heading. */
+  titleAsHeading?: boolean;
   backHref?: string;
   unreadCount?: number;
   action?: React.ReactNode;
@@ -68,9 +71,23 @@ export async function TopAppBar({
             className="ml-1 h-8 w-8 shrink-0 object-contain"
           />
         )}
-        <h1 className="ml-1 truncate text-title-md text-on-surface">
-          {title ?? mobileName}
-        </h1>
+        {/* Chrome by default, the page's heading only when the page says so.
+         *
+         * This bar used to be an unconditional `h1`, which put a second one on
+         * twelve member routes and opened every screen-reader heading list
+         * with "Bakenye SACCO". Making it an `h1` whenever a `title` was
+         * passed was no better: on screens like /savings/deposit the content
+         * already renders "Save Money" as its heading, so the page then had
+         * the same words twice.
+         *
+         * Which is correct genuinely differs per screen — /more has no heading
+         * but this bar, /savings/deposit has one and does not need this — and
+         * the shell cannot tell. So the page says, with `titleAsHeading`. */}
+        {titleAsHeading && title ? (
+          <h1 className="ml-1 truncate text-title-md text-on-surface">{title}</h1>
+        ) : (
+          <p className="ml-1 truncate text-title-md text-on-surface">{title ?? mobileName}</p>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center gap-1">
@@ -82,7 +99,7 @@ export async function TopAppBar({
         >
           <Icon name="notifications" size={21} filled={false} />
           {unreadCount > 0 ? (
-            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[10px] font-bold text-on-error ring-2 ring-surface">
+            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 text-[11px] font-bold text-on-error ring-2 ring-surface">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           ) : null}

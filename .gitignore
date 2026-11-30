@@ -76,3 +76,9 @@ screenshots/
 # docs/ui-modernization/screenshots/ as well.
 !docs/ui-modernization/screenshots/
 !docs/ui-modernization/screenshots/**
+
+# Scratch directories used by review and audit agents while a phase is running.
+# They hold throwaway probe scripts and screenshots, never a deliverable.
+/.rev*/
+/.audit-tmp-*/
+/work/

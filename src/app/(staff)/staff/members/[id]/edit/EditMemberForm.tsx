@@ -81,7 +81,7 @@ export function EditMemberForm({
           </Field>
           {phoneClash && canOverridePhone ? (
             <label className="bg-warning-container/40 flex cursor-pointer items-start gap-3 rounded-2xl p-4">
-              <input type="checkbox" name="allow_shared_phone" className="text-primary focus:ring-primary border-outline mt-0.5 h-5 w-5 shrink-0 rounded" />
+              <input type="checkbox" name="allow_shared_phone" className="text-primary focus:ring-primary border-control-border mt-0.5 h-5 w-5 shrink-0 rounded" />
               <span className="text-body-md text-on-surface">
                 <strong>Allow this member to share the number with another member.</strong> The reason below is recorded with the override.
               </span>

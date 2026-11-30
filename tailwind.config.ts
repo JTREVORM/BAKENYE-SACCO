@@ -17,11 +17,23 @@ import containerQueries from '@tailwindcss/container-queries';
  *
  * Rules for editing:
  *  - Never introduce a raw hex in a component. Add a token here instead.
- *  - `primary` is the brand navy. `accent` is the gold. Green means money in,
- *    red means money out; neither is ever used decoratively.
+ *  - `primary` is the brand navy. The gold is the `secondary*` ramp — there is
+ *    no `accent` token, and an earlier version of this comment said there was,
+ *    which is one plausible reason raw hexes appeared in components.
+ *  - Green means money in, red means money out; neither is ever used
+ *    decoratively.
+ *  - Text colours are used at full opacity. An opacity modifier on a text
+ *    token (`/70`, `/80`) composites it toward the background and drops it
+ *    below the 4.5:1 contrast floor; see docs/ui-modernization/DESIGN-SYSTEM.md.
+ *
+ * There is deliberately no `darkMode` here. It used to say `darkMode: 'class'`,
+ * which promised a dark theme that does not exist: there is not one `dark:`
+ * variant in the product and nothing ever set the class. Declaring it made the
+ * config lie to the next person who read it. A real dark theme means a dark
+ * counterpart for each of the 61 colour tokens, and that is its own approved
+ * piece of work, not a config line.
  */
 const config: Config = {
-  darkMode: 'class',
   content: [
     './src/app/**/*.{ts,tsx}',
     './src/components/**/*.{ts,tsx}',
@@ -83,6 +95,19 @@ const config: Config = {
          * drawn with shadow; where a border survives (tables, dividers) it is a
          * hairline that steadies the eye rather than a drawn box. */
         'outline-variant': '#e3e9f3',
+
+        /* The visible edge of an interactive control — a checkbox, a radio, a
+         * switch. `outline` is the right grey for a decorative hairline and the
+         * wrong one here: at #8d97ac it measures 2.94:1 on white, under the 3:1
+         * WCAG 2.2 1.4.11 floor for the boundary of a control. This is the same
+         * family, two steps darker: 3.76:1 on `surface` and 3.35:1 on
+         * `background`, so it clears the floor on every surface it is drawn on.
+         *
+         * It is a separate token rather than a new value for `outline` because
+         * `outline` is also used for non-interactive chrome, where the quieter
+         * grey is correct and re-valuing it would darken ~30 call sites that
+         * never asked for it. */
+        'control-border': '#78849d',
 
         /* --- Money in (green) ---------------------------------------------- */
         tertiary: '#0f7a4a',
@@ -159,6 +184,22 @@ const config: Config = {
         'touch-target-primary': '52px',
         'touch-target-min': '44px',
         sidebar: '264px',
+
+        /* Icon sizes, so a component can name the step instead of guessing a
+         * pixel value. These are the three the product actually renders: 16 in
+         * dense table chrome, 20 beside a control's label, 24 as a standalone
+         * affordance. The `Icon` component still takes a numeric `size`; these
+         * exist for the boxes that have to reserve room for one. */
+        'icon-sm': '16px',
+        'icon-md': '20px',
+        'icon-lg': '24px',
+
+        /* The two control heights the product uses, named. `touch-target-min`
+         * (44px) is the WCAG floor and the height of every text input;
+         * `control-sm` is the dense variant for table-row chrome, where 44px
+         * would double the height of a row. Anything a finger must hit on a
+         * phone uses 44 or more. */
+        'control-sm': '36px',
       },
 
       maxWidth: {
@@ -278,6 +319,23 @@ const config: Config = {
         'skeleton-pulse': 'skeleton-pulse 1.6s ease-in-out infinite',
         'slide-up': 'slide-up 160ms cubic-bezier(0.16, 1, 0.3, 1)',
         'fade-in': 'fade-in 140ms ease-out',
+      },
+
+      /* Three durations and one curve, so motion is named rather than guessed.
+       * The values are the ones already in use (160ms on the slide, 140ms on
+       * the fade); naming them is what stops the fourth component inventing a
+       * fourth number. `fast` is for a colour or shadow answering the pointer,
+       * `base` for a panel or dialog arriving, `slow` only where something has
+       * to be followed by the eye across the screen. */
+      transitionDuration: {
+        fast: '120ms',
+        base: '160ms',
+        slow: '240ms',
+      },
+      transitionTimingFunction: {
+        /* Exponential ease-out: quick to leave, slow to settle. One curve for
+         * the whole product. */
+        standard: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },

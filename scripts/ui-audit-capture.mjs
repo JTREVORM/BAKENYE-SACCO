@@ -33,7 +33,7 @@ const BASE = process.env.AUDIT_BASE ?? 'http://127.0.0.1:3000';
 if (!['127.0.0.1', 'localhost'].includes(new URL(BASE).hostname)) {
   throw new Error(`Refusing to audit a non-loopback target: ${BASE}`);
 }
-const OUT = 'docs/ui-modernization/screenshots/before';
+const OUT = process.env.AUDIT_OUT ?? 'docs/ui-modernization/screenshots/before';
 // The container's Chromium build does not match the pinned Playwright's expected
 // revision, so point at the preinstalled binary rather than downloading another.
 const CHROME = process.env.CHROME_PATH ?? '/opt/pw-browsers/chromium';
@@ -211,7 +211,18 @@ async function signIn(page, identifier) {
     page.click('button[type="submit"]'),
   ]);
   await page.waitForLoadState('networkidle').catch(() => {});
-  return page.url();
+  const landed = page.url();
+  // A failed sign-in is silent otherwise: every route then records
+  // `redirect:login` and every screenshot is skipped, and the run looks like a
+  // product with no accessible pages rather than a backend that is down. That
+  // happened once; it will not happen quietly again.
+  if (new URL(landed).pathname.startsWith('/login')) {
+    throw new Error(
+      `sign-in failed for ${identifier} — still on /login. Is the gateway up? ` +
+      `Check: curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:54321/`,
+    );
+  }
+  return landed;
 }
 
 /** Everything measured inside the page, in one pass. */

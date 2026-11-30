@@ -71,3 +71,8 @@ screenshots/
 # ...but the manual screenshots are a deliverable, not audit output.
 !documentation/screenshots/
 !documentation/screenshots/**
+# The UI modernization baseline is evidence for a phase report, not scratch
+# output: `screenshots/` above is a bare pattern, so it would otherwise swallow
+# docs/ui-modernization/screenshots/ as well.
+!docs/ui-modernization/screenshots/
+!docs/ui-modernization/screenshots/**

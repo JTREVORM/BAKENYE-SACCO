@@ -1,0 +1,1049 @@
+# UI/UX modernization — issue register
+
+Every defect found in the Phase 1 audit, with a stable identifier. Nothing is removed from this
+file; an issue that is fixed gets its status changed and the phase that fixed it recorded.
+
+**Opened:** 2026-11-30 (Phase 1) · **Baseline commit:** `a5b645b` · **Branch:** `ui-modernization`
+
+## How to read this
+
+| Field | Meaning |
+| --- | --- |
+| **ID** | Permanent. `UI-nnn` interface defect · `INF-nnn` audit infrastructure · `DOC-nnn` documentation |
+| **Severity** | The governance taxonomy: MINOR / MAJOR / CRITICAL |
+| **Priority** | Impeccable's P0–P3: P0 blocks a task · P1 significant difficulty or a WCAG AA violation · P2 annoyance with a workaround · P3 polish |
+| **Evidence** | How it was established. "rendered" means a real browser against the local stack; "source" means read in the code; "computed" means arithmetic on committed values |
+| **Phase** | Where the fix belongs. Nothing here is fixed in Phase 1 except the `INF-` items |
+
+No issue in this register was fixed during Phase 1 other than the three `INF-` items, which are
+audit infrastructure and therefore inside the authorized scope.
+
+**Severity summary:** 0 CRITICAL · **1 MAJOR** · 31 MINOR (interface) · 3 INF (2 fixed, 1 noted) · 1 DOC
+
+No CRITICAL issue was found, and three candidates that looked critical were each investigated and
+disproved — see *Checked and found not to be defects* at the end of this file. One MAJOR item
+(**MAJOR-01**) requires approval before any implementation phase begins.
+
+---
+
+## Index
+
+| ID | Severity | P | Issue | Phase |
+| --- | --- | --- | --- | --- |
+| [MAJOR-01](#major-01--sub-shilling-amounts-are-stored-and-displayed-in-a-currency-with-no-subunit) | **MAJOR** | P1 | Sub-shilling amounts from loan-instalment arithmetic | **Approval needed** |
+| [UI-001](#ui-001--field-hint-text-is-never-announced-and-select--textarea--moneyinput-never-associate-their-error-text) | MINOR | P1 | `Field` hint/error never associated with its control | 2 |
+| [UI-018](#ui-018--every-input-placeholder-in-the-product-fails-text-contrast-and-19-other-translucent-texts-with-it) | MINOR | P1 | Every input placeholder fails contrast (2.83–3.39:1) | 2 |
+| [UI-020](#ui-020--26-routes-skip-a-heading-level-from-a-single-cause) | MINOR | P1 | 26 routes skip a heading level | 2 |
+| [UI-002](#ui-002--2051-text-contrast-on-the-selected-loan-term-chip) | MINOR | P1 | 2.05:1 contrast on the loan-term chip | 2 |
+| [UI-006](#ui-006--the-signed-out-experience-runs-on-a-second-undeclared-palette) | MINOR | P1 | Signed-out screens on a second, undeclared palette | 2 |
+| [UI-023](#ui-023--the-install-sheet-covers-the-members-dashboard-and-can-destroy-work-in-progress) | MINOR | P1 | Install sheet covers the dashboard; destroys work in progress | 3 |
+| [UI-003](#ui-003--checkbox-borders-fall-below-the-31-non-text-contrast-floor) | MINOR | P2 | Checkbox border 2.94:1 | 2 |
+| [UI-019](#ui-019--checkboxes-are-20×20px-below-the-wcag-258-minimum) | MINOR | P2 | Checkbox target 20×20px | 2 |
+| [UI-021](#ui-021--twelve-member-portal-routes-render-two-h1s) | MINOR | P2 | Two `<h1>`s on 12 member routes | 2 |
+| [UI-026](#ui-026--seven-search-inputs-have-no-accessible-label) | MINOR | P2 | 7 unlabelled search inputs | 2 |
+| [UI-022](#ui-022--the-money-field-gives-no-feedback-so-an-invalid-amount-is-caught-two-steps-too-late) | MINOR | P2 | Money field gives no validation feedback | 2 |
+| [UI-004](#ui-004--the-reduced-motion-rule-removes-feedback-instead-of-reducing-motion) | MINOR | P2 | Reduced-motion rule deletes state feedback | 5 |
+| [UI-007](#ui-007--a-local-card-shadows-the-design-system-card-which-nothing-imports) | MINOR | P2 | Local `Card` shadows the design-system one | 2 |
+| [UI-014](#ui-014--the-icon-font-is-a-cross-origin-render-blocking-request-and-icons-are-invisible-until-it-lands) | MINOR | P2 | Icon font cross-origin; glyph names print on failure | 4 |
+| [UI-017](#ui-017--the-sign-in-help-page-is-reachable-by-no-link) | MINOR | P2 | `/help` reachable by no link | 2/3 |
+| [UI-024](#ui-024--the-ledger-page-is-less-capable-than-its-own-dashboard-widget) | MINOR | P2 | Ledger page weaker than its own dashboard widget | 3 |
+| [UI-025](#ui-025--the-cashiers-highest-frequency-flow-costs-six-interactions-and-starts-on-the-wrong-control) | MINOR | P2 | Collect-savings flow: wrong focus, hidden action, false empty state | 3 |
+| [UI-030](#ui-030--the-app-shell-scrolls-an-inner-pane-not-the-document) | MINOR | P2 | Shell scrolls an inner pane, not the document | 3 |
+| [UI-031](#ui-031--a-page-advertises-an-access-path-its-own-layout-makes-unreachable) | MINOR | P3 | Guard advertises access its layout blocks (fails closed) | Approval |
+| [UI-005](#ui-005--disclosure-chevron-below-the-non-text-contrast-floor) | MINOR | P3 | Chevron icon 2.94:1 | 2 |
+| [UI-008](#ui-008--five-exported-primitives-nothing-uses) | MINOR | P3 | 5 dead design-system exports | 2 |
+| [UI-009](#ui-009--darkmode-class-is-declared-and-dark-mode-does-not-exist) | MINOR | P3 | `darkMode` declared, absent | 2 |
+| [UI-010](#ui-010--the-token-file-documents-an-accent-token-that-does-not-exist) | MINOR | P3 | Config documents a nonexistent `accent` token | 2 |
+| [UI-011](#ui-011--accent-border-on-a-rounded-card) | MINOR | P3 | Accent border on a rounded card | 2 |
+| [UI-012](#ui-012--side-tab-accent-border-on-the-member-register) | MINOR | P3 | Side-tab border on the member register | 2 |
+| [UI-013](#ui-013--three-css-modules-are-named-after-components-that-do-not-exist) | MINOR | P3 | CSS modules named for nonexistent components | 2 |
+| [UI-015](#ui-015--transition-all) | MINOR | P3 | `transition-all` ×2 | 2 |
+| [UI-016](#ui-016--an-installed-tailwind-plugin-used-once) | MINOR | P3 | Container-queries plugin used once | 2 |
+| [UI-027](#ui-027--52-distinct-rendered-font-sizes-five-of-them-below-12px) | MINOR | P3 | 52 rendered font sizes, 5 below 12px | 2 |
+| [UI-028](#ui-028--decorative-glow-and-nested-cards-on-the-sign-in-screen) | MINOR | P3 | Glow and nested cards on sign-in | 2 |
+| [UI-029](#ui-029--the-sidebars-gold-rail-marker-and-the-kicker-above-heading-pattern) | MINOR | P3 | Sidebar rail marker and kicker pattern — decide, don't reflex-remove | 2 |
+| [INF-001](#inf-001--responsive-checkmjs-could-not-run-in-a-container--fixed-in-phase-1) | INF | P2 | Responsive audit could not run — **FIXED** | 1 |
+| [INF-002](#inf-002--gitignore-discarded-the-phase-1-evidence-directory--fixed-in-phase-1) | INF | P1 | `.gitignore` discarded the evidence — **FIXED** | 1 |
+| [INF-003](#inf-003--stale-default-browser-paths-in-the-documentation-tooling--not-fixed-outside-scope) | INF | P3 | Stale browser paths in docs tooling — not fixed | — |
+| [DOC-001](#doc-001--docsresponsivemd-pass-count-is-stale-and-now-demonstrably-so) | DOC | P3 | `RESPONSIVE.md` pass count stale | 2 |
+
+---
+
+## MAJOR
+
+### MAJOR-01 — Sub-shilling amounts are stored and displayed in a currency with no subunit
+
+| | |
+| --- | --- |
+| **Severity** | **MAJOR** · **Priority** P1 |
+| **Routes** | `/staff`, `/staff/finance`, `/staff/transactions`, `/transactions`, every total |
+| **Files** | Loan instalment arithmetic in `supabase/migrations/**` (`quote_loan()` and the repayment schedule) — **protected layer** |
+| **Evidence** | queried against the seeded database |
+| **Phase** | **Requires approval before any phase touches it** |
+
+The product shows `UGX 104,568,166.69` as total SACCO funds, `UGX 54,553,166.69` as Cash at Hand,
+and carries a `UGX 0.02` loan repayment in the ledger. The Ugandan shilling has no circulating
+subunit. Every money column is `numeric(16,2)`.
+
+**Root cause, established by query rather than assumed:**
+
+| Transaction type | Rows | With a fractional amount |
+| --- | --- | --- |
+| `loan_repayment` | 14 | **14** |
+| `monthly_savings` | 90 | 0 |
+| `fee` | 14 | 0 |
+| `share_purchase` | 9 | 0 |
+| everything else | 16 | 0 |
+
+**Only computed loan instalments carry fractions.** The values are `76,666.67` and `88,333.33` —
+equal instalments of a divided principal — with `UGX 0.02` as the final rounding remainder on loan
+`LN261130008`. **No user-entered amount is fractional anywhere in the database.**
+
+This originates in instalment arithmetic in the protected database layer, not in the interface.
+(The design review attributed it to `MoneyInput`'s two-decimal handling; the table above is why
+that is incorrect.)
+
+**Why it needs your approval.** The correct fix changes how loan instalments are rounded and how
+the remainder is carried — a financial calculation, explicitly protected by the governance. A
+cosmetic UI fix would *hide* a ledger whose displayed total does not equal the sum of its displayed
+rows, which is worse than the symptom.
+
+**Options:**
+
+1. **Do nothing.** The arithmetic is correct; only the presentation is unidiomatic. Lowest risk.
+2. **Presentation only** (Phase 2, UI scope): round displayed totals to whole shillings, keep
+   stored precision. Cheap — but a total may then differ from the sum of its visible rows by a
+   shilling. In a financial product that is a support call. **Not recommended alone.**
+3. **Round at the schedule** (protected layer, needs approval): generate instalments in whole
+   shillings and carry the remainder into the final instalment. Removes the artefact at source and
+   makes a printed schedule add up. Needs its own regression evidence against `supabase/tests/`.
+
+**Recommendation: option 3 as separately approved work, option 1 until then.** Not touched.
+
+---
+
+## Accessibility
+
+### UI-001 — Field hint text is never announced, and Select / Textarea / MoneyInput never associate their error text
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 |
+| **Routes** | Every form in the product. 45 files use `Field`, 223 times |
+| **Files** | `src/components/ui/form.tsx:153` (`Field`), `:269` (`Input`), `:289` (`Textarea`), `:311` (`Select`), `:346` (`MoneyInput`) |
+| **Evidence** | source + computed |
+| **Phase** | Phase 2 — design-system layer |
+
+`Field` renders its hint as `<p id="{htmlFor}-hint">` and its error as `<p id="{htmlFor}-error" role="alert">`.
+Those ids are generated for something to point at, and almost nothing does:
+
+- `Input` sets `aria-describedby="{id}-error"`, but only when `invalid` is true, and **never** points at `-hint`.
+- `Textarea`, `Select` and `MoneyInput` set `aria-invalid` and **no `aria-describedby` at all**.
+
+Counted across the codebase: **111 `hint=` props** and **124 `error=` props** are passed to
+`Field`, and **63 `Field`s wrap a `Select` or a `Textarea`**.
+
+**Impact.** A screen-reader user is told a control is invalid but not why, and never hears the
+supporting sentence underneath any control. In a product where the fields are money amounts,
+member numbers and phone numbers, the hint is often the only thing that says what format is
+expected. WCAG 2.2 **1.3.1 Info and Relationships** and **3.3.2 Labels or Instructions**.
+
+**Root cause.** The association was done by hand on the one screen where someone thought about it
+— `src/app/(auth)/login/LoginForm.tsx:66` wires `aria-describedby` to both `-error` and `-hint`
+correctly — and was never lifted into the primitive, so every later form inherited the gap. The
+pattern is known; it is just not systematised. Only 5 `aria-describedby` attributes exist in the
+whole of `src/`.
+
+**Recommended fix.** Have `Field` own the association rather than leaving it to the caller: give it
+a context (or clone its child) that passes the computed `-hint` / `-error` ids down, and make all
+four controls read them. One change in `form.tsx` fixes all 223 call sites without touching any of
+them. Suggested command: `/impeccable harden`.
+
+---
+
+### UI-002 — 2.05:1 text contrast on the selected loan-term chip
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 |
+| **Routes** | `/loans` (member portal) |
+| **Files** | `src/app/(member)/loans/page.tsx:154` |
+| **Evidence** | computed from `tailwind.config.ts` |
+| **Phase** | Phase 2 |
+
+`text-on-tertiary-container` (`#065f38`) on `bg-tertiary-container` (`#12965a`) measures
+**2.05:1**, against the 4.5:1 WCAG 2.2 **1.4.3** minimum for body text. Dark green on mid green.
+
+**Root cause.** A token-pair misuse, not a broken palette. `on-tertiary-container` is designed to
+sit on the pale tint `tertiary-fixed` (`#dcf5e8`), where it measures **6.76:1** and passes — which
+is exactly how the rest of the system uses it (`primitives.tsx:426`, `:487`, `states.tsx:98` all
+pair it with `bg-tertiary-fixed`). This one call site reached for the saturated container instead.
+
+**Recommended fix.** `bg-tertiary-fixed` in place of `bg-tertiary-container` on that chip. One
+line. Verify the selected state still reads as selected against its unselected sibling.
+
+---
+
+### UI-003 — Checkbox borders fall below the 3:1 non-text contrast floor
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | Membership fees, fee collection, and any form with a checkbox |
+| **Files** | `src/components/ui/form.tsx:557`, `src/components/fees/FeeManager.tsx:246`, `src/components/fees/MemberFeeActions.tsx:152` |
+| **Evidence** | computed |
+| **Phase** | Phase 2 — token work |
+
+`border-outline` (`#8d97ac`) on `surface` (`#ffffff`) measures **2.94:1**. WCAG 2.2 **1.4.11
+Non-text Contrast** requires 3:1 for the visual boundary of a control. It misses by 0.06, which is
+a real failure and a trivial one.
+
+**Root cause.** `outline` is a general-purpose grey chosen to be quiet; it is doing double duty as
+the boundary of an interactive control, where quietness is a conformance problem.
+
+**Recommended fix.** Either nudge `outline` to around `#8a94a9` or darker, or — better, because
+`outline` is used for non-interactive things too — add a `control-border` token at ≥3:1 and point
+the three checkboxes at it. Note that changing the `outline` value touches every consumer, so
+measure before and after.
+
+---
+
+### UI-004 — The reduced-motion rule removes feedback instead of reducing motion
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | Every route |
+| **Files** | `src/app/globals.css:421` |
+| **Evidence** | source |
+| **Phase** | Phase 5 — motion, or Phase 2 if the token/CSS layer is opened first |
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    ...
+  }
+}
+```
+
+The blanket `0.01ms !important` on `*` is the pattern the Impeccable audit criteria call out
+specifically: it does not reduce motion, it deletes every transition, including the ones that
+carry meaning. This product has 97 `transition-colors` and 30 `transition-shadow` declarations
+doing exactly that — a row acknowledging a hover, a control acknowledging focus, a figure
+acknowledging that it changed.
+
+**Impact.** A member who sets "reduce motion" — plausibly the same older member who needs
+pinch-zoom — loses the state feedback the interface uses to confirm their actions, which is the
+opposite of what the preference asks for.
+
+**Recommended fix.** Keep the kill for the three decorative keyframes (`slide-up`, `fade-in`,
+`skeleton-pulse`) and leave colour and shadow transitions at a short duration, or drop them to
+~1ms rather than removing them. The preference means "do not move things", not "do not respond".
+
+---
+
+### UI-005 — Disclosure chevron below the non-text contrast floor
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/components/ui/primitives.tsx:241` |
+| **Evidence** | computed |
+| **Phase** | Phase 2 — resolved by the same token decision as UI-003 |
+
+`text-outline` on `surface` is the same **2.94:1**. It is the chevron that says a row opens, so it
+is a meaningful icon under WCAG 1.4.11, not decoration. It turns `text-primary` on hover, which
+helps a pointer user and not a touch user.
+
+---
+
+## Design-system integrity
+
+### UI-006 — The signed-out experience runs on a second, undeclared palette
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 |
+| **Routes** | `/login`, `/forgot-password`, `/reset-password`, `/help`, `/no-member-record` |
+| **Files** | `src/components/auth/AuthShell.tsx` (~20 literals), `src/components/auth/RecoverySupport.tsx`, and 8 other files |
+| **Evidence** | source |
+| **Phase** | Phase 2 |
+
+`tailwind.config.ts:19` states the rule plainly:
+
+> `Never introduce a raw hex in a component. Add a token here instead.`
+
+There are **63 raw hex literals across 10 `.tsx` files**, and the concentration is the sign-in
+experience. `AuthShell.tsx` is built from `#0a2660`, `#0e3483`, `#f2c200`, `#2563c9`, `#1f9d55`,
+`#f0a92b` and `#5b4bc4`. **None of those is a token**, and none of them equals the token it is
+standing in for: the navy chrome token is `ink` `#0a2148`, the interactive blue is `primary`
+`#123a86`, the gold is `secondary-container` `#f5c518`.
+
+So the first screen every member and every clerk sees is the one screen not built from the design
+system — and it is a near-miss rather than a deliberate contrast, which is the kind of divergence
+that reads as sloppiness rather than intent.
+
+The remaining literals are more defensible and should be judged separately:
+`finance/Charts.tsx`, `staff/TrendChart.tsx` and `staff/FinancialActivity.tsx` need literal `fill`
+and `stroke` values for inline SVG, and `primitives.tsx:210–215` is a JS colour map that duplicates
+six token values for the same reason.
+
+**Root cause.** The sign-in screens were composed as artwork, before or beside the token
+re-mapping that `DESIGN-FIDELITY.md` records, and were never folded back in.
+
+**Recommended fix.** Decide whether the auth palette is *intended* to differ. If it is, promote it
+to tokens (`auth-navy`, `auth-navy-deep`, `auth-gold`) so the divergence is declared and
+consistent. If it is not, re-map onto `ink` / `ink-deep` / `primary` / `secondary-container` and
+delete the literals. Either way the SVG charts should read their colours from a small exported
+token object rather than from scattered literals. Suggested command: `/impeccable extract`.
+
+---
+
+### UI-007 — A local `Card` shadows the design-system `Card`, which nothing imports
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | `/profile` (member portal) |
+| **Files** | `src/app/(member)/profile/page.tsx:170` and `src/components/ui/primitives.tsx:81` |
+| **Evidence** | source — import and JSX analysis across all 270 `.ts`/`.tsx` files |
+| **Phase** | Phase 2 |
+
+`primitives.tsx` exports `Card`. **No file imports it.** The three `<Card>` elements in the product
+all render a 9-line local `Card` declared at the bottom of the member profile page, which takes a
+different prop shape (`title` + `children`) from the exported one.
+
+**Recommended fix.** Pick one. Either the profile page adopts the exported `Card` (or `Panel`,
+which 22 files already use 53 times for the same job) and the local one goes, or the exported
+`Card` is dead and goes. Do not leave two.
+
+---
+
+### UI-008 — Five exported primitives nothing uses
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/components/ui/primitives.tsx`, `src/components/ui/form.tsx` |
+| **Evidence** | source — import and JSX analysis |
+| **Phase** | Phase 2 |
+
+Zero importers and zero JSX elements anywhere in `src/`:
+
+| Export | Module |
+| --- | --- |
+| `SignedMoney` | `ui/primitives.tsx:52` |
+| `SectionHeader` | `ui/primitives.tsx:575` |
+| `DetailRow` | `ui/primitives.tsx:717` |
+| `Toolbar` | `ui/primitives.tsx:896` |
+| `RadioCard` | `ui/form.tsx:521` |
+
+For contrast, the system is otherwise well adopted: `Field` 223 uses, `Alert` 147, `Button` 134,
+`Money` 125, `Input` 112, `Badge` 69. This is not a neglected design system; it has five loose ends.
+
+**Recommended fix.** Delete them, or adopt them where they were clearly meant to go — `DetailRow`
+in particular looks like the thing the member profile page reimplemented (see UI-007).
+
+---
+
+### UI-009 — `darkMode: 'class'` is declared and dark mode does not exist
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `tailwind.config.ts:24` |
+| **Evidence** | source |
+| **Phase** | Phase 2 |
+
+`darkMode: 'class'` is configured. There are **zero `dark:` variants** in all 214 `.tsx` files, and
+nothing anywhere adds or removes a `dark` class. (`scroll.tsx` has a `tone: 'light' \| 'dark'`
+prop and `scroll-thumb-dark` tokens, but those are a scrollbar-on-navy treatment, not a theme.)
+
+**Impact.** None on a user today. It matters because the config is the document a future
+contributor reads to learn whether this product has a dark theme, and it currently says yes.
+
+**Recommended fix.** Remove the declaration, or open dark mode as explicit scoped work. Do not
+leave it as an unkept promise. A real dark mode here is a MAJOR item — 61 colour tokens would each
+need a dark counterpart — and must be approved on its own, not slipped into a styling pass.
+
+---
+
+### UI-010 — The token file documents an `accent` token that does not exist
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `tailwind.config.ts:20` |
+| **Evidence** | source |
+| **Phase** | Phase 2 |
+
+The header comment says "`primary` is the brand navy. `accent` is the gold." There is no `accent`
+token. The gold is the `secondary*` ramp. A contributor following the comment writes
+`text-accent`, gets nothing, and reaches for a hex — which is plausibly one origin of UI-006.
+
+---
+
+### UI-011 — Accent border on a rounded card
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/components/auth/RecoverySupport.tsx:11` |
+| **Evidence** | Impeccable detector (`border-accent-on-rounded`), verified in source |
+| **Phase** | Phase 2 |
+
+`border-t-4 border-[#bf9644]` on a `rounded-[28px]` card: a 4px straight bar meeting a 28px
+corner radius, so the bar's ends are clipped by the curve. Also carries a raw hex (UI-006).
+
+---
+
+### UI-012 — Side-tab accent border on the member register
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/app/(staff)/staff/reports/members/page.tsx:147` |
+| **Evidence** | Impeccable detector (`side-tab`), verified in source |
+| **Phase** | Phase 2 |
+
+`border-l-4` down one side of a rounded box. A full border, a background tint or a leading label
+says the same thing without the tab.
+
+---
+
+### UI-013 — Three CSS modules are named after components that do not exist
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/components/staff/StaffDashboard.module.css`, `OverviewDashboard.module.css`, `SuperAdminDashboard.module.css` |
+| **Evidence** | source |
+| **Phase** | Phase 2 |
+
+25 KB of CSS named for `StaffDashboard.tsx`, `OverviewDashboard.tsx` and `SuperAdminDashboard.tsx`,
+none of which exists. All three are imported by `src/components/layout/StaffShell.tsx` (and two by
+the dev preview routes), so **this is a naming problem, not dead code** — it was checked, and every
+one of the project's eight CSS modules has at least one importer.
+
+**Recommended fix.** Rename to match the importer, or split `StaffShell`'s styles the way the
+filenames claim they already are.
+
+---
+
+## Performance
+
+### UI-014 — The icon font is a cross-origin render-blocking request, and icons are invisible until it lands
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | Every route |
+| **Files** | `src/app/layout.tsx:81–82`, `src/lib/icons.ts:65–68`, `public/sw.js:27` |
+| **Evidence** | source |
+| **Phase** | Phase 4 — performance |
+
+The typefaces are handled well: Inter and Caveat are self-hosted by `next/font`, with the
+reasoning written down. The **icon** font is not. `layout.tsx` emits a
+`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?...">` on every page, and
+`lib/icons.ts` sets `display=block`.
+
+Three consequences, in a product whose own code comments describe the target device as "a low-end
+Android phone over 3G":
+
+1. A cross-origin round trip (DNS, TLS, CSS, then the font) before any icon paints, even with the
+   `preconnect`.
+2. `display=block` means the block period renders **nothing**, so icon-only controls — the member
+   bottom bar, the staff rail, every icon button — are blank boxes until the font arrives. The
+   `globals.css` comment explains the choice as avoiding a flash of ligature text, which is a real
+   problem; blank is the other horn of the same dilemma, not a solution to it.
+3. `public/sw.js` does not cache it. Its header comment says it caches "the fonts the browser has
+   already fetched", but `STATIC_PREFIXES` is `['/icons/', '/brand/']` and the font is on
+   `fonts.gstatic.com`. So the claim in the comment is not what the code does.
+
+The subsetting is excellent and should be kept — `icon_names` takes the font from ~350 KB to
+roughly 15 KB, and `lib/icons.ts` maintains the list deliberately.
+
+**Recommended fix.** Self-host the subset: fetch it once at build time and serve it through
+`next/font/local` from the app's own origin. That removes the third-party round trip, lets the
+existing service worker cache it under a path it already handles, and makes `display` a free
+choice rather than a trade between blank and flashing. Correct the `sw.js` comment either way.
+Suggested command: `/impeccable optimize`.
+
+---
+
+### UI-015 — `transition-all`
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Evidence** | source — 2 occurrences |
+| **Phase** | Phase 2 |
+
+Two `transition-all` declarations against 97 `transition-colors` and 30 `transition-shadow`. The
+codebase's own convention is to name the property; these two do not, so they animate layout
+properties too.
+
+---
+
+### UI-016 — An installed Tailwind plugin used once
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Evidence** | source |
+| **Phase** | Phase 2 |
+
+`@tailwindcss/container-queries` is a dependency and is registered in `tailwind.config.ts`; one
+file uses `@container`. Either adopt it (several of the dashboard panels would read better with
+container queries than with viewport breakpoints) or drop it.
+
+---
+
+## Information architecture
+
+### UI-017 — The sign-in help page is reachable by no link
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | `/help` |
+| **Files** | `src/app/help/page.tsx`, `src/middleware.ts:27`, `src/app/(auth)/login/LoginForm.tsx:170` |
+| **Evidence** | source — every `href` in `src/` cross-checked against every route |
+| **Phase** | Phase 2 or 3 |
+
+`/help` is a finished "Help signing in" page. It is deliberately public — `middleware.ts` lists it
+in `PUBLIC_PATHS` with the comment *"the people who need it are by definition locked out"* — and it
+has a back-arrow to `/login`.
+
+**Nothing links to it.** Every `href` in the codebase was collected and checked against the router:
+the only reference to `/help` anywhere in `src/` is the middleware allowlist. The sign-in screen
+offers `/forgot-password`, a `tel:` link and a `mailto:` link, and no route to the page written for
+this exact moment.
+
+**Impact.** Nielsen heuristic 10. A member locked out on a phone cannot reach the help that exists,
+and will ring the office instead — which is the cost the page was written to avoid.
+
+**Root cause.** The page, its route and its middleware exemption were all added; the entry point
+was not.
+
+**Recommended fix.** Link it from the sign-in screen beside "Forgot password", and from
+`/no-member-record`. One line each.
+
+---
+
+## Audit infrastructure
+
+These are the only issues touched during Phase 1. All three are tooling, not interface.
+
+### INF-001 — `responsive-check.mjs` could not run in a container — **FIXED in Phase 1**
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Files** | `scripts/responsive-check.mjs:170` |
+| **Status** | Fixed on `ui-modernization` |
+
+Every other browser script in `scripts/` accepts `CHROMIUM_PATH` (or `CHROME_PATH`) so a machine
+whose Chromium is not the revision Playwright expects can still run it. `responsive-check.mjs`,
+the one script that *is* the responsive audit, did not: it called `chromium.launch()` with only
+`args`, so on this container it failed with Playwright's "run npx playwright install" error and
+the audit could not be run at all.
+
+**Fix applied.** Added `executablePath: process.env.CHROMIUM_PATH || undefined`, matching
+`dashboard-accessibility-check.mjs`, `super-admin-check.mjs`, `overview-check.mjs`,
+`member-dashboard-check.mjs` and `staff-dashboards-check.mjs`. No other behaviour changed.
+
+**Result.** The script now runs and reports **45/45 viewport checks clean**, which supersedes the
+39/45 recorded in `docs/RESPONSIVE.md` — a document that says of itself that its pass count is
+stale. See DOC-001.
+
+---
+
+### INF-002 — `.gitignore` discarded the Phase 1 evidence directory — **FIXED in Phase 1**
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 for the audit, none for users |
+| **Files** | `.gitignore:66` |
+| **Status** | Fixed on `ui-modernization` |
+
+Line 66 is a bare `screenshots/`, which in git matches a directory of that name **at any depth** —
+so `docs/ui-modernization/screenshots/`, the evidence path this phase is required to produce, was
+ignored along with the scratch output it was written for.
+
+**Fix applied.** Added a negation for `docs/ui-modernization/screenshots/`, following the
+precedent already in the file three lines above, where `documentation/screenshots/` is re-included
+for the same reason: *"the manual screenshots are a deliverable, not audit output."*
+
+---
+
+### INF-003 — Stale default browser paths in the documentation tooling — **NOT FIXED, outside scope**
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `documentation/source/lib.mjs:14`, `documentation/source/render-pdf.mjs:11` |
+| **Status** | Recorded only |
+
+Both default to `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`, which does not exist on this
+container (it has `chromium-1243`). Both read `process.env.CHROME_PATH` first, so neither is
+broken — it is a stale default, and it costs a reader one confusing error before they find the
+override.
+
+Not fixed because `documentation/source/` is the manual-building pipeline, not UI and not audit
+infrastructure for this phase. Worth a one-line change by whoever next touches that pipeline.
+
+---
+
+## Documentation
+
+### DOC-001 — `docs/RESPONSIVE.md` pass count is stale, and now demonstrably so
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `docs/RESPONSIVE.md` |
+| **Phase** | Phase 2, or whenever the responsive work lands |
+
+The document records **39/45** clean with six failures, all `/login` below 1024px, and says in its
+own superseded-notice that "the pass count and the route list are stale until the script is re-run
+against the current routes." It has now been re-run (see INF-001): **45/45 clean**. The six
+`/login` failures it describes no longer occur.
+
+It also covers 5 routes of the 83 the router serves — all five unauthenticated — which is worth
+stating in the document itself so no one mistakes it for whole-product coverage.
+
+Left for a later phase rather than edited now: rewriting a design document is not Phase 1 scope,
+and the number will change again as soon as any styling work begins.
+
+---
+
+## Checked and found not to be defects
+
+Recorded because an audit that only lists problems cannot be checked, and because each of these
+was a plausible suspicion that the evidence closed.
+
+| Suspicion | What the evidence showed |
+| --- | --- |
+| `/staff/finance/new/collection` guards with `requireUser` while every sibling uses `perm:finance.record` — an authorization gap? | **No.** It calls `requireUser()` then `canAny(user, 'finance.record', 'savings.record')` and redirects on failure (`page.tsx:23`). The wider guard is deliberate: a cashier or field officer holding `savings.record` must be able to record a member collection. A static grep for `requirePermission` simply does not see `canAny`. |
+| Six `/dev/preview/*` routes carry no permission guard — exposed in production? | **No.** Double-gated. `middleware.ts:31` drops `/dev` from `PUBLIC_PATHS` when `NODE_ENV === 'production'`, and all six pages independently call `notFound()` in production. Verified live against a production build: all six return **307** to `/login`. |
+| `finance/SearchBox`, `finance/Pager`, `finance/DocStatusBadge` duplicate design-system components? | **No.** All three compose it — `SearchBox` wraps `ui/form`'s `SearchInput`, `Pager` wraps `Button`, `DocStatusBadge` wraps `Badge`. This is the intended layering. |
+| Three `staff/*.module.css` files have no matching component — 25 KB of dead CSS? | **No.** All eight CSS modules in the project have importers; these three are imported by `layout/StaffShell.tsx`. Only the naming is wrong (UI-013). |
+| Loading, empty and error states are inconsistent? | **Largely no.** They are systematised and adopted: `EmptyState` in 55 files, `ErrorState` 37, `Alert` 56, and six skeleton variants across 10–16 files each. Four files hand-roll an empty state instead (`staff/finance/ledger/page.tsx`, `finance/AccountCards.tsx`, `finance/Documents.tsx`, `accounts/MemberAccountPanel.tsx`) — a small consistency item for Phase 2, not a systemic gap. |
+| Zoom is locked, as the Stitch export had it? | **No.** `layout.tsx:59–69` sets `maximumScale: 5` with a comment explaining that locking zoom fails WCAG 1.4.4 and that the membership includes older members who rely on pinch-zoom. |
+| Generic AI-generated design patterns, excessive gradients, unnecessary animation? | **No.** The Impeccable detector returned 2 findings across 214 components (UI-011, UI-012). The motion system is three keyframes and eleven `animate-*` usages in the whole product. One `gold-gradient` token, used as a hero rule. This is a restrained, deliberate interface; see the [audit](PHASE-01-AUDIT.md) for the full reasoning. |
+
+---
+
+## Accessibility (continued) — found by the rendered sweep and the dual critique
+
+### UI-018 — Every input placeholder in the product fails text contrast, and 19 other translucent texts with it
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 |
+| **Routes** | Every route with a form or a search box — i.e. most of them |
+| **Files** | `src/components/ui/form.tsx:255` (`CONTROL_BASE`), `src/components/layout/StaffShell.tsx:307`, and 19 further sites |
+| **Evidence** | computed from tokens **and** independently measured from rendered pixels — two methods, agreeing to two decimal places |
+| **Phase** | Phase 2 |
+
+`on-surface-variant` (`#5a6782`) is a sound token: against `surface` it measures **5.68:1** and
+against `surface-container` **5.06:1**, both comfortably over the 4.5:1 WCAG 2.2 **1.4.3** floor.
+Every use of it at reduced opacity fails:
+
+| Opacity | on `#ffffff` | on `#eef2f9` | on `#f5f8fc` |
+| --- | --- | --- | --- |
+| 100% | 5.68:1 PASS | 5.06:1 PASS | 5.33:1 PASS |
+| `/80` | **3.70:1** | **3.39:1** | **3.53:1** |
+| `/70` | **3.01:1** | **2.83:1** | **2.90:1** |
+
+The worst instance is also the most widespread. `CONTROL_BASE` — the shared class string behind
+`Input`, `Textarea`, `Select`, `MoneyInput` and `SearchInput` — contains:
+
+```
+placeholder:text-on-surface-variant/70
+```
+
+so **every placeholder in the product sits at 2.83–3.39:1**. The staff global search
+(`StaffShell.tsx:307`) uses `/80` and reaches only 3.39:1. A further 19 body-text usages are split
+12 at `/70` and 7 at `/80`.
+
+**How this was established.** The two independent assessments disagreed: the design review
+concluded contrast was not a problem (it sampled solid text, which passes); the detector pass found
+18 failures from rendered pixels. Recomputing from the committed token value plus alpha
+compositing reproduced the detector's measured colours exactly — `/70` on white composites to
+`#8c95a8` → 3.01:1, `/80` on `#eef2f9` to `#78839a` → 3.39:1. Both assessments were right about
+different things; the opacity modifier is the thing they were each half-seeing.
+
+**Recommended fix.** Do not weaken the token. Either drop the opacity modifiers and use a
+purpose-made `on-surface-muted` token that passes at full strength, or raise `/70` and `/80` to a
+value that clears 4.5:1 against the lightest background it is used on. Placeholders are text and
+get no exemption. One change in `form.tsx:255` fixes every input in the product.
+
+---
+
+### UI-019 — Checkboxes are 20×20px, below the WCAG 2.5.8 minimum
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | Fee collection, membership fees, and every form with a checkbox |
+| **Files** | `src/components/ui/form.tsx:557`, `src/components/fees/FeeManager.tsx:246`, `src/components/fees/MemberFeeActions.tsx:152` |
+| **Evidence** | rendered — 108 instances measured across the 228-page sweep |
+| **Phase** | Phase 2 |
+
+All three sites style the control `h-5 w-5` — **20×20 CSS px**, under the 24px floor of WCAG 2.2
+**2.5.8 Target Size (Minimum)** on both axes. The design system has a `h-touch-target-primary`
+(44px) token that the text inputs use and the checkboxes bypass.
+
+This is **the same control as UI-003**, whose border measures 2.94:1 against a 3:1 requirement. One
+component, two separate conformance failures, one fix.
+
+**Recommended fix.** Give the checkbox a 44×44 hit area (padding or a pseudo-element) while
+keeping the 20px visual box if that is the intended look, and take its border colour from the
+same token decision as UI-003.
+
+---
+
+### UI-020 — 26 routes skip a heading level, from a single cause
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 |
+| **Routes** | 26 of the 76 swept — 20 skip `h1 → h3`, 2 skip `h1 → h4`, 2 skip `h2 → h4` |
+| **Files** | `src/components/ui/primitives.tsx:700` (`PageTitle`), `:147` (`Panel`), `:589` (`SectionHeader`) |
+| **Evidence** | rendered — heading outline dumped on all 228 pages; corroborated independently by the detector pass |
+| **Phase** | Phase 2 |
+
+`PageTitle` renders `<h1>`. `Panel` renders `<h3>`. `SectionHeader` renders `<h3>`. **No component
+in the design system renders an `<h2>`.** So any page composed of a `PageTitle` and one or more
+`Panel`s — the standard composition for this product — emits `h1` followed by `h3`, with nothing
+between.
+
+Worst cases: `/staff/transactions` and `/transactions` go `h1 → h4` with neither `h2` nor `h3`
+anywhere on the page.
+
+**Impact.** A screen-reader user navigating by heading cannot tell nesting from sibling structure,
+and on the two-level skips the outline is actively misleading. WCAG 2.2 **1.3.1 Info and
+Relationships**.
+
+**Recommended fix.** Give `Panel` and `SectionHeader` a heading-level prop defaulting to `h2`, and
+let the handful of genuinely third-level panels opt down. One change, 26 routes corrected.
+
+---
+
+### UI-021 — Twelve member-portal routes render two `<h1>`s
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | `/`, `/savings`, `/savings/deposit`, `/shares`, `/shares/buy`, `/transactions`, `/transactions/[id]`, `/statements`, `/reports`, `/guarantees`, `/notifications`, `/profile` |
+| **Files** | `src/components/layout/TopAppBar.tsx:71` and `src/components/layout/Hero.tsx:110`, `:203`, `:237` |
+| **Evidence** | rendered — counted on all 228 pages; corroborated by the detector pass |
+| **Phase** | Phase 2 |
+
+`TopAppBar` renders the brand name — "Bakenye SACCO" — as `<h1>`, and `Hero` renders the page's
+actual heading ("Welcome, Nakabugo") as another. Every member route that uses both has two. The
+staff shell does not, because its header is built differently.
+
+**Recommended fix.** The brand in a header is a label, not the document heading: make
+`TopAppBar`'s a `<p>` or a `<span>`, and leave the `Hero`'s `<h1>` as the one true heading.
+
+---
+
+### UI-026 — Seven search inputs have no accessible label
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Files** | `src/components/layout/StaffShell.tsx:303`, `src/components/forms/MemberPicker.tsx:140` |
+| **Evidence** | rendered — 7 instances per viewport |
+| **Phase** | Phase 2 |
+
+Both render `<input type="search">` with no `<label>`, no `aria-label` and no `aria-labelledby`.
+The design system's own `SearchInput` (`ui/form.tsx:474`) does this correctly with an `sr-only`
+label — these two hand-roll the input instead of using it. WCAG 2.2 **4.1.2** / **3.3.2**.
+
+**Recommended fix.** Use `SearchInput`, or copy its `sr-only` label.
+
+---
+
+### UI-027 — 52 distinct rendered font sizes, five of them below 12px
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Evidence** | rendered — every leaf text node sampled across 228 pages |
+| **Phase** | Phase 2 |
+
+52 distinct computed sizes, including fractional values driven by `clamp()` on the sign-in screen.
+Five sit below 12px: **9, 10, 10.5, 11 and 11.5px**. Named instances:
+`Sidebar.tsx:247` at 10.5px ("Together We Grow, Prosper and Build") and `Sidebar.tsx:298` at
+11.5px.
+
+The type scale in `tailwind.config.ts` is deliberate; what is rendered has drifted well past it
+through `text-[13px]`-style arbitrary values. This matters for the older-member persona and it is
+also what makes a global type-size increase risky to attempt later — there is no scale to move.
+
+**Recommended fix.** Reconcile the rendered sizes back onto the configured scale and set a floor
+of 12px for anything a member reads. Treat it as a precondition for any later accessibility work
+on type, not as a cosmetic tidy-up.
+
+---
+
+## Information architecture and flows (continued)
+
+### UI-023 — The install sheet covers the member's dashboard, and can destroy work in progress
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P1 |
+| **Routes** | Member portal and staff, at every width |
+| **Files** | `src/components/pwa/InstallPrompt.tsx:128–144` |
+| **Evidence** | rendered — screenshot at `screenshots/before/evidence/member-dashboard-390-iconfont-ok.png`; the mid-flow loss was reproduced by the design review |
+| **Phase** | Phase 3 |
+
+On first load after sign-in the PWA install modal covers the whole viewport. At 390px a member's
+balance is entirely behind a scrim before they have read a single figure — **the first thing the
+product asks of a member is not "here is your money" but "install me"**. It is shown to staff too,
+and on desktop, where it offers to "work from your home screen".
+
+It can also arrive mid-task. The component waits `setTimeout(offer, 900)` and only clears its
+trigger cookie *inside* `offer()`; its sole guard is `document.querySelector('dialog[open]')`. A
+user who navigates within that window carries the pending prompt to the next route. The design
+review reproduced the consequence: signing in, going to `/staff/savings/collect`, searching for a
+member and selecting her — and the install sheet appeared instead of the record dialog, with the
+search reset and the selection gone. Waiting 3s before navigating made it behave, confirming a
+race rather than a one-off.
+
+**Recommended fix.** Demote to a dismissible inline banner below the hero, member portal only,
+touch devices only, second session onwards. If it must remain a modal: never for staff; gate on
+`visibilityState === 'visible'` plus an idle check (no focused input, no in-flight form); and clear
+the trigger cookie on route change so it cannot survive a navigation.
+
+---
+
+### UI-024 — The ledger page is less capable than its own dashboard widget
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | `/staff/transactions` |
+| **Evidence** | rendered at 1440×900 |
+| **Phase** | Phase 3 |
+
+143 transactions render as full-width cards about 88px tall — roughly six per screen, some two
+dozen screens to scroll the set, with several hundred pixels of empty space mid-row at 1440px.
+There are no column headers, no sort, no date-range filter, no totals and no running balance.
+
+The dashboard widget on `/staff` renders the *same data* as a proper table with Date & Time, Type,
+Member, Description, Amount and Status columns. The dedicated ledger is the weaker of the two.
+
+Direction is also mis-signalled: a withdrawal of UGX 40,000 renders in green while loan repayments
+render neutral navy, so colour carries meaning inconsistently and carries it alone. On the member
+side, amounts have no sign and no direction at all, and there is no running balance — for a product
+replacing a passbook, that is the missing centre.
+
+**Recommended fix.** Promote the dashboard widget's table to the full page, then extend it:
+sortable headers, a date-range filter, a running-balance column, a footer total for the filtered
+set, sticky headers. Give debits an explicit sign and label, not only a colour.
+
+---
+
+### UI-025 — The cashier's highest-frequency flow costs six interactions and starts on the wrong control
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | `/staff/savings/collect` |
+| **Files** | `src/app/(staff)/staff/savings/collect/page.tsx:71`, `src/components/ui/Modal.tsx` |
+| **Evidence** | rendered at both widths; flow driven end to end |
+| **Phase** | Phase 3 |
+
+Three defects on the screen a cashier uses most:
+
+1. The empty state reads **"Choose a member on the left to open their savings position."** There is
+   no left panel at either width — the search sits full-width *above*. It also duplicates the card
+   directly above it, which already says "Search for a member". Two stacked empty states, one of
+   them describing a layout that does not exist.
+2. **The modal opens with focus on its close button**, not the amount field, so every collection
+   costs a tab or a click before the first digit.
+3. **The Review button sits below the fold on a phone** — measured at y=952 in an 844px viewport —
+   although `Modal.tsx:17–19` states the dialog is "capped in height so a long form can never push
+   its own action buttons off the screen".
+
+At the brief's figure of 60 counter transactions a day, items 2 and 3 alone are ~120 avoidable
+interactions daily.
+
+**Recommended fix.** Delete the "on the left" card and keep one empty state. Autofocus the amount
+field. Make the action row `position: sticky` at the foot of the sheet. Then shorten the flow: when
+a search returns exactly one match, select it, and let Enter in the amount field advance to Review.
+
+---
+
+### UI-022 — The money field gives no feedback, so an invalid amount is caught two steps too late
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Files** | `src/components/ui/form.tsx:346–409` (`MoneyInput`) |
+| **Evidence** | rendered — five values typed into the live field; server schema read in source |
+| **Phase** | Phase 2 |
+
+Five values were typed into the live amount field in the collect-savings modal:
+
+| Typed | Shown | Review enabled | Message shown |
+| --- | --- | --- | --- |
+| `-500` | `500` | yes | none |
+| `0` | `0` | yes | none |
+| `abc` | *(empty)* | yes | none |
+| `12.345` | `12.34` | yes | none |
+| `99999999999999` | `99,999,999,999,999` | yes | none |
+
+Not one message. The minus sign vanishes as it is typed. There is no `min`, no `max`, and
+`aria-invalid` is only ever set from a prop the caller must pass.
+
+**This is not a financial-integrity failure, and it is important to say why.** The server rejects
+both out-of-range values before they reach Postgres:
+
+```js
+// src/app/actions/treasury.ts:39-42 — identical schema in financial.ts:24-27
+const money = z.coerce.number({ invalid_type_error: 'Enter an amount.' })
+  .positive('Enter an amount greater than zero.')
+  .max(99_999_999_999, 'That amount is too large.');
+```
+
+`amount: money` guards every money-recording action in `treasury.ts` (208, 332, 390, 554, 701),
+including the member-collection path. `0` fails `.positive()`; `99,999,999,999,999` fails `.max()`.
+
+So the real cost is a user experience one: a cashier is allowed to carry a doomed value through a
+two-step confirmation and is told at the end, generically, instead of at the field, specifically.
+The silent stripping of a typed minus sign is the sharper half — a clerk entering a correction may
+not notice the character disappear.
+
+**Recommended fix.** Mirror the server's rule in the field: `min` and `max` props matching the zod
+schema, a message under the field when either is breached, Review disabled until valid, and an
+explicit note when a character is rejected rather than swallowing it. Also set `inputMode="numeric"`
+and reject `.` — but see **MAJOR-01** first, because the decimal question is not the UI's to answer
+alone.
+
+---
+
+## Visual craft — from the rendered detector pass
+
+### UI-028 — Decorative glow and nested cards on the sign-in screen
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/app/(auth)/login/login.module.css:33`, `:42`, `:73`; `src/app/(auth)/login/LoginScene.tsx:56`, `:65` |
+| **Evidence** | rendered detector, verified in source |
+| **Phase** | Phase 2, with UI-006 |
+
+Ten `dark-glow` findings and a `nested-cards` finding, all on `/login`: zero-offset coloured
+box-shadows (`0 0 7px #ffd66e`, `0 0 calc(7*var(--u)) #fbc95288`) and a bordered 20px-radius
+`aside` inside a bordered 32px-radius glass card. Also a `hero-eyebrow-chip` — a tracked-uppercase
+`<p>` sitting directly above the `<h1>` — which appears only at ≥900px because the stylesheet hides
+it below that.
+
+These are the same divergence as UI-006 seen from the other side: the sign-in screen is built in a
+decorative idiom the rest of the product does not use. Treat them together.
+
+---
+
+### UI-029 — The sidebar's gold rail marker and the kicker-above-heading pattern
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Files** | `src/components/layout/Sidebar.tsx:87–93`; `src/components/layout/Hero.tsx:107`, `:200`, `:234` |
+| **Evidence** | rendered detector, measured in the DOM |
+| **Phase** | Phase 2 |
+
+Two shell-level patterns the detector flags on every route that renders them:
+
+- A 3px gold gradient bar down the left edge of a 16px-radius nav item (`side-tab`). The source
+  comment defends it — *"legible even where the translucent active pill washes out in bright
+  sunlight"* — which is a real argument for a SACCO office. **Judge it, do not reflexively remove
+  it**; if it stays, make it a deliberate, documented exception.
+- A tracked-uppercase kicker rendered as its own block directly above the `<h1>` on three `Hero`
+  variants (`kicker-above-heading`).
+
+Recorded for a decision rather than as a defect to clear.
+
+---
+
+### UI-030 — The app shell scrolls an inner pane, not the document
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P2 |
+| **Routes** | Every authenticated route, member and staff |
+| **Files** | `src/components/layout/StaffShell.tsx:50`, `src/components/layout/MemberShell.tsx:40` |
+| **Evidence** | rendered — measured live at 390×844; independently reproduced after the design review raised it |
+| **Phase** | Phase 3 — this is an architectural choice, not a styling one |
+
+Both shells are `h-[100dvh] overflow-hidden` wrapping an inner `min-h-0 flex-1 overflow-y-auto`
+pane. The document itself never scrolls. Measured at 390×844:
+
+| Route | Document | Inner pane |
+| --- | --- | --- |
+| `/staff` | `scrollHeight` 844 = `clientHeight` 844 — **does not scroll** | **5,860px of content in a 779px box** |
+| `/staff/transactions` | does not scroll | 2,145px in 779px |
+
+Three consequences:
+
+1. **On Android Chrome the URL bar never auto-hides**, because that behaviour is driven by
+   *document* scroll. A member on a small phone permanently loses roughly 10% of their screen.
+2. **`/staff` is 7.5 screens tall at phone width** — and its first two screens repeat the same
+   three figures (see the design review's note that `UGX 4,354,000` and `UGX 4.4M` appear within
+   400px of each other).
+3. **Full-page screenshots and some print paths capture only the viewport.** This bit the audit
+   itself: 225 of this phase's 228 captures are viewport-height, not full-page. See the limitation
+   note in [`PHASE-01-AUDIT.md`](PHASE-01-AUDIT.md) §12.
+
+**Recommended fix.** Let the document scroll and make the chrome `position: sticky` instead of
+using a fixed-height shell with an inner scroller. This is a structural change to both shells, so
+it belongs in a flow/IA phase with its own regression pass, not in a styling pass. The separate
+density problem on `/staff` (repeated figures, eight identical "Signed in with email" rows) should
+be addressed at the same time.
+
+---
+
+### UI-031 — A page advertises an access path its own layout makes unreachable
+
+| | |
+| --- | --- |
+| **Severity** | MINOR · **Priority** P3 |
+| **Routes** | `/staff/finance/new/collection` |
+| **Files** | `src/app/(staff)/staff/finance/new/collection/page.tsx:23` and `src/app/(staff)/staff/finance/layout.tsx:12` |
+| **Evidence** | the role × route matrix cross-checked against `has_permission()` — 1 disagreement in 424 guarded pairs |
+| **Phase** | **Touches authorization — needs approval. Recommended action: leave it, or delete the dead branch.** |
+
+The page guards itself with `canAny(user, 'finance.record', 'savings.record')`, deliberately wider
+than its siblings so that someone holding only `savings.record` can record a member collection. Its
+layout guards the whole `/staff/finance` section with `requirePermission('finance.view')`.
+
+The layout is strictly the more restrictive of the two, so **the `savings.record` branch can never
+fire**. The only staff role holding `savings.record` without `finance.view` is `field_officer`:
+
+| Role | `savings.record` | `finance.view` | Observed at `/staff/finance/new/collection` |
+| --- | --- | --- | --- |
+| `cashier` | yes | yes | rendered |
+| `accountant` | — | yes | rendered |
+| `field_officer` | **yes** | **no** | **redirected to `/staff/savings/collect`** |
+
+**This is not a security defect.** It fails closed — the effective access is narrower than either
+guard alone, never wider. And it costs the field officer nothing in practice: their landing page
+*is* `/staff/savings/collect`, which they reach and which is where their collection workflow lives.
+
+What it is, is **a guard that advertises a capability it cannot deliver**, which will mislead the
+next person who reads it and reasons about who can record a collection.
+
+**Recommended action.** Either remove `'savings.record'` from the `canAny` so the page states what
+it actually permits, or — if field officers *were* meant to reach this route — grant them
+`finance.view`. **The second option widens access and must not be done without explicit approval.**
+The first is a two-word deletion but still edits authorization logic, so it is recorded here rather
+than fixed. The safe default is to leave it alone: nothing is broken for a user today.

@@ -168,6 +168,11 @@ async function main() {
   await mkdir(OUT, { recursive: true });
 
   const browser = await chromium.launch({
+    // Every sibling check in this directory takes CHROMIUM_PATH so a container
+    // whose Chromium is not the revision Playwright expects can still run it.
+    // This one did not, which is the only reason it could not be run at all on
+    // a machine that has a perfectly good browser in a different place.
+    executablePath: process.env.CHROMIUM_PATH || undefined,
     // Chromium's default shared-memory allocation is small in containers and
     // on constrained Windows hosts, and a long run of contexts crashes the
     // renderer without it.

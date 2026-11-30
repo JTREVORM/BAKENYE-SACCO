@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { Avatar, Icon, Money } from '@/components/ui/primitives';
 import { Field, Input } from '@/components/ui/form';
@@ -46,6 +46,7 @@ export function MemberPicker({
   error?: string | null;
   onSelect?: (member: PickedMember | null) => void;
 }) {
+  const searchId = useId();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<PickedMember[]>([]);
   const [selected, setSelected] = useState<PickedMember | null>(initial ?? null);
@@ -124,7 +125,13 @@ export function MemberPicker({
   }
 
   return (
+    // `htmlFor`/`id` rather than an `aria-label`: an aria-label would have
+    // replaced the visible label with different words (a WCAG 2.5.3
+    // label-in-name mismatch), and without either the search box had no
+    // accessible name at all. Binding them also lets `Field` publish its hint
+    // id, so "Search by name, member number or phone." is finally announced.
     <Field
+      htmlFor={searchId}
       label={label}
       required={required}
       error={error}
@@ -137,12 +144,12 @@ export function MemberPicker({
           className="text-on-surface-variant pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2"
         />
         <Input
+          id={searchId}
           type="search"
           value={query}
           onChange={(e) => search(e.target.value)}
           onFocus={() => query.trim().length >= 2 && setOpen(true)}
           placeholder="Search Member ID or Name"
-          aria-label="Search member by ID or name"
           autoComplete="off"
           className="pl-12"
           invalid={!!error}

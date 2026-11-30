@@ -72,9 +72,13 @@ missing, add a token.
 to 3.70:1 and at `/70` to 3.01:1 — both fail WCAG 1.4.3. This was the single most widespread defect
 found in Phase 1: it reached every input placeholder in the product through one shared class.
 
-White on the navy chrome is the exception that proves the rule — it has enough headroom that
-`text-white/50` still measures 4.93:1 on `ink`. Below 50% it fails. If you are reaching for an
-opacity modifier on text, you want a different token.
+White on the navy chrome is the exception, and the only one. It has the headroom: the 33 sites
+using `text-white/50` … `/85` and `text-secondary-fixed-dim/80` measure between **4.93:1 and
+9.19:1** against the `ink-gradient` stops. Below `/50` even white fails. The thinnest of them,
+`text-white/50` on the `Hero` middots, sits over a photograph whose overlay lightens to `ink/25`,
+so it is not guaranteed there — treat it as the floor, not a licence.
+
+Anywhere else, if you are reaching for an opacity modifier on text, you want a different token.
 
 ### 2.2 Typography
 

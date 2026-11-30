@@ -86,6 +86,7 @@ export default async function ProfilePage() {
         </section>
 
         <Panel padded={false} title="Membership">
+          <dl className="divide-outline-variant divide-y">
           <Item icon="badge" label="Member number" value={m.member_no} mono />
           <Item icon="event" label="Membership date" value={formatDate(m.joined_on)} />
           <Item icon="verified_user" label="Status" value={<MemberStatusBadge status={m.status} />} />
@@ -101,9 +102,11 @@ export default async function ProfilePage() {
             label="Monthly savings"
             value="Open — save any amount, any time"
           />
+          </dl>
         </Panel>
 
         <Panel padded={false} title="Personal information">
+          <dl className="divide-outline-variant divide-y">
           <Item icon="person" label="Full name" value={m.full_name} />
           <Item icon="phone" label="Phone number" value={formatPhone(m.phone)} mono />
           <Item icon="mail" label="Email" value={m.email ?? 'Not recorded'} />
@@ -111,9 +114,11 @@ export default async function ProfilePage() {
           <Item icon="cake" label="Date of birth" value={m.date_of_birth ? formatDate(m.date_of_birth) : 'Not recorded'} />
           <Item icon="work" label="Occupation" value={m.occupation ?? 'Not recorded'} />
           <Item icon="location_on" label="Address" value={m.address ?? 'Not recorded'} />
+          </dl>
         </Panel>
 
         <Panel padded={false} title="Next of kin">
+          <dl className="divide-outline-variant divide-y">
           {m.next_of_kin_name ? (
             <>
               <Item icon="handshake" label="Name" value={m.next_of_kin_name} />
@@ -123,6 +128,7 @@ export default async function ProfilePage() {
           ) : (
             <p className="text-body-md text-on-surface-variant px-4 py-3">No next of kin is recorded.</p>
           )}
+          </dl>
         </Panel>
 
         <section className="bg-surface-container-lowest border-surface-container-high shadow-card overflow-hidden rounded-xl border">

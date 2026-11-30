@@ -18,7 +18,10 @@ file; an issue that is fixed gets its status changed and the phase that fixed it
 No issue in this register was fixed during Phase 1 other than the three `INF-` items, which are
 audit infrastructure and therefore inside the authorized scope.
 
-**Severity summary:** 0 CRITICAL · **1 MAJOR** · 31 MINOR (interface) · 3 INF (2 fixed, 1 noted) · 1 DOC
+**Severity summary:** 0 CRITICAL · **2 MAJOR** (MAJOR-01 deferred, MAJOR-02 new) · 38 MINOR · 3 INF · 1 DOC
+
+Phase 2 introduced two MAJOR defects of its own (UI-034, UI-035). An independent review found
+both; both are fixed, and the review's full findings are logged at the end of this file.
 
 No CRITICAL issue was found, and three candidates that looked critical were each investigated and
 disproved — see *Checked and found not to be defects* at the end of this file. One MAJOR item
@@ -80,7 +83,7 @@ inspection alone; each was re-measured against the running application afterward
 | --- | --- | --- |
 | UI-001 | `Field` publishes its hint and error ids through React context; `Input`, `Textarea`, `Select` and `MoneyInput` read them and set `aria-describedby` and `aria-invalid` themselves | `ui/form.tsx` |
 | UI-002 | The selected loan-term chip pairs `on-tertiary-container` with `tertiary-fixed` (6.76:1) instead of `tertiary-container` (2.05:1) | `(member)/loans/page.tsx` |
-| UI-003 | New `control-border` token `#78849d` — 3.76:1 on `surface`, 3.35:1 on `background` — applied to **11** checkbox and radio sites, not the 3 Phase 1 found | `tailwind.config.ts` + 7 files |
+| UI-003 | New `control-border` token `#78849d` — 3.76:1 on `surface`, 3.35:1 on `background` — applied to **10** checkbox and radio sites, not the 3 Phase 1 found | `tailwind.config.ts` + 7 files |
 | UI-004 | Reduced motion now pins transforms and keeps colour, shadow and opacity transitioning at 100ms, instead of deleting every transition in the product | `globals.css` |
 | UI-005 | The disclosure chevron takes `on-surface-variant` (5.68:1) in place of `outline` (2.94:1) | `ui/primitives.tsx` |
 | UI-007 | The member profile page adopts `Panel`; both the local `Card` and the unused exported one are gone | `(member)/profile/page.tsx`, `ui/primitives.tsx` |
@@ -1120,3 +1123,114 @@ it actually permits, or — if field officers *were* meant to reach this route �
 `finance.view`. **The second option widens access and must not be done without explicit approval.**
 The first is a two-word deletion but still edits authorization logic, so it is recorded here rather
 than fixed. The safe default is to leave it alone: nothing is broken for a user today.
+
+---
+
+## Independent review of Phase 2 — findings and responses
+
+An adversarial review was commissioned, briefed to find fault rather than endorse. It was
+commissioned twice: the first run died on an account rate limit part-way through and is not
+reported here. The second found **one MAJOR defect this phase introduced that every automated
+check missed**, and was right about it.
+
+Its central criticism is worth keeping: *"The change was reasoned about carefully in prose and
+never looked at in a browser."* The automated sweep measured overflow, heading order, labels and
+targets — it never measured computed colour on the chrome being edited, which is exactly where the
+damage was.
+
+### UI-034 — The active sidebar icon became an unreadable gold block — **FIXED**
+
+| | |
+| --- | --- |
+| **Severity** | **MAJOR** (introduced by Phase 2, found by review, fixed in Phase 2) |
+| **Routes** | `/staff/admin`, `/staff/desk`, `/staff/finance`, `/staff/loans-desk`, `/staff/savings/collect` |
+| **Files** | `src/components/layout/Sidebar.tsx` × `src/components/staff/SuperAdminDashboard.module.css:7` |
+
+Removing the gold rail `<span>` (UI-029) left `SuperAdminDashboard.module.css:7` —
+`[data-sidebar] nav a[aria-current='page'] > span:first-child { height: 36px; background: #ffc324 }`
+— matching the **icon** instead. Measured live on `/staff/admin`: the icon span computed
+`background rgb(255,195,36)` with `color rgb(232,184,0)`. **Gold glyph on a gold block, 1.16:1.**
+The icon identifying the current section was invisible on the five busiest staff screens.
+
+Two things make this worse than a slip:
+
+1. **The rail was never mine to remove.** The gold bar on those dashboards is drawn by
+   `SuperAdminDashboard.module.css:6` as `inset -2px 0 #e9b72c` on the link itself. Deleting the
+   span removed the marker only on routes that module does not reach — so the product briefly
+   marked its active item two different ways depending on the route.
+2. `StaffDashboard.module.css:1` states the chrome is *"composed, never edited"*. A component
+   change that silently invalidates a `:global` selector in that chrome breaks the contract just
+   as surely as editing the file.
+
+**Fixed** by restoring the span, with the reasoning recorded at the site. **UI-029 is reopened**:
+removing the rail means editing the approved chrome, which is a decision for the client, not a
+component refactor.
+
+### UI-035 — `/profile` lost its description-list semantics and row dividers — **FIXED**
+
+| | |
+| --- | --- |
+| **Severity** | **MAJOR** (introduced by Phase 2, found by review, fixed in Phase 2) |
+
+Swapping the page's local `Card` for `Panel` (UI-007) dropped the `<dl className="divide-y">` the
+local component provided. `Panel` renders a plain `<div>`, so the page shipped **15 `<dt>` and 15
+`<dd>` with no `<dl>` ancestor** — invalid HTML, and the term/definition pairing lost to assistive
+tech — plus every row divider gone.
+
+**Fixed:** the three panels wrap their rows in `<dl className="divide-outline-variant divide-y">`.
+Re-measured: 3 `<dl>`, 15 `<dt>`, 15 `<dd>`, **0 orphans**, 12 of 15 rows bordered (the three
+last-children correctly are not).
+
+**The lesson is about the swap, not the page.** Replacing a bespoke container with a system one
+must account for everything the bespoke one did. `Panel` provides no list semantics; a caller
+rendering `<dt>`/`<dd>` has to supply the `<dl>`.
+
+### Reverted after review — the hero kicker change
+
+The review showed the kicker removal had three consequences I had not checked:
+
+- It orphaned **five** `:global([data-hero] p:first-child)` rules across
+  `SuperAdminDashboard`, `StaffDashboard`, `OverviewDashboard` and `MemberDashboard` modules, so
+  **the gold hero accent disappeared from four dashboards**.
+- `MemberHero` **deleted** "Member Dashboard" rather than moving it, while the comment I left
+  claimed nothing was lost. The member dashboard's only `h1` became "Welcome, Nakabugo" — the
+  greeting-as-page-title the staff change had been written to eliminate twenty lines earlier.
+- The merged line read as a metadata strip: greeting · date · subtitle.
+
+`Hero.tsx` is **reverted to its approved composition**; the only surviving change is the
+`text-white/45 → /70` contrast fix, which the review confirmed. The member dashboard header's
+order is restored too; its `.eyebrow` keeps the contrast fix (11px `#637896` at 4.32:1 → 12px
+`#5a6782` at 5.68:1), which was a genuine failure and is independent of the composition.
+
+**This is now a decision, not a defect.** The Impeccable craft floor bans a kicker above a heading
+outright. This product's approved chrome deliberately styles one gold. Those cannot both hold, and
+the governance says the existing design wins until someone decides otherwise. Recorded as part of
+**MAJOR-02**.
+
+### Also fixed from the review
+
+| Finding | Response |
+| --- | --- |
+| `/savings` outline was `h1 → h3 → h3 → h2` (non-monotonic; DOM order differs from source order) | Both cards are now `h2`. Outline is `h1` then `h2`s at 1440 and 390 |
+| `/loans/repay` would ship two `h1`s at mobile when a repayable loan exists — `titleAsHeading` plus `PaymentGuide`'s own `h1` | `titleAsHeading` dropped on that branch; the empty branch keeps it |
+| `aria-label="Search member by ID or name"` overrode the visible `Field` label (WCAG 2.5.3 label-in-name) | Replaced with a real `htmlFor`/`id` binding — which also makes that `Field`'s hint announced, fixing one of the no-`htmlFor` sites below |
+| `accent-color` on checkboxes is dead CSS — `@tailwindcss/forms` sets `appearance: none` | Removed, with the reason recorded in its place |
+| "11 checkbox sites" | **10**, in 8 files. Verified: `grep -ro border-control-border src/ \| wc -l` |
+| `tailwind.config.ts` asserted "text colours are used at full opacity" — false at 33 sites | Rewritten to state the real rule and the one exception, with the measured range (4.93–9.19:1) |
+
+### Accepted, not fixed — recorded for a later phase
+
+| ID | Finding | Why not now |
+| --- | --- | --- |
+| UI-036 | `Panel`'s `h3 → h2` orphans `SuperAdminDashboard.module.css:24` and `StaffDashboard.module.css:12` (`section > header h3 { 16px/700 }`), so panel titles render 17px/650 where the chrome specifies 16px/700 | Fixing it means editing the approved chrome. The heading level is the correct call for accessibility; the type delta is subtle. **Needs the same decision as MAJOR-02** |
+| UI-037 | Hints on `Field`s with no `htmlFor` are still unannounced: `AccountSelect.tsx:78`, `ReceivingAccountField.tsx:120`, `SettingsSectionForm.tsx:287` (`MemberPicker` is now fixed) | Each needs an id wired at the call site. Mechanical, but it is four more files and the pattern is now demonstrated |
+| UI-038 | The `Field` context sets `aria-invalid` on *every* control inside an errored `Field`, which would mark a valid sibling invalid | Latent — only `SettingsSectionForm.tsx:353` renders two controls in one `Field`, and that is an either/or branch. Not currently reachable |
+| UI-039 | `control-border` measures 2.86:1 on `surface-container-highest` and 3.11:1 on `-high`. It clears 3:1 on every surface it is *currently* drawn on, which is a claim about call sites, not about the token | Worth a second token if a control ever lands on those surfaces |
+| UI-040 | The reduced-motion rule force-runs `.animate-skeleton-pulse` infinitely with `!important`, overriding a stated user preference | Deliberate and documented — a stopped skeleton reads as a broken box — but it is a behaviour decision and should be yours |
+
+### Rejected after checking
+
+| Claim | Finding |
+| --- | --- |
+| "The after-audit is desktop-only (85 records) and structurally cannot see `TopAppBar`, which is `md:hidden`" | **True of the run the reviewer read**, which was mid-capture. The completed run holds all three viewports (228 captures, 255 attempts). The underlying point stands and has been acted on: `TopAppBar` is mobile-only, so every heading claim about it was verified at 390px specifically |
+| "One `/` desktop load showed a client-side exception" | The reviewer could not reproduce it in three attempts and did not count it. Neither do I: 0 console errors across 228 captured pages, before and after |

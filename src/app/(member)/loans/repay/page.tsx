@@ -35,8 +35,11 @@ export default async function RepayPage({
 
   const overdue = toNumber(loan.overdue_amount);
 
+  // No `titleAsHeading` below: `PaymentGuide` renders the page's `h1` ("Repay
+  // Your Loan"). With both, this route shipped two `h1`s at mobile, where the
+  // top bar is the visible one.
   return (
-    <MemberShell titleAsHeading title="Repay Loan" backHref={`/loans/${loan.loan_id}`} unreadCount={unread}>
+    <MemberShell title="Repay Loan" backHref={`/loans/${loan.loan_id}`} unreadCount={unread}>
       <PaymentGuide
         title="Repay Your Loan"
         subtitle={`Payment towards loan ${loan.loan_no}.`}

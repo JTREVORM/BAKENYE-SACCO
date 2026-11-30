@@ -22,7 +22,7 @@ export function MemberDashboardFrame({ children, fullName, memberNo, status, unr
   return <div className={styles.dashboard}>
     <MemberShell dashboard unreadCount={unreadCount} desktopHeader={
       <header data-app-header className={styles.accountHeader}>
-        <div><p className={styles.accountTitle}>My account</p><p className={styles.eyebrow}>Member portal</p></div>
+        <div><p className={styles.eyebrow}>Member portal</p><p className={styles.accountTitle}>My account</p></div>
         <div className="flex min-w-0 items-center gap-5">
           <Link href="/notifications" aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'} className={styles.notification}>
             <Icon name="notifications" filled={false} />

@@ -206,9 +206,9 @@ function ThisMonthCard({
     <div className="bg-surface-container-lowest border-surface-container-high shadow-card flex flex-col justify-between rounded-xl border p-5">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="font-body-lg text-body-lg text-on-surface font-semibold">
+          <h2 className="font-body-lg text-body-lg text-on-surface font-semibold">
             {current ? current.cycle : 'This month'}
-          </h3>
+          </h2>
           <Icon name="savings" className="text-outline" />
         </div>
         <Money
@@ -246,7 +246,7 @@ function SharesCard({
     <div className="bg-surface-container-lowest border-surface-container-high shadow-card flex flex-col justify-between rounded-xl border p-5">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="font-body-lg text-body-lg text-on-surface font-semibold">Shares</h3>
+          <h2 className="font-body-lg text-body-lg text-on-surface font-semibold">Shares</h2>
           <Icon name="pie_chart" className="text-outline" />
         </div>
         <Money

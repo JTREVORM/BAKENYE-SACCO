@@ -495,12 +495,10 @@ textarea,
   caret-color: theme('colors.primary');
 }
 
-/* Native checkboxes and radios paint their checked fill from `accent-color`;
- * without this they are the platform blue sitting next to the brand navy. */
-input[type='checkbox'],
-input[type='radio'] {
-  accent-color: theme('colors.primary');
-}
+/* No `accent-color` rule here: `@tailwindcss/forms` sets `appearance: none` on
+ * checkboxes and radios, so the browser never paints the native control and the
+ * property is never consulted. Their checked colour comes from the
+ * `text-primary` utility the call sites already carry. */
 
 /* Receipt print mode releases the fixed-height application scroll containers.
  * Scope to ancestors of the receipt so other reports keep their own layouts. */

@@ -77,23 +77,44 @@ export function Sidebar({
                 className={clsx(
                   'group relative flex min-h-[46px] items-center gap-3 overflow-hidden rounded-xl text-button-text transition-colors duration-150',
                   tight ? 'justify-center px-0' : 'px-3.5',
-                  // The active item used to be marked by a 3px gold bar down
-                  // its left edge. A bar down one side of a rounded box is a
-                  // shape we do not use anywhere else, and the reason it was
-                  // there — that the translucent pill washes out in bright
-                  // sunlight on a phone — is a real one, so the fix is to make
-                  // the pill itself survive the sunlight rather than to prop it
-                  // up with a second marker.
-                  //
-                  // The tint is now twice as strong and carries a full hairline
-                  // ring instead of a top-edge highlight, so the active item is
-                  // a closed shape at any brightness. The gold stays where it
-                  // was already doing the work: on the icon.
                   active
                     ? 'bg-white/[0.16] text-white ring-1 ring-inset ring-white/25'
                     : 'text-white/65 hover:bg-white/[0.07] hover:text-white',
                 )}
               >
+                {/* The gold rail marker.
+                 *
+                 * This element was briefly removed, on the reasoning that a bar
+                 * down one side of a rounded box is a shape the product uses
+                 * nowhere else. That reasoning was wrong here, for two reasons
+                 * that only reading the dashboards' CSS modules shows.
+                 *
+                 * The bar is not drawn by this span. `SuperAdminDashboard.module.css:6`
+                 * draws it as `inset -2px 0 #e9b72c` on the link itself, and
+                 * that module reaches /staff/admin, /staff/desk, /staff/finance,
+                 * /staff/loans-desk and /staff/savings/collect. Deleting the
+                 * span removed the marker only on the routes that module does
+                 * not reach, so the product ended up marking its active item
+                 * two different ways.
+                 *
+                 * Worse, line 7 of that module styles
+                 * `a[aria-current='page'] > span:first-child` — this span —
+                 * with `height: 36px; background: #ffc324`. With the span gone
+                 * the selector matched the icon instead and painted a gold
+                 * block behind a gold glyph: 1.16:1, an unreadable icon on the
+                 * five busiest staff screens.
+                 *
+                 * Those modules are the approved chrome, which
+                 * `StaffDashboard.module.css:1` says is composed and never
+                 * edited. So the marker stays until someone decides to change
+                 * the chrome itself — see UI-029 in the issue register. */}
+                <span
+                  aria-hidden="true"
+                  className={clsx(
+                    'bg-gold-gradient absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full transition-opacity',
+                    active ? 'opacity-100' : 'opacity-0',
+                  )}
+                />
                 <Icon
                   name={item.icon}
                   size={21}

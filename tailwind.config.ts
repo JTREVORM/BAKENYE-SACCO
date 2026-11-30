@@ -22,9 +22,13 @@ import containerQueries from '@tailwindcss/container-queries';
  *    which is one plausible reason raw hexes appeared in components.
  *  - Green means money in, red means money out; neither is ever used
  *    decoratively.
- *  - Text colours are used at full opacity. An opacity modifier on a text
- *    token (`/70`, `/80`) composites it toward the background and drops it
- *    below the 4.5:1 contrast floor; see docs/ui-modernization/DESIGN-SYSTEM.md.
+ *  - Never put an opacity modifier on a text token over a light surface. It
+ *    composites the colour toward the background: `on-surface-variant` is
+ *    5.68:1 at full strength and 2.83:1 at `/70`, below the 4.5:1 floor.
+ *    White on the navy chrome is the one exception, and only because it has
+ *    the headroom — `text-white/50` still measures 4.93:1 on `ink`, and the 33
+ *    sites that use it sit between 4.93 and 9.19:1. Below `/50` it fails too.
+ *    See docs/ui-modernization/DESIGN-SYSTEM.md.
  *
  * There is deliberately no `darkMode` here. It used to say `darkMode: 'class'`,
  * which promised a dark theme that does not exist: there is not one `dark:`

@@ -646,12 +646,12 @@ function Section({
   return (
     <section className="bg-surface shadow-neu overflow-hidden rounded-2xl">
       <header className="border-outline-variant/70 flex items-center justify-between gap-3 border-b px-5 py-3.5">
-        <h3 className="text-button-text text-on-surface flex items-center gap-2.5">
+        <h2 className="text-button-text text-on-surface flex items-center gap-2.5">
           <span className="bg-surface text-primary flex h-8 w-8 items-center justify-center rounded-xl shadow-neu-sm">
             <Icon name={icon} size={17} />
           </span>
           {title}
-        </h3>
+        </h2>
         {note ? <span className="text-label-md text-on-surface-variant font-normal">{note}</span> : null}
       </header>
       <div className="flex flex-col gap-5 p-5">

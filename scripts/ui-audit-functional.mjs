@@ -99,7 +99,7 @@ try {
   await page.goto(`${BASE}/staff/members`, { waitUntil: 'domcontentloaded' });
   await page.waitForLoadState('networkidle').catch(() => {});
   const before = await page.locator('body').innerText();
-  const search = page.locator('input[type="search"]').first();
+  const search = page.locator('main input[type="search"], input[placeholder*="Search members" i]').last();
   if (await search.count()) {
     await search.fill('Nakabugo');
     await page.waitForTimeout(1400);
@@ -134,7 +134,10 @@ try {
 
   await page.goto(`${BASE}/staff/savings/collect`, { waitUntil: 'domcontentloaded' });
   await page.waitForLoadState('networkidle').catch(() => {});
-  const s2 = page.locator('input[type="search"]').first();
+  // Not `input[type=search]`.first(): the staff shell puts a global search in
+  // the header, so the first match on any staff page is the chrome's, not the
+  // page's. Target this page's own control by its placeholder.
+  const s2 = page.locator('input[placeholder*="Member number" i]').first();
   if (await s2.count()) {
     await s2.fill('Auma');
     await page.waitForTimeout(1600);

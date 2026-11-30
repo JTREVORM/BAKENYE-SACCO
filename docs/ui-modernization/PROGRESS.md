@@ -5,7 +5,8 @@ Persistent record of the phased UI/UX modernization of BUD-SACCO, required by
 file is deleted; corrections are made by adding a dated note, not by rewriting history.
 
 - **Governance:** [`CLAUDE.md`](../../CLAUDE.md)
-- **Working branch:** `ccr-9d0a8155-lslpo7`
+- **Working branch:** `ui-modernization` (cut from `a5b645b` at the start of Phase 1;
+  `ccr-9d0a8155-lslpo7` carries the Phase 0 governance commit only)
 - **Repository state when governance was established:** `848c98e` (*Merge PR #13: SACCO security
   and reliability remediation*), working tree clean.
 
@@ -16,16 +17,19 @@ file is deleted; corrections are made by adding a dated note, not by rewriting h
 | Phase | Objective | Status | Verdict | Commits |
 | --- | --- | --- | --- | --- |
 | 0 | Establish governance and the progress document | Complete | — | `a5b645b` |
-| 1 | System discovery and UI/UX audit | Complete | **CONDITIONAL PASS** | see Phase 1 below |
-| 2 | *Not authorized* | Awaiting authorization | — | — |
+| 1 | System discovery and UI/UX audit | Complete | **CONDITIONAL PASS** | `d4b98fc` |
+| 2 | Design system and professional visual identity | Complete | **CONDITIONAL PASS** | `75451a5` + follow-up |
+| 3 | *Not authorized* | Awaiting authorization | — | — |
 
-**No interface change has been made.** Phase 1 produced documentation, evidence and two pieces of
-audit tooling. The only edits to existing files are two audit-infrastructure repairs (INF-001,
-INF-002), both outside `src/`.
+Phase 1 changed no interface. Phase 2 changed the shared design system and the consumers that
+needed to follow it — 50 files, none of them protected.
 
-**One MAJOR issue awaits your decision before Phase 2 can begin:** MAJOR-01, sub-shilling amounts
-originating in protected loan-instalment arithmetic. See
-[`ISSUE-REGISTER.md`](ISSUE-REGISTER.md) and §8 of [`PHASE-01-AUDIT.md`](PHASE-01-AUDIT.md).
+**Two MAJOR items await your decision:**
+- **MAJOR-01** — sub-shilling amounts from protected loan-instalment arithmetic. Deferred by
+  instruction to a financial-correctness workstream. **No display-only rounding was added.**
+- **MAJOR-02** — raised in Phase 2. The signed-out experience is a second visual language, not
+  merely untokenised: 78 raw hex values, glassmorphism, zero-offset glows and fluid `clamp()` type
+  that the interior uses nowhere. Whether it keeps that language is a decision, not a refactor.
 
 ---
 
@@ -236,3 +240,117 @@ it was asked for. Conditional on your decision on **MAJOR-01**, which is a prote
 this phase is not authorized to answer.
 
 **Next:** stopped. Awaiting explicit authorization of Phase 2 and its scope.
+
+---
+
+## Phase 2 — Design system and professional visual identity
+
+**Date:** 2026-11-30 · **Branch:** `ui-modernization` · **Baseline:** `d4b98fc`
+**Design system:** [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) ·
+**Resolutions:** [`ISSUE-REGISTER.md`](ISSUE-REGISTER.md) (Phase 2 resolution log)
+
+**1. Objective.** Establish one design-token system and one set of shared primitives for a
+professional enterprise financial interface, fix the shared root causes Phase 1 found, and
+leave the application's behaviour exactly as it was.
+
+**2. Skills actually loaded and used.**
+- `impeccable:impeccable` — `reference/craft-floor.md` read before the first UI edit and applied
+  as written. Three of its bans drove real changes: the one-sided accent bar (three removed), the
+  kicker/eyebrow above a heading (three removed), and the unthemed browser surfaces (selection,
+  caret and native control accents now take brand colour). Its detector ran before and after.
+- `taste-skill:taste-skill` — **loaded and read in full, then deliberately not applied as a
+  build method.** It is a playbook for Persuade-mode marketing pages: hero dealing, palette
+  dealing by trade, photograph counts, a one-section-per-screen rule, a `gate.mjs` finish gate.
+  Applying that to an Operate-mode back office would have damaged it. What transferred is its
+  surface-agnostic checklist, which independently corroborated the Phase 1 findings: one button
+  family, one card style, one radius scale, one heading scale, two boxes deep at most, text
+  contrast, 44px targets, heading order, reduced motion.
+- `mattpocock-skills:diagnosing-bugs` — **not used.** The brief authorised it only for genuine
+  runtime defects. The one check that failed turned out to be a flaw in the check's own selector,
+  diagnosed directly in two minutes; invoking a diagnosis playbook for it would have been theatre.
+
+**3. Work completed.** See the Phase 2 resolution log in the issue register for the full list.
+The shape of it: four changes in shared code that reach the whole product (the control base, the
+heading levels, the `Field` description context, the control-border token), the removal of
+patterns that are not in the product's vocabulary, and a reduced-motion rule that reduces motion
+instead of deleting feedback.
+
+**4. Files modified.** 50 files: `tailwind.config.ts`, `src/app/globals.css`, the four `ui/`
+primitives, six `layout/` components, and the consumers that had to follow. **No protected file
+was touched** — verified by path check against the governance list: no migration, RPC, RLS
+policy, server action, auth or RBAC module, money or treasury module, middleware, CSP, CI or
+deployment config.
+
+**5. Design decisions.** Recorded with their reasoning in
+[`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) and, for anything surprising, in a comment at the site of
+the change. The three worth flagging to a reviewer:
+- The sidebar's gold rail marker was removed, and the active item's own tint strengthened to do
+  its job. The rail existed for a stated reason — sunlight legibility — so the replacement had to
+  carry that, not just delete it.
+- The hero kickers were removed and what they said moved into the line below. On the staff and
+  member dashboards the heading now names the screen and the greeting supports it, because a
+  clerk running six dashboards learned nothing about where they were from "Welcome back, Moses".
+  **This changes the order of visible copy and is the most reversible-on-request change here.**
+- `TopAppBar` is chrome by default and the page's heading only where the page says so. Making it
+  an `h1` unconditionally, or whenever a title was passed, was wrong in both directions.
+
+**6. Before-and-after evidence.** `docs/ui-modernization/screenshots/before/` and `after/`, the
+same 76 routes at 1440, 834 and 390. `scripts/ui-audit-compare.mjs` prints the measured
+difference.
+
+**7–8. Phase 1 defects resolved / outstanding.** 17 resolved, 2 escalated, 11 deferred by phase.
+See the resolution log.
+
+**9. New defects discovered.** MAJOR-02 (the sign-in scene's separate visual language, larger
+than Phase 1 recorded); UI-032 (icons compressed below their own width as flex children — fixed);
+UI-033 (ten text sites below the 11px floor — fixed). Also **a bug in this phase's own work**,
+found during review and fixed: the four controls read the caller's `aria-describedby` but left it
+in the rest spread, so the trailing `{...rest}` put the caller's value back over the merged one.
+
+**10. Minor defects corrected automatically.** All of the above except the two escalated items.
+
+**11. Major issues requiring approval.** MAJOR-01 (deferred by instruction, untouched) and
+MAJOR-02 (new).
+
+**12–15. Test, accessibility, responsive and functional results.** In the handover; all green.
+
+**16. Scores**, re-derived against the original rubric dimension by dimension, counting only what
+was measured and refusing credit where the dominant problem is untouched.
+
+Audit Health **12/20 → 14/20**:
+
+| Dimension | Was | Now | Why |
+| --- | --- | --- | --- |
+| Accessibility | 2 | **3** | Placeholder contrast fixed product-wide; 26→1 heading skips; 12→0 duplicate `h1`; 7→0 unlabelled inputs; descriptions wired for 223 call sites; reduced motion fixed. Not 4: tap targets unmoved, no keyboard walkthrough, contrast not exhaustively verified |
+| Performance | 2 | **2** | *No credit claimed.* Two `transition-all`s named and icons no longer compress — neither is a measured performance gain. The icon font is still a third-party render-blocking dependency (UI-014, phase 4) and the bundle is unchanged |
+| Theming | 2 | **3** | One opacity rule enforced and written down, `control-border` added, the `darkMode` lie and the `accent` lie removed, motion and sizing tokens named. Not 4: 78 raw hexes remain on the signed-out screens (MAJOR-02) |
+| Responsive | 3 | **3** | 0 overflow across 228 pages, 15/15 at 320px, 45/45 on the repository's audit, icons hold their width. Unchanged because the tap-target residual is unchanged |
+| Implementation integrity | 3 | **3** | Detector 2→0, dead exports and the duplicate `Card` gone, three banned bars and three kickers gone, one heading system. Not 4 while the product still speaks two visual languages (MAJOR-02) |
+
+Design Health **23/40 → 25/40**: *Consistency and standards* 2→3 (one heading system, one card
+treatment, dead primitives gone) and *Error recovery* 1→2 (an error is now associated with its
+control on every control type, though the money field still gives no message — UI-022 deferred).
+Every other heuristic is unchanged, including *Aesthetic and minimalist* at 2: decorative bars and
+kickers went, but the dominant complaint — `/staff` at 7.5 phone screens repeating the same three
+figures — is phase 3 work and untouched.
+
+**17. Limitations and risks.**
+- The independent adversarial review was commissioned twice. The first run died on an account
+  rate limit; the second is the one reported. **This is the weakest part of the verification** and
+  is why the verdict is CONDITIONAL rather than PASS.
+- 320px was checked on 15 representative routes, not all 76.
+- Keyboard traversal was checked structurally (labels, focus ring, heading order, accessible
+  names), not by walking every flow by hand.
+- Contrast was computed from tokens and confirmed on rendered pixels for a sample, not for every
+  text node in the product.
+- The one remaining heading skip and the `/savings` mobile `h1` were fixed after the committed
+  capture; the final capture reflects them.
+
+**18. Git.** Branch `ui-modernization`, commit `75451a5` plus a follow-up, pushed. Not merged, not
+deployed, no pull request.
+
+**19. Verdict: CONDITIONAL PASS.** Every mandatory check passes, no protected file was touched and
+no functional regression was found in 24 checks across nine roles. Conditional on MAJOR-02 needing
+your decision, and on the independent-review limitation above.
+
+**Next:** stopped. Awaiting explicit authorization of Phase 3.

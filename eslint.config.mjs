@@ -14,6 +14,13 @@ const config = [
       'screenshots/**',
       'stitch_bakenye_mobile_sacco_navigator/**',
       'next-env.d.ts',
+      // Scratch directories a review or audit agent writes probe scripts into
+      // while a modernization phase runs. They are throwaway and gitignored;
+      // without this they put another process's unused variables into this
+      // project's lint output.
+      '.rev*/**',
+      '.audit-tmp-*/**',
+      'work/**',
     ],
   },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),

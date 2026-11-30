@@ -56,7 +56,7 @@ export default async function SavingsPage() {
   return (
     <MemberShell unreadCount={unread}>
       <div className="flex flex-col gap-6 py-4">
-        <h1 className="text-headline-lg font-headline-lg text-primary mb-2 hidden md:block">
+        <h1 className="text-headline-lg font-headline-lg text-primary sr-only md:not-sr-only md:mb-2 md:block">
           My Savings
         </h1>
 
@@ -156,9 +156,9 @@ export default async function SavingsPage() {
         {/* Recent Deposits */}
         <section className="mt-4">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
               Recent Deposits
-            </h3>
+            </h2>
             <Link
               href="/transactions?type=savings"
               className="font-button-text text-button-text text-primary flex items-center gap-1 hover:underline"

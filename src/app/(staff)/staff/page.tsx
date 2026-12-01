@@ -779,7 +779,7 @@ async function PendingLoans() {
                     </div>
                   </td>
                   <td className="text-on-surface-variant">{r.loan_products?.name ?? '—'}</td>
-                  <td className="tabular whitespace-nowrap text-right font-bold">{formatUGX(r.principal)}</td>
+                  <td className="tabular text-right font-bold">{formatUGX(r.principal)}</td>
                   <td className="whitespace-nowrap text-on-surface-variant">
                     {formatDate(r.applied_on)}
                   </td>

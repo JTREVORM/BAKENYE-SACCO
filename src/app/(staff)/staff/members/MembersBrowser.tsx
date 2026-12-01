@@ -120,7 +120,7 @@ export function MembersBrowser({
             <select
               value={sort}
               onChange={(e) => setParam('sort', e.target.value)}
-              className="bg-surface-container text-label-md font-label-md text-on-surface shadow-neu-inset focus:ring-2 focus:ring-primary/40 h-touch-target-min rounded-full border-0 py-0 pl-4 pr-8 normal-case outline-none"
+              className="bg-surface-container text-label-md font-label-md text-on-surface shadow-neu-inset focus:ring-2 focus:ring-primary/40 h-touch-target-min rounded-full border-0 py-0 pl-4 pr-8 normal-case"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>

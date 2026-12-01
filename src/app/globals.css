@@ -196,6 +196,33 @@
 }
 
 @layer components {
+  /*
+   * Form controls get the same visible focus ring as everything else.
+   *
+   * `@tailwindcss/forms` sets `outline: 2px solid transparent` on `:focus`
+   * for every text input, select and textarea, and relies on its own
+   * `--tw-ring-*` shadow instead. Where a control also carries one of this
+   * project's custom `shadow-neu-*` values — which write `box-shadow`
+   * directly — that ring is overwritten, and the control is left with a
+   * transparent outline and no shadow: focused and unfocused render
+   * pixel-identically.
+   *
+   * An independent review caught two of these in the staff shell, on controls
+   * the keyboard probe had just counted as having a ring. The probe was fixed
+   * to read alpha; this fixes the controls.
+   *
+   * It lives in `components` rather than `base` because the plugin's rules are
+   * in `base` with attribute-selector specificity, and a layer that wins is
+   * clearer than a specificity ladder that has to be re-derived by whoever
+   * reads this next.
+   */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid theme('colors.primary');
+    outline-offset: 2px;
+  }
+
   /* --- Stitch utility classes, preserved by name ------------------------- */
 
   .no-scrollbar::-webkit-scrollbar {

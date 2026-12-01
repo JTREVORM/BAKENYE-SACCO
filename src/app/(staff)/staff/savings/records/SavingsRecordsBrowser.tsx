@@ -98,7 +98,7 @@ export function SavingsRecordsBrowser({
               type="date"
               value={from}
               onChange={(e) => setParam('from', e.target.value)}
-              className="bg-surface-container text-body-md font-body-md text-on-surface shadow-neu-inset focus:ring-2 focus:ring-primary/40 h-touch-target-primary rounded-full border-0 px-4 outline-none"
+              className="bg-surface-container text-body-md font-body-md text-on-surface shadow-neu-inset focus:ring-2 focus:ring-primary/40 h-touch-target-primary rounded-full border-0 px-4"
             />
           </label>
 
@@ -108,7 +108,7 @@ export function SavingsRecordsBrowser({
               type="date"
               value={to}
               onChange={(e) => setParam('to', e.target.value)}
-              className="bg-surface-container text-body-md font-body-md text-on-surface shadow-neu-inset focus:ring-2 focus:ring-primary/40 h-touch-target-primary rounded-full border-0 px-4 outline-none"
+              className="bg-surface-container text-body-md font-body-md text-on-surface shadow-neu-inset focus:ring-2 focus:ring-primary/40 h-touch-target-primary rounded-full border-0 px-4"
             />
           </label>
         </div>

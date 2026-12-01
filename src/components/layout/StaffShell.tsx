@@ -311,7 +311,7 @@ function GlobalSearch() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search members by name, ID, or phone…"
-        className="h-12 w-full rounded-full border-0 bg-surface-container py-2 pl-12 pr-4 text-body-md text-on-surface shadow-neu-inset-sm outline-none transition-shadow placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/40"
+        className="h-12 w-full rounded-full border-0 bg-surface-container py-2 pl-12 pr-4 text-body-md text-on-surface shadow-neu-inset-sm transition-shadow placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/40"
       />
     </form>
   );

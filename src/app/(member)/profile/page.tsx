@@ -79,7 +79,13 @@ export default async function ProfilePage() {
         </div>
 
         {/* Money at a glance */}
-        <section className="grid grid-cols-3 gap-2">
+        {/* A wrapping row, not three fixed columns. Three columns give each
+            figure about 61px at 320px, and `UGX 426,000` needs 92px — which is
+            how a member's own savings came to render as `UGX 426,00`, with the
+            next tile painted over the last digit. Same remedy as the staff
+            registers: each tile asks for a width that fits an amount and the
+            third drops to its own line when it will not fit. */}
+        <section className="flex flex-wrap gap-2 [&>*]:min-w-[6.5rem] [&>*]:flex-1">
           <Stat label="Savings" value={m.savings_balance} />
           <Stat label="Shares" value={m.share_value} />
           <Stat label="Loan" value={m.loan_balance} tone={Number(m.loan_balance) > 0 ? 'error' : 'neutral'} />

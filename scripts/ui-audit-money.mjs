@@ -108,34 +108,86 @@ const probe = () => {
       for (let i = 1; i < tops.length; i += 1) if (tops[i] - tops[i - 1] > gap) lines += 1;
     } catch { /* leave at 1 */ }
 
-    // Clipping is asked of the element AND of its ancestors, geometrically.
+    // What is measured is the TEXT'S INK, not the element's box.
     //
-    // An amount is usually a `<span>`, which has no overflow of its own; the
-    // box that cuts it is an ancestor with `truncate` or `overflow-hidden`.
-    // Asking only the element reported `/profile` and `/statements` clean
-    // while they were clipping figures, and let a real regression through.
+    // This is the correction that matters most in this file. An element with
+    // `white-space: nowrap` keeps a box that fits neatly inside its parent
+    // while the text itself sticks out of it, so every earlier version of this
+    // walk — which compared `el.getBoundingClientRect()` against its clipping
+    // ancestors — was structurally incapable of seeing the defect it exists to
+    // find. It passed three real digit losses: a member's savings reading
+    // `UGX 426,00` on /profile at 320px, the share price reading `UGX 10,00`
+    // on /staff/shares at 768px, and a hero figure thrown out of its panel.
+    // An independent review found all three at routes and widths this probe
+    // already covered. `Range.getBoundingClientRect()` is the ink.
     //
-    // Two things this must NOT call clipped, both learned by over-reporting:
-    //
-    //  - content inside a horizontal scroller. `overflow-x: auto` means the
-    //    reader can reach it, so the walk stops at the first scrollable
-    //    ancestor. Without that, every cell of a wide table counts as clipped
-    //    because the panel around the scroller is `overflow-hidden`.
-    //  - an ancestor that merely has *something* overflowing it. Testing
-    //    `scrollWidth > clientWidth` on the ancestor flagged every KPI tile,
-    //    because each one holds a decorative blurred circle positioned
-    //    outside its own box. The only question that matters is whether THIS
-    //    element's rectangle falls outside the clipping box's rectangle.
+    // And loss does not require an `overflow` property. On /profile nothing
+    // clipped anything: the next tile in the row is opaque and later in paint
+    // order, so it simply painted over the final digit. So this asks three
+    // questions, not one.
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const ink = range.getBoundingClientRect();
+
     let clipped = false;
-    const ownRect = rect;
-    for (let node = el; node && node !== document.body; node = node.parentElement) {
-      const ncs = node === el ? cs : getComputedStyle(node);
-      if (/auto|scroll/.test(ncs.overflowX)) break; // reachable by scrolling
-      const clips = /hidden|clip/.test(ncs.overflowX) || ncs.textOverflow === 'ellipsis';
-      if (!clips) continue;
-      const box = node.getBoundingClientRect();
-      if (ownRect.right > box.right + 1 || ownRect.left < box.left - 1) { clipped = true; break; }
+    let reason = null;
+
+    // Is anything between here and the document able to scroll sideways? If
+    // so the reader can reach the text and none of the tests below apply.
+    // Checked FIRST, because the member statement's table lives in a real
+    // horizontal scroller: its cells sit well past the viewport edge and are
+    // perfectly reachable, and a past-the-viewport test that ran before this
+    // one called six of them lost.
+    let reachableByScrolling = false;
+    for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+      const ncs = getComputedStyle(node);
+      if (/auto|scroll/.test(ncs.overflowX) && node.scrollWidth - node.clientWidth > 1) {
+        reachableByScrolling = true;
+        break;
+      }
     }
+
+    // (a) past the viewport — the glyphs are not drawn at all.
+    const docW = document.documentElement.clientWidth;
+    if (!reachableByScrolling && ink.right > docW + 1 && document.documentElement.scrollWidth <= docW + 1) {
+      clipped = true; reason = 'past the viewport edge';
+    }
+
+    // (b) cut by an ancestor that clips.
+    if (!clipped && !reachableByScrolling) {
+      for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+        const ncs = getComputedStyle(node);
+        if (/auto|scroll/.test(ncs.overflowX)) break; // reachable by scrolling
+        const clips = /hidden|clip/.test(ncs.overflowX) || ncs.textOverflow === 'ellipsis';
+        if (!clips) continue;
+        const box = node.getBoundingClientRect();
+        if (ink.right > box.right + 1 || ink.left < box.left - 1) {
+          clipped = true; reason = 'cut by a clipping ancestor';
+        }
+        break;
+      }
+    }
+
+    // (c) painted over by an opaque element that comes later. No overflow
+    //     property is involved; the digit is simply covered up.
+    if (!clipped && !reachableByScrolling && ink.right > el.getBoundingClientRect().right + 1) {
+      const probeX = Math.min(ink.right - 2, docW - 1);
+      const probeY = ink.top + ink.height / 2;
+      const top = document.elementFromPoint(probeX, probeY);
+      if (top && !el.contains(top) && top !== el) {
+        const tcs = getComputedStyle(top);
+        const bgc = tcs.backgroundColor || '';
+        const alpha = (bgc.match(/rgba?\(([^)]+)\)/)?.[1]?.split(',')[3] ?? '1').trim();
+        if (bgc && !/rgba\(0, 0, 0, 0\)/.test(bgc) && Number(alpha) > 0.5) {
+          clipped = true; reason = 'painted over by an opaque sibling';
+        }
+      }
+    }
+
+    // Overflowing a parent without losing a digit is worth knowing too, but it
+    // is not the same defect and is reported separately.
+    const parent = el.parentElement?.getBoundingClientRect();
+    const escapes = parent && !reachableByScrolling ? Math.round(ink.right - parent.right) : 0;
 
     out.push({
       text: text.slice(0, 40),
@@ -144,6 +196,8 @@ const probe = () => {
       fontSize: Math.round(fontSize * 10) / 10,
       lines,
       clipped,
+      reason,
+      escapesParent: escapes > 1 ? escapes : 0,
       split: lines > 1,
       tiny: fontSize < 12,
     });
@@ -194,7 +248,7 @@ async function run() {
           await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
           await page.waitForTimeout(1300);
           const rows = await page.evaluate(probe);
-          const bad = rows.filter((r) => r.clipped || r.split || r.tiny);
+          const bad = rows.filter((r) => r.clipped || r.split || r.tiny || r.escapesParent);
           report.push({ audience: audience.label, width: name, route, amounts: rows.length, defects: bad });
           const flag = bad.length ? `${bad.length} DEFECT` : 'ok';
           console.log(`${audience.label} @${name} ${route.padEnd(22)} ${String(rows.length).padStart(3)} amounts  ${flag}`);

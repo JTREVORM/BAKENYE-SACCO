@@ -5,7 +5,8 @@
       "stops": 40,
       "noRing": 0,
       "offscreen": 0,
-      "first": "Skip to main content"
+      "first": "Skip to main content",
+      "ringless": []
     }
   ],
   "escape": [

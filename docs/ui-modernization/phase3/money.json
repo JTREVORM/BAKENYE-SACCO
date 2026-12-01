@@ -10,8 +10,35 @@
     "audience": "staff",
     "width": "320",
     "route": "/staff",
-    "amounts": 10,
-    "defects": []
+    "amounts": 11,
+    "defects": [
+      {
+        "text": "UGX 4,354,000",
+        "tag": "dd",
+        "cls": "tabular text-[17px] font-bold leading-tight text-white",
+        "fontSize": 17,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 2
+      },
+      {
+        "text": "UGX 2,503,333.31",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 15,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 4,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
@@ -24,7 +51,7 @@
     "audience": "staff",
     "width": "320",
     "route": "/staff/transactions",
-    "amounts": 2,
+    "amounts": 3,
     "defects": []
   },
   {
@@ -38,8 +65,22 @@
     "audience": "staff",
     "width": "320",
     "route": "/staff/loans",
-    "amounts": 3,
-    "defects": []
+    "amounts": 4,
+    "defects": [
+      {
+        "text": "UGX 1,966,666.66",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
@@ -50,10 +91,12 @@
       {
         "text": "UGX 104,568,166.69",
         "tag": "span",
-        "cls": "tabular whitespace-nowrap relative z-10 mt-5 block text-[32px] font-bo",
+        "cls": "tabular relative z-10 mt-5 block text-[32px] font-bold leading-10 trac",
         "fontSize": 26,
         "lines": 2,
         "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
         "split": true,
         "tiny": false,
         "count": 1
@@ -85,21 +128,75 @@
     "audience": "staff",
     "width": "390",
     "route": "/staff",
-    "amounts": 10,
-    "defects": []
+    "amounts": 11,
+    "defects": [
+      {
+        "text": "UGX 2,503,333.31",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 15,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "390",
     "route": "/staff/members",
-    "amounts": 3,
-    "defects": []
+    "amounts": 5,
+    "defects": [
+      {
+        "text": "UGX 1,000,000",
+        "tag": "dd",
+        "cls": "text-body-md font-body-md font-semibold text-on-surface",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 2
+      },
+      {
+        "text": "UGX 1,000,000",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 4
+      },
+      {
+        "text": "UGX 536,666.65",
+        "tag": "dd",
+        "cls": "text-body-md font-body-md font-semibold text-error",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "390",
     "route": "/staff/transactions",
-    "amounts": 2,
+    "amounts": 3,
     "defects": []
   },
   {
@@ -113,8 +210,48 @@
     "audience": "staff",
     "width": "390",
     "route": "/staff/loans",
-    "amounts": 3,
-    "defects": []
+    "amounts": 5,
+    "defects": [
+      {
+        "text": "UGX 2,000,000",
+        "tag": "dd",
+        "cls": "text-body-md font-body-md font-semibold text-on-surface",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 6
+      },
+      {
+        "text": "UGX 2,000,000",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 8
+      },
+      {
+        "text": "UGX 590,000.01",
+        "tag": "dd",
+        "cls": "text-body-md font-body-md font-semibold text-error",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
@@ -148,21 +285,88 @@
     "audience": "staff",
     "width": "768",
     "route": "/staff",
-    "amounts": 10,
-    "defects": []
+    "amounts": 11,
+    "defects": [
+      {
+        "text": "UGX 2,503,333.31",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 15,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 29,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      },
+      {
+        "text": "UGX 2,000,000",
+        "tag": "td",
+        "cls": "tabular text-right font-bold",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 3
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "768",
     "route": "/staff/members",
-    "amounts": 4,
-    "defects": []
+    "amounts": 6,
+    "defects": [
+      {
+        "text": "UGX 537,500",
+        "tag": "td",
+        "cls": "tabular p-4 text-right",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 9
+      },
+      {
+        "text": "UGX 537,500",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 20
+      },
+      {
+        "text": "UGX 536,666.65",
+        "tag": "td",
+        "cls": "tabular p-4 text-right text-error font-semibold",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "768",
     "route": "/staff/transactions",
-    "amounts": 2,
+    "amounts": 3,
     "defects": []
   },
   {
@@ -183,8 +387,21 @@
     "audience": "staff",
     "width": "768",
     "route": "/staff/finance",
-    "amounts": 7,
+    "amounts": 8,
     "defects": [
+      {
+        "text": "UGX 54,553,166.69",
+        "tag": "dd",
+        "cls": "tabular text-body-md font-semibold text-white",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      },
       {
         "text": "UGX 104.6M",
         "tag": "text",
@@ -192,6 +409,8 @@
         "fontSize": 11,
         "lines": 1,
         "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
         "split": false,
         "tiny": true,
         "count": 1
@@ -210,7 +429,47 @@
     "width": "768",
     "route": "/staff/shares",
     "amounts": 4,
-    "defects": []
+    "defects": [
+      {
+        "text": "UGX 10,000",
+        "tag": "p",
+        "cls": "text-display-currency font-display-currency text-on-surface tabular",
+        "fontSize": 30,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      },
+      {
+        "text": "UGX 1,000,000",
+        "tag": "td",
+        "cls": "tabular p-4 text-right font-semibold",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 9
+      },
+      {
+        "text": "UGX 1,000,000",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 9
+      }
+    ]
   },
   {
     "audience": "staff",
@@ -224,20 +483,74 @@
     "width": "1280",
     "route": "/staff",
     "amounts": 10,
-    "defects": []
+    "defects": [
+      {
+        "text": "UGX 2,000,000",
+        "tag": "td",
+        "cls": "tabular text-right font-bold",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 3
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "1280",
     "route": "/staff/members",
-    "amounts": 4,
-    "defects": []
+    "amounts": 6,
+    "defects": [
+      {
+        "text": "UGX 537,500",
+        "tag": "td",
+        "cls": "tabular p-4 text-right",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 9
+      },
+      {
+        "text": "UGX 537,500",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 20
+      },
+      {
+        "text": "UGX 536,666.65",
+        "tag": "td",
+        "cls": "tabular p-4 text-right text-error font-semibold",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "1280",
     "route": "/staff/transactions",
-    "amounts": 2,
+    "amounts": 3,
     "defects": []
   },
   {
@@ -251,8 +564,35 @@
     "audience": "staff",
     "width": "1280",
     "route": "/staff/loans",
-    "amounts": 2,
-    "defects": []
+    "amounts": 4,
+    "defects": [
+      {
+        "text": "UGX 2,000,000",
+        "tag": "td",
+        "cls": "tabular p-4 text-right",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 9
+      },
+      {
+        "text": "UGX 2,000,000",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 10
+      }
+    ]
   },
   {
     "audience": "staff",
@@ -267,6 +607,8 @@
         "fontSize": 11,
         "lines": 1,
         "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
         "split": false,
         "tiny": true,
         "count": 1
@@ -299,20 +641,61 @@
     "width": "1440",
     "route": "/staff",
     "amounts": 10,
-    "defects": []
+    "defects": [
+      {
+        "text": "UGX 2,000,000",
+        "tag": "td",
+        "cls": "tabular text-right font-bold",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 3
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "1440",
     "route": "/staff/members",
-    "amounts": 4,
-    "defects": []
+    "amounts": 6,
+    "defects": [
+      {
+        "text": "UGX 537,500",
+        "tag": "td",
+        "cls": "tabular p-4 text-right",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 9
+      },
+      {
+        "text": "UGX 537,500",
+        "tag": "span",
+        "cls": "tabular",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 12
+      }
+    ]
   },
   {
     "audience": "staff",
     "width": "1440",
     "route": "/staff/transactions",
-    "amounts": 2,
+    "amounts": 3,
     "defects": []
   },
   {
@@ -342,6 +725,8 @@
         "fontSize": 11,
         "lines": 1,
         "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
         "split": false,
         "tiny": true,
         "count": 1
@@ -366,14 +751,14 @@
     "audience": "member",
     "width": "320",
     "route": "/",
-    "amounts": 3,
+    "amounts": 4,
     "defects": []
   },
   {
     "audience": "member",
     "width": "320",
     "route": "/savings",
-    "amounts": 3,
+    "amounts": 4,
     "defects": []
   },
   {
@@ -387,7 +772,7 @@
     "audience": "member",
     "width": "320",
     "route": "/transactions",
-    "amounts": 1,
+    "amounts": 2,
     "defects": []
   },
   {
@@ -401,7 +786,7 @@
     "audience": "member",
     "width": "320",
     "route": "/statements",
-    "amounts": 5,
+    "amounts": 8,
     "defects": []
   },
   {
@@ -422,14 +807,14 @@
     "audience": "member",
     "width": "390",
     "route": "/",
-    "amounts": 3,
+    "amounts": 4,
     "defects": []
   },
   {
     "audience": "member",
     "width": "390",
     "route": "/savings",
-    "amounts": 3,
+    "amounts": 4,
     "defects": []
   },
   {
@@ -443,29 +828,57 @@
     "audience": "member",
     "width": "390",
     "route": "/transactions",
-    "amounts": 1,
+    "amounts": 2,
     "defects": []
   },
   {
     "audience": "member",
     "width": "390",
     "route": "/profile",
-    "amounts": 1,
-    "defects": []
+    "amounts": 2,
+    "defects": [
+      {
+        "text": "UGX 426,000",
+        "tag": "span",
+        "cls": "tabular text-body-md font-body-md mt-1 block font-bold text-on-surface",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "member",
     "width": "390",
     "route": "/statements",
-    "amounts": 5,
+    "amounts": 8,
     "defects": []
   },
   {
     "audience": "member",
     "width": "390",
     "route": "/reports",
-    "amounts": 1,
-    "defects": []
+    "amounts": 2,
+    "defects": [
+      {
+        "text": "UGX 426,000",
+        "tag": "span",
+        "cls": "tabular text-body-md font-body-md text-on-surface mt-0.5 block font-bo",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
   },
   {
     "audience": "member",
@@ -485,40 +898,80 @@
     "audience": "member",
     "width": "768",
     "route": "/savings",
-    "amounts": 3,
-    "defects": []
-  },
-  {
-    "audience": "member",
-    "width": "768",
-    "route": "/loans",
-    "amounts": 1,
-    "defects": []
-  },
-  {
-    "audience": "member",
-    "width": "768",
-    "route": "/transactions",
-    "amounts": 1,
-    "defects": []
-  },
-  {
-    "audience": "member",
-    "width": "768",
-    "route": "/profile",
-    "amounts": 1,
-    "defects": []
-  },
-  {
-    "audience": "member",
-    "width": "768",
-    "route": "/statements",
     "amounts": 4,
     "defects": []
   },
   {
     "audience": "member",
     "width": "768",
+    "route": "/loans",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/transactions",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/profile",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/statements",
+    "amounts": 7,
+    "defects": [
+      {
+        "text": "UGX 464,000",
+        "tag": "span",
+        "cls": "tabular text-body-lg font-body-lg mt-1 block font-bold text-on-surface",
+        "fontSize": 15,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      },
+      {
+        "text": "UGX 162,000",
+        "tag": "span",
+        "cls": "tabular text-body-lg font-body-lg mt-1 block font-bold text-tertiary",
+        "fontSize": 15,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      },
+      {
+        "text": "UGX 426,000",
+        "tag": "span",
+        "cls": "tabular text-body-lg font-body-lg mt-1 block font-bold text-primary",
+        "fontSize": 15,
+        "lines": 2,
+        "clipped": false,
+        "reason": null,
+        "escapesParent": 0,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "audience": "member",
+    "width": "768",
     "route": "/reports",
     "amounts": 1,
     "defects": []
@@ -541,7 +994,7 @@
     "audience": "member",
     "width": "1280",
     "route": "/savings",
-    "amounts": 3,
+    "amounts": 4,
     "defects": []
   },
   {
@@ -555,7 +1008,7 @@
     "audience": "member",
     "width": "1280",
     "route": "/transactions",
-    "amounts": 1,
+    "amounts": 2,
     "defects": []
   },
   {
@@ -569,7 +1022,7 @@
     "audience": "member",
     "width": "1280",
     "route": "/statements",
-    "amounts": 4,
+    "amounts": 7,
     "defects": []
   },
   {
@@ -597,7 +1050,7 @@
     "audience": "member",
     "width": "1440",
     "route": "/savings",
-    "amounts": 3,
+    "amounts": 4,
     "defects": []
   },
   {
@@ -611,7 +1064,7 @@
     "audience": "member",
     "width": "1440",
     "route": "/transactions",
-    "amounts": 1,
+    "amounts": 2,
     "defects": []
   },
   {
@@ -625,7 +1078,7 @@
     "audience": "member",
     "width": "1440",
     "route": "/statements",
-    "amounts": 4,
+    "amounts": 7,
     "defects": []
   },
   {

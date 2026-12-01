@@ -73,7 +73,47 @@ async function signIn(page, id) {
     await page.waitForTimeout(400);
   }
 }
-const hasRing = (s) => (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || /inset|rgb/.test(s.boxShadow || '');
+/**
+ * Does this control have a focus indicator a person can actually see?
+ *
+ * The first version of this asked whether an outline *existed*:
+ *
+ *   (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) ||
+ *   /inset|rgb/.test(s.boxShadow || '')
+ *
+ * Both clauses pass an invisible indicator. `outline: 2px solid transparent`
+ * satisfies the first. `rgba(0, 0, 0, 0) 0px 0px 0px 0px` — which is what a
+ * computed `box-shadow: none` can serialise to — satisfies the second, because
+ * the string happens to contain "rgb". An independent review demonstrated it
+ * on the product: the staff header's global search computes to
+ * `outline: solid 2px rgba(0, 0, 0, 0)`, its focused and unfocused screenshots
+ * are pixel-identical, and this function returned true for it.
+ *
+ * That is the same mistake this phase wrote a long comment about in
+ * `globals.css` — whether an outline can be SEEN is a different question from
+ * whether it exists — committed in the very probe that was supposed to be
+ * asking it. So now the alpha is read, and a fully transparent outline or
+ * shadow counts as no ring at all.
+ */
+const isTransparent = (c) => {
+  if (!c) return true;
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  if (!m) return false;
+  const parts = m[1].split(',').map((x) => x.trim());
+  return parts.length > 3 && Number(parts[3]) === 0;
+};
+const hasRing = (s) => {
+  const outline =
+    s.outlineStyle !== 'none' &&
+    parseFloat(s.outlineWidth) > 0 &&
+    !isTransparent(s.outlineColor);
+  const shadow =
+    !!s.boxShadow &&
+    s.boxShadow !== 'none' &&
+    /rgb/.test(s.boxShadow) &&
+    !isTransparent(s.boxShadow.match(/rgba?\([^)]+\)/)?.[0]);
+  return outline || shadow;
+};
 
 const results = { traversal: [], escape: [], overlaps: [], notes: [] };
 
@@ -99,7 +139,14 @@ const results = { traversal: [], escape: [], overlaps: [], notes: [] };
   console.log(`  … ${stops.length} stops reached; without a visible ring: ${noRing}; zero-size: ${offscreen}`);
   const first = stops[0];
   console.log(`  first stop: ${first ? `${first.tag} "${first.name}"` : 'none'} — ${/skip/i.test(first?.name || '') ? 'skip link OK' : 'NOT a skip link'}`);
-  results.traversal.push({ route: '/staff/members', stops: stops.length, noRing, offscreen, first: first?.name });
+  // Name the offenders. A count on its own tells you something is wrong and
+  // not what, which is how two invisible focus rings sat in this report
+  // unidentified while the number beside them was read as a pass.
+  const ringless = stops.filter((d) => !hasRing(d)).map((d) => ({
+    tag: d.tag, name: d.name, outline: `${d.outlineStyle} ${d.outlineWidth} ${d.outlineColor}`, boxShadow: (d.boxShadow || '').slice(0, 60),
+  }));
+  for (const r of ringless) console.log(`  NO VISIBLE RING: ${r.tag} "${r.name}" — outline ${r.outline}; shadow ${r.boxShadow}`);
+  results.traversal.push({ route: '/staff/members', stops: stops.length, noRing, offscreen, first: first?.name, ringless });
   await c.close();
 }
 // ---- 2. Escape dismissal + focus return -----------------------------------

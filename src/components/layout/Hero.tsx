@@ -164,7 +164,7 @@ export function HeroFigures({
               <Icon name={f.icon} size={19} />
             </span>
             <div className="min-w-0 flex-1">
-              <dd className="tabular whitespace-nowrap text-[17px] font-bold leading-tight text-white">{f.value}</dd>
+              <dd className="tabular text-[17px] font-bold leading-tight text-white">{f.value}</dd>
               <dt className="text-label-md font-medium leading-snug text-white/70">{f.label}</dt>
             </div>
             <Icon

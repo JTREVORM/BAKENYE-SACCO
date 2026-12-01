@@ -81,7 +81,7 @@ export default async function MemberReportsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="flex flex-wrap gap-2 [&>*]:min-w-[6.5rem] [&>*]:flex-1">
           <Tile label="Savings" value={m?.savings_balance} icon="account_balance_wallet" />
           <Tile label="Shares" value={m?.share_value} icon="pie_chart" />
           <Tile label="Loans" value={m?.loan_balance} icon="payments" />

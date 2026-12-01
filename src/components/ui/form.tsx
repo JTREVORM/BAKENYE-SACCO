@@ -306,7 +306,7 @@ export function Field({
 const CONTROL_BASE =
   'w-full bg-surface-container rounded-full px-5 shadow-neu-inset ' +
   'text-body-lg font-body-lg text-on-surface placeholder:text-on-surface-variant ' +
-  'outline-none border-0 transition-[box-shadow,background-color] ' +
+  'border-0 transition-[box-shadow,background-color] ' +
   'focus:ring-2 focus:ring-primary/40 ' +
   'disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-neu-inset-sm';
 
@@ -544,7 +544,7 @@ export function SearchInput({
         className={clsx(
           'bg-surface-container text-body-md font-body-md shadow-neu-inset',
           'h-touch-target-min focus:ring-2 focus:ring-primary/40',
-          'w-full rounded-full border-0 py-3 pl-12 pr-10 outline-none transition-shadow',
+          'w-full rounded-full border-0 py-3 pl-12 pr-10 transition-shadow',
         )}
       />
       {value ? (

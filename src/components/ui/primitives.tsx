@@ -30,34 +30,39 @@ export function Money({
   sign?: boolean;
   cents?: boolean;
 }) {
-  // A figure is one word.
+  // A figure should be one word — but only where there is room for one.
   //
   // `formatUGX` joins the currency to the digits with an ordinary space, which
   // is a legal line-break opportunity, so a narrow box splits "UGX" away from
-  // the amount it belongs to. Measured on 11 distinct elements across staff and
-  // member screens — including "UGX 0", which rules out the number merely being
-  // long. `src/lib/money.ts` is a protected file and its output is asserted by
-  // `scripts/money.test.mjs`, so the break is prevented here, in the layer
-  // whose job the rendering is, rather than by changing what the formatter
-  // returns.
+  // the amount it belongs to. This component briefly carried a blanket
+  // `whitespace-nowrap` to stop that, and it was the wrong call: without the
+  // matching "give the container room" change at every call site, three of
+  // them stopped wrapping and started overflowing instead. On `/profile` at
+  // 320px the member's own savings read `UGX 426,00` — an opaque sibling tile
+  // painted over the final digit — and on `/staff/shares` at 768px the share
+  // price ran past the viewport edge and lost its last zero. An independent
+  // review found all three.
   //
-  // `whitespace-nowrap` is deliberately *not* paired with truncation anywhere:
-  // a clipped amount ("UGX 537…") is worse than a wrapped one, because it can
-  // be misread as a smaller sum. Where a figure will not fit, the container
-  // must give it room — see `MembersBrowser`'s `Figure`.
+  // So the default here is the SAFE failure, not the tidy one. The order of
+  // harms is the same one written at the foot of `KpiCard.module.css`: a lost
+  // digit is wrong, a split figure is merely ugly. Wrapping keeps every digit.
+  //
+  // Where a figure must stay on one line, the container says so — and only
+  // after it has been measured to have the room. `KpiCard.module.css` does it
+  // with a container query and a wrap of its own below 190px; the statement's
+  // table cells do it inside a real horizontal scroller. Both were checked at
+  // every audit width. Do not reintroduce it here.
   if (compact) {
     const { prefix, amount } = formatCompactUGX(value);
     return (
-      <span className={clsx('tabular flex items-baseline whitespace-nowrap', className)}>
+      <span className={clsx('tabular flex items-baseline', className)}>
         <span className="mr-1.5 text-[0.6em] font-semibold opacity-60">{prefix}</span>
         {amount}
       </span>
     );
   }
   return (
-    <span className={clsx('tabular whitespace-nowrap', className)}>
-      {formatUGX(value, { sign, cents })}
-    </span>
+    <span className={clsx('tabular', className)}>{formatUGX(value, { sign, cents })}</span>
   );
 }
 

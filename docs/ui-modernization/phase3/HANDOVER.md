@@ -143,8 +143,53 @@ have become a false claim in this report.
 | Claimed mobile tiles cost ~300px | read off a 2× screenshot | measured: **149px**. Withdrawn |
 | A 56px edge fade dimmed the last digits of `UGX 76,666.67` | looking at it | narrowed to 20px |
 
-## 15. Git
+## 15. Independent adversarial review (§18)
 
-Branch `ui-modernization`, pushed. Commits: `00a74ea`, `4a27dcc`, `463655e`, `fc315c6`,
-`71c6bf4`, `f721054`, `68cfb9b`. Working tree clean. **Not merged. Not deployed. No pull request.
-Phase 4 not started.**
+**Commissioned, run, and it returned FAIL — correctly.** Full record in
+`INDEPENDENT-REVIEW.md`.
+
+It found that the blanket `whitespace-nowrap` I put on `Money` made three callers overflow
+instead of wrap. Two of them **lost a digit from a monetary figure on screen**: a member's own
+savings read `UGX 426,00` on `/profile` at 320px, and the share price read `UGX 10,00` on
+`/staff/shares` at 768px. Under this project's own classification that is a financial
+inaccuracy — CRITICAL.
+
+It also found that **my own money probe reported all three as clean**, because it measured the
+element's box rather than the text's ink; and that `hasRing` in the keyboard probe passed a
+*fully transparent* focus ring, which it demonstrated on the staff global search by showing its
+focused and unfocused screenshots were pixel-identical.
+
+I verified every one of those myself before acting, fixed all of them, fixed both instruments,
+and re-measured. **Zero clipped figures** across 85 page loads; **zero controls without a visible
+ring**; all gates re-run green. The review's first run also died on a rate limit and was resumed
+— the second run is the one reported, and it is the thorough one this phase needed.
+
+## 16. Git
+
+Branch `ui-modernization`, pushed. Working tree clean. **Not merged. Not deployed. No pull
+request. Phase 4 not started.**
+
+## 17. Verdict: **CONDITIONAL PASS**
+
+Not a PASS, and I want to be exact about why.
+
+The phase's own work holds up: the shell, navigation, skip link, drawer focus management, KPI
+container queries, edge fades, the sign-in resolution and the rail focus ring were all attacked
+by an independent reviewer who tried and failed to break them. No protected file was touched.
+Every gate is green.
+
+But the review found two CRITICAL defects that I introduced and that my instruments passed, and
+a phase whose stated premise is "measurement without looking misses what matters" proved that
+premise *on itself*. They are fixed and re-verified — but a verdict should reflect how the phase
+went, not only where it ended. It is conditional on:
+
+1. **UI-030 (MAJOR)** — the scroll architecture, evaluated and left for your decision.
+2. **UI-036 / the approved dashboard chrome (MAJOR)** — may it be edited? One split figure and
+   the panel heading sizes both wait on that answer.
+3. **`numbering-check` is BLOCKED**, not passed — it cannot run against this session's stack.
+4. **UI-048** — the staff/member sign-out asymmetry, which touches §12 and is yours.
+
+If you would rather I close items 1 and 2 before Phase 4, say so and I will treat them as the
+next authorized scope.
+
+**Stopping here. No Phase 4 work has begun.**

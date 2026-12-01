@@ -81,4 +81,5 @@ screenshots/
 # They hold throwaway probe scripts and screenshots, never a deliverable.
 /.rev*/
 /.audit-tmp-*/
+/.audit-scratch/
 /work/

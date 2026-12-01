@@ -1218,6 +1218,20 @@ the governance says the existing design wins until someone decides otherwise. Re
 | "11 checkbox sites" | **10**, in 8 files. Verified: `grep -ro border-control-border src/ \| wc -l` |
 | `tailwind.config.ts` asserted "text colours are used at full opacity" — false at 33 sites | Rewritten to state the real rule and the one exception, with the measured range (4.93–9.19:1) |
 
+## Phase 4 additions
+
+| ID | Severity | Finding | Status |
+| --- | --- | --- | --- |
+| UI-049 | **CRITICAL by impact** | `/staff/shares` at 768–810px cut `UGX 3.5M` by 6px against its own card. Three stat cards from 640px left ~110px of inside width for a figure needing 115px | **Fixed** — the stat row is three-up only from `lg`. Found by looking; the money probe had reported the page clean |
+| UI-050 | **MAJOR (instrument)** | The money probe skipped **every compact figure in the product**. Its text extraction rejected any element holding both its own text and a child, and the compact form renders its currency in a child span — so `UGX 3.5M` was invisible to the gate that exists to catch exactly that | **Fixed** and pinned with its own negative control |
+| UI-051 | **MAJOR (instrument)** | The probe's grouping key omitted the new defect flags, so a defective element was merged into a clean one sharing its class. A figure whose digits disagreed with its stated value was folded into a row reporting nothing wrong | **Fixed** — every flag is in the key |
+| UI-052 | MAJOR | The SACCO overview stated its headline figures twice within one eyeful, in two notations: `UGX 4,354,000` in the hero panel against `UGX 4.4M` in the tile 330px below. Two renderings of one number read as two numbers | **Fixed** — the duplicate panel removed, exact figures, both loan figures kept in one tile |
+| UI-036 | MAJOR | *(carried from Phase 2, approved for Phase 4.)* Two dashboard modules styled panel titles by tag `h3`; Phase 2's move to `h2` orphaned both rules, so `/staff/admin` showed two panel-title sizes | **Fixed** — rules match `:is(h2, h3, h4)`; one heading size measured across all four panels |
+| UI-053 | MINOR | The hero kicker pill stated the page identity a third time, above the heading, on every hero | **Fixed** — words kept below the heading; the role now also shows on mobile, where the header's role label does not |
+| UI-054 | INF | The dashboard chrome is 104 lines of `:global()` descendant overrides restating what components already say, coupled to tag names and DOM positions that any accessibility fix breaks. UI-036 is the second time this has silently orphaned a rule | **Recorded, not attempted.** Reducing it is the right next move and is a refactor, not a visual change |
+
+---
+
 ## Phase 3 additions
 
 | ID | Severity | Finding | Status |

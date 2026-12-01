@@ -93,7 +93,19 @@ const NOTES = {
   '/login': { defects: 'MAJOR-02 (closed). Craft floor: eyebrow above the headline; four generic trust badges', plan: 'Brand composition — recorded for a decision, not changed unilaterally', status: 'assessed', out: 'Eyebrow and trust badges are brand copy; await direction' },
   '/staff/desk': { defects: 'UI-036 heading sizes', plan: 'One heading scale', status: 'gate' },
   '/staff/loans-desk': { defects: 'UI-036 heading sizes', plan: 'One heading scale', status: 'gate' },
-  '/staff/finance': { defects: 'One split figure at 320 inside the approved chrome', plan: 'Chrome now editable; not yet addressed', status: 'pending' },
+  '/staff/finance': { defects: 'Rendered the hero changed in batch 2; one split figure at 320 inside the approved chrome', plan: 'Hero kicker retired (accountant desk). Chrome reduction not attempted', status: 'gate', out: 'Split figure at 320 inside the chrome' },
+
+  // Added after an independent review pointed out that three routes rendering
+  // a component this phase rewrote were recorded as unassessed. The headline
+  // count was undercounting its own work, which is a bookkeeping error in the
+  // same family as overclaiming and is corrected the same way.
+  '/': { defects: 'Hero kicker pill stated the page identity a third time', plan: 'Kicker retired, words kept below the heading', status: 'done' },
+  '/staff/savings/collect': { defects: 'Hero kicker pill (field officer desk)', plan: 'Kicker retired; role moved into the supporting line, where a phone shows it', status: 'done' },
+
+  // Changed while resolving the review's MAJOR-A.
+  '/staff/savings': { defects: 'Rounded notation (UGX4.4M for 4,354,000); then a lost trailing zero at 320 once made exact', plan: 'Exact figures; stat grids one column below 420px', status: 'done' },
+  '/staff/finance/income-expenses': { defects: 'Rounded notation on two figures', plan: 'Exact figures', status: 'done' },
+  '/staff/membership-fees': { defects: 'Rounded notation', plan: 'Exact figures', status: 'done' },
 };
 
 const all = routes().sort();

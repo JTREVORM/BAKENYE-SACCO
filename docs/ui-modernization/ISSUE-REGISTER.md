@@ -1218,6 +1218,23 @@ the governance says the existing design wins until someone decides otherwise. Re
 | "11 checkbox sites" | **10**, in 8 files. Verified: `grep -ro border-control-border src/ \| wc -l` |
 | `tailwind.config.ts` asserted "text colours are used at full opacity" — false at 33 sites | Rewritten to state the real rule and the one exception, with the measured range (4.93–9.19:1) |
 
+## Phase 4 — found by the independent review
+
+| ID | Severity | Finding | Status |
+| --- | --- | --- | --- |
+| UI-055 | **MAJOR** | The phase authored a financial presentation standard forbidding misleading abbreviated notation and shipped it violated: `/staff` dropped rounded figures while `/staff/shares`, `/staff/savings`, `/staff/finance/income-expenses` and `/staff/membership-fees` kept them, so one share capital read `UGX 3,450,000` on one screen and `UGX3.5M` (over by 50,000) on another. **Phase 4 made this worse** — before it, both screens agreed | **Fixed** — every call site exact; `FundsStrip`'s dead `fullAmounts` path removed. Chart axis labels keep a labelled abbreviated scale, now a written exception |
+| UI-056 | **CRITICAL by impact** | Removing rounded notation from `/staff/savings` then rendered `UGX 4,354,00` at 320px — a lost trailing zero readable as 435,400. **I caused it, the probe caught it, and I misread the probe as an artefact**; the screenshot settled it | **Fixed** — stat grids one column below 420px |
+| UI-057 | **MAJOR (instrument)** | The probe examined an element only when its *entire* text was an amount, so every figure sharing a line with other words was never checked — about one occurrence in five on `/staff`. Proved by the reviewer using the probe's own module: four defects, zero reported | **Fixed** — amounts inside mixed text are located and measured on their own |
+| UI-058 | **MAJOR (instrument)** | `elementFromPoint` answers only inside the viewport, so the occlusion check was **silently inert below the fold** — on a real page, most of it | **Fixed** — elements are scrolled into view first, and the page is waited on until its height holds still |
+| UI-059 | MAJOR (instrument) | Occlusion could not be made deterministic: three identical runs gave 2, 1 and 0 hits on a figure that direct hit-testing and two screenshots show is clean | **Resolved by design** — occlusion reports `needsEye` for human confirmation; the blocking signal is geometric (ink leaving the box a reader perceives). Blocking gate now 0 across three consecutive runs |
+| UI-060 | MINOR | The `/staff` footnote split between `UGX` and `800,000` at 1440 — **in this phase's own committed evidence, which I had looked at and accepted** | **Fixed** — the figure is a node with a narrow, tested `nowrap` |
+| UI-061 | MINOR | `/staff` at 320 ellipsised `UGX 76,666.67 due`; one digit of growth from losing a digit silently | **Fixed** — the reminder detail no longer truncates |
+| UI-062 | COSMETIC | Deleting `HeroKicker` orphaned five CSS rules targeting `[data-hero] p:first-child` — **the identical failure mode UI-036 documented, committed by the commit documenting it** | **Fixed** — the rules name `[data-hero-context]` instead of a DOM position |
+| UI-063 | COSMETIC | The 15rem grid comment justified itself with five tiles when four remained; the Tailwind column classes on that grid were inert | **Fixed** — back to 16rem with an accurate comment; dead classes removed |
+| UI-064 | MINOR | The coverage matrix recorded three routes as unassessed whose rendered output this phase changed | **Fixed** — 10 → 16 routes changed and inspected |
+
+---
+
 ## Phase 4 additions
 
 | ID | Severity | Finding | Status |

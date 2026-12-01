@@ -7,7 +7,7 @@ Roles column: observed from the Phase 4 access sweep.
 
 Status key: ✅ redesigned or gate-corrected, inspected in a browser · — assessed and deliberately unchanged · ☐ **not assessed in Phase 4**.
 
-**Coverage: 10 routes changed and inspected, 1 assessed and left unchanged, 72 not assessed in Phase 4** out of 83.
+**Coverage: 16 routes changed and inspected, 1 assessed and left unchanged, 66 not assessed in Phase 4** out of 83.
 
 ## Authentication
 
@@ -16,12 +16,12 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/login` | _the sweep signs in, so it never sees this signed-out_ | MAJOR-02 (closed). Craft floor: eyebrow above the headline; four generic trust badges | Brand composition — recorded for a decision, not changed unilaterally | — | ✅ | ☐ | Eyebrow and trust badges are brand copy; await direction |
-| `/forgot-password` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/reset-password` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/login` | anonymous | MAJOR-02 (closed). Craft floor: eyebrow above the headline; four generic trust badges | Brand composition — recorded for a decision, not changed unilaterally | — | ✅ | ☐ | Eyebrow and trust badges are brand copy; await direction |
+| `/forgot-password` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member, anonymous | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/reset-password` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member, anonymous | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/change-password` | _the sweep signs in, so it never sees this signed-out_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/no-member-record` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/help` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/help` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member, anonymous | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Member portal — overview
 
@@ -30,7 +30,7 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/` | member | Hero kicker pill stated the page identity a third time | Kicker retired, words kept below the heading | ✅ | ✅ | ✅ | — |
 | `/more` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/notifications` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
@@ -91,7 +91,7 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 | `/staff/admin` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | UI-036: two panel-title sizes on one page; UI-041 Recent Transactions hides 111px | One heading scale (done). Table column fit still open | ✅ | ✅ | ✅ | Recent Transactions still hides the Status and Open columns at 1440 |
 | `/staff/desk` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | UI-036 heading sizes | One heading scale | ✅ | ✅ | ✅ | — |
 | `/staff/loans-desk` | super_admin, admin, manager, cashier, loan_officer, accountant, viewer | UI-036 heading sizes | One heading scale | ✅ | ✅ | ✅ | — |
-| `/staff/savings/collect` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/savings/collect` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | Hero kicker pill (field officer desk) | Kicker retired; role moved into the supporting line, where a phone shows it | ✅ | ✅ | ✅ | — |
 
 ## Members register
 
@@ -105,7 +105,7 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 | `/staff/members/[id]/edit` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/members/[id]/ledger` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/members/new` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/membership-fees` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/membership-fees` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | Rounded notation | Exact figures | ✅ | ✅ | ✅ | — |
 
 ## Savings module
 
@@ -114,7 +114,7 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/savings` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/savings` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | Rounded notation (UGX4.4M for 4,354,000); then a lost trailing zero at 320 once made exact | Exact figures; stat grids one column below 420px | ✅ | ✅ | ✅ | — |
 | `/staff/savings/record` | super_admin, admin, manager, cashier, field_officer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/savings/records` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/savings/performance` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
@@ -162,11 +162,11 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/finance` | super_admin, admin, manager, cashier, accountant | One split figure at 320 inside the approved chrome | Chrome now editable; not yet addressed | ☐ | ☐ | ☐ | — |
+| `/staff/finance` | super_admin, admin, manager, cashier, accountant | Rendered the hero changed in batch 2; one split figure at 320 inside the approved chrome | Hero kicker retired (accountant desk). Chrome reduction not attempted | ✅ | ✅ | ✅ | Split figure at 320 inside the chrome |
 | `/staff/finance/[type]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/finance/accounts` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/finance/expenses` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/income-expenses` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/income-expenses` | super_admin, admin, manager, cashier, accountant | Rounded notation on two figures | Exact figures | ✅ | ✅ | ✅ | — |
 | `/staff/finance/ledger` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/finance/payments` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/finance/receipts` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |

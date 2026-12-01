@@ -7,7 +7,7 @@ Run before any Phase 4 interface work. Baseline `65e56db`; this gate ends at `f1
 | Defect | Where it was | Status now |
 | --- | --- | --- |
 | F1 — a member's savings rendered `UGX 426,00` | `/profile`, `/reports` @320 | **Gone.** Measured: ink inside its box at 320/345/360/390/768/834; screenshot read by eye |
-| F2 — the share price rendered `UGX 10,00` | `/staff/shares` @768–810 | **Gone.** Renders `UGX 10,000` complete; screenshot read by eye |
+| F2 — the share price rendered `UGX 10,00` | `/staff/shares` @768–810 | **Gone.** Renders `UGX 10,000` complete — on two lines, with the currency above the digits. The ledger recorded that split; this sentence originally did not, which an independent review flagged. Complete and readable is the safe failure; it is not the tidy one |
 | F3 — a hero figure 43px outside its panel | `/staff` @320 | **Gone.** Both figures complete and inside the card; 2px of glyph box, nothing visible |
 
 Across **327 monetary elements on 85 page loads**: **0 clipped, 0 wrong digits, 0 lost signs.**

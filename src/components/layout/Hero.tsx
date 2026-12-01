@@ -74,28 +74,17 @@ export function HeroShell({
   );
 }
 
-/**
- * The line that says which dashboard this is.
+/*
+ * `HeroKicker` lived here and has been removed along with its last caller.
  *
- * It used to be a tracked-uppercase block sitting directly above the `<h1>` —
- * the "kicker above heading" pattern the detector flags, and a shape this
- * product uses nowhere else. An earlier pass answered that by deleting the
- * words, which on the member hero removed "Member Dashboard" outright and lost
- * real information; that was reverted.
- *
- * So the words stay and only the shape changes. A pill is what the heroes
- * already use for hero metadata — the member number and the status badge sit
- * a few lines below it — so this reads as the same family instead of as a
- * borrowed magazine device, and it no longer needs letter-spacing to justify
- * itself.
+ * It rendered the "which dashboard is this" label as a pill above the `<h1>`.
+ * Phase 3 introduced it to keep those words after an earlier pass deleted them
+ * outright; phase 4 keeps the words but moves them below the heading, where
+ * they read as supporting context. On every hero the label was also stated
+ * elsewhere on the same screen — by the rail, by the header, or by both — so
+ * what has gone is a third copy in the one position the craft floor bans, not
+ * a piece of information.
  */
-function HeroKicker({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-label-md text-secondary-fixed-dim inline-flex items-center rounded-full bg-white/10 px-3 py-1 font-semibold ring-1 ring-inset ring-white/20">
-      {children}
-    </p>
-  );
-}
 
 /** The gold rule that sits under every hero headline. */
 function GoldRule({ className }: { className?: string }) {
@@ -226,16 +215,21 @@ export function WelcomeHero({
         ) : null
       }
     >
-      <HeroKicker>{roleName} Dashboard</HeroKicker>
-      <h1 className="mt-2 text-[26px] font-bold leading-[1.15] tracking-tight text-white md:text-[36px]">
+      {/* The role pill that sat above this heading has gone. It said
+          "<role> Dashboard" while the rail showed Dashboard as the current
+          section and the header showed the role beside the avatar — three
+          statements of one fact, the top one in the eyebrow position the
+          craft floor bans. The role itself is not lost: it moves into the
+          supporting line, where it is also visible on a phone, which the
+          header's role label is not. */}
+      <h1 className="text-[26px] font-bold leading-[1.15] tracking-tight text-white md:text-[36px]">
         Welcome back, {first}
       </h1>
-      {/* Under the headline, as in `BrandHero`. Trailing the subtitle it was a
-          64px bar with nothing after it, which reads as something unfinished
-          rather than as the brand accent it is. */}
       <GoldRule className="mt-3" />
       <p className="text-body-lg mt-3 text-white/80">
-        {today} <span className="text-white/50">·</span> {subtitle}
+        {today} <span className="text-white/50">·</span>{' '}
+        <span className="font-semibold text-secondary-fixed-dim">{roleName}</span>{' '}
+        <span className="text-white/50">·</span> {subtitle}
       </p>
     </HeroShell>
   );
@@ -261,11 +255,17 @@ export function MemberHero({
 
   return (
     <HeroShell artwork="community" priority>
-      <HeroKicker>Member Dashboard</HeroKicker>
-      <h1 className="mt-2 text-[24px] font-bold leading-[1.15] tracking-tight text-white md:text-[32px]">
+      {/* Same change as `WelcomeHero`: the "Member Dashboard" pill sat above
+          this heading while the desktop header said "Member portal / My
+          account" just above it. The words stay — as the supporting line
+          below, where they read as context rather than as a kicker. */}
+      <h1 className="text-[24px] font-bold leading-[1.15] tracking-tight text-white md:text-[32px]">
         Welcome, {first}
       </h1>
       <GoldRule className="mt-3" />
+      <p className="text-label-md mt-3 font-semibold uppercase tracking-[0.08em] text-secondary-fixed-dim">
+        Member Dashboard
+      </p>
       <div className="mt-3 flex flex-wrap items-center gap-2.5">
         {memberNo ? (
           <span className="tabular text-label-md rounded-full bg-white/15 px-3 py-1 font-semibold text-white ring-1 ring-inset ring-white/20">

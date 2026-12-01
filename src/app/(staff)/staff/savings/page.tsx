@@ -115,7 +115,14 @@ async function Board({
       />
 
       {/* ------------------------------------------------------- headline */}
-      <section className="gap-gutter grid grid-cols-2 lg:grid-cols-4">
+      {/* One column on the narrowest phones.
+        Two cards across at 320px leaves each about 145px of inside width, and
+        `UGX 4,354,000` at display size needs more — so the total savings held
+        rendered as `UGX 4,354,00`, a lost trailing zero readable as 435,400.
+        I caused that by making these figures exact without checking this
+        width; the money probe caught it, I mistook it for an artefact, and
+        the screenshot settled it. The figure decides the column count. */}
+      <section className="gap-gutter grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4">
         <Tile label="Total savings held" money={dash.total_savings} icon="savings" />
         <Tile
           label="Saved this period"
@@ -128,7 +135,7 @@ async function Board({
       </section>
 
       {/* ------------------------------------------------ activity counts */}
-      <section className="bg-surface shadow-card grid grid-cols-2 gap-4 rounded-xl p-4 sm:grid-cols-4">
+      <section className="bg-surface shadow-card grid grid-cols-1 min-[420px]:grid-cols-2 gap-4 rounded-xl p-4 sm:grid-cols-4">
         <Count label="Members who saved" value={dash.saving_members} tone="text-tertiary" />
         <Count label="Deposits" value={dash.deposit_count} />
         <Count label="Active members" value={dash.total_members} />
@@ -194,9 +201,10 @@ function Tile({
         <Icon name={icon} size={20} />
       </div>
       <p className="text-label-md font-label-md text-on-surface-variant mb-1">{label}</p>
+      {/* Exact: `UGX4.4M` overstated total savings of 4,354,000 by 46,000,
+          and disagreed with the same figure on /staff. */}
       <Money
         value={money}
-        compact
         className={clsx('text-display-currency font-display-currency', tone ?? 'text-on-surface')}
       />
     </div>

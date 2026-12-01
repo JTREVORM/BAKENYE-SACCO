@@ -115,7 +115,7 @@ async function Summary({ from, to }: { from: string; to: string }) {
           <p className="text-label-md font-label-md relative z-10 opacity-80">
             {surplus >= 0 ? 'Net surplus' : 'Net deficit'}
           </p>
-          <Money value={Math.abs(surplus)} compact className="text-display-currency font-display-currency relative z-10 mt-1" />
+          <Money value={Math.abs(surplus)} className="text-display-currency font-display-currency relative z-10 mt-1" />
         </div>
       </section>
 
@@ -133,7 +133,7 @@ function Total({ label, value, tone }: { label: string; value: unknown; tone: 't
   return (
     <div className="bg-surface shadow-card rounded-xl p-5">
       <p className="text-label-md font-label-md text-on-surface-variant mb-1">{label}</p>
-      <Money value={value} compact className={clsx('text-display-currency font-display-currency', tone === 'tertiary' ? 'text-tertiary' : 'text-error')} />
+      <Money value={value} className={clsx('text-display-currency font-display-currency', tone === 'tertiary' ? 'text-tertiary' : 'text-error')} />
     </div>
   );
 }

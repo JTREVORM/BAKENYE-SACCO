@@ -100,9 +100,16 @@ async function Register({ canSell }: { canSell: boolean }) {
           <p className="text-label-md font-label-md text-primary-fixed-dim relative z-10">
             Total share capital
           </p>
+          {/* Exact, not `UGX3.5M`.
+              The overview dropped abbreviated notation and this screen kept
+              it, so the same share capital read `UGX 3,450,000` on /staff and
+              `UGX3.5M` here — an intra-screen duplicate turned into a
+              cross-screen contradiction, overstating by 50,000. An
+              independent review caught it. The rule is the one in
+              FINANCIAL-PRESENTATION-STANDARD.md: show the figure and size for
+              it. */}
           <Money
             value={totalValue}
-            compact
             className="text-display-currency font-display-currency relative z-10 mt-1"
           />
         </div>

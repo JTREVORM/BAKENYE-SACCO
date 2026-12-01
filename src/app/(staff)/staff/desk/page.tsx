@@ -41,7 +41,7 @@ export default async function CashierDesk() {
 
       {can(user, 'finance.view') ? (
         <Suspense fallback={<StatGridSkeleton />}>
-          <FundsStrip fullAmounts />
+          <FundsStrip />
         </Suspense>
       ) : null}
 

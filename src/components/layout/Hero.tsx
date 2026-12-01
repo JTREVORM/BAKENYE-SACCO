@@ -128,7 +128,7 @@ export function BrandHero({
         {title}
       </h1>
       <GoldRule className="mt-3" />
-      <p className="text-label-md mt-3 font-semibold uppercase tracking-[0.08em] text-secondary-fixed-dim">
+      <p data-hero-context className="text-label-md mt-3 font-semibold uppercase tracking-[0.08em] text-secondary-fixed-dim">
         {context}
       </p>
       <p className="text-body-lg mt-2 max-w-md text-white/80">{description}</p>
@@ -263,7 +263,7 @@ export function MemberHero({
         Welcome, {first}
       </h1>
       <GoldRule className="mt-3" />
-      <p className="text-label-md mt-3 font-semibold uppercase tracking-[0.08em] text-secondary-fixed-dim">
+      <p data-hero-context className="text-label-md mt-3 font-semibold uppercase tracking-[0.08em] text-secondary-fixed-dim">
         Member Dashboard
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2.5">

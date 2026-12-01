@@ -65,14 +65,22 @@ const browser = await chromium.launch({
   console.log('\nMoney probe — negative controls (each MUST be detected):');
   for (const c of cases.filter((x) => x.expect)) {
     const row = byCase.get(c.id);
-    const detected = !!row && (row.clipped || row.wrongDigits || row.escapesParent || row.signLost);
-    check(`${c.id}  "${c.text}"`, detected, detected ? (row.reason || (row.wrongDigits ? 'digits disagree with the stated value' : 'overflows its box')) : 'NOT DETECTED');
+    // `needsEye` counts as detection. The probe seeing a defect and the gate
+    // blocking on it are two different questions: occlusion cannot be made
+    // deterministic on this product, so it is reported for a person to confirm
+    // rather than failing a build. The control still has to prove the probe
+    // can see it.
+    const detected = !!row && (row.clipped || row.wrongDigits || row.escapesParent || row.escapesFrame || row.signLost || row.needsEye);
+    const how = detected
+      ? (row.reason || row.eyeReason || (row.wrongDigits ? 'digits disagree with the stated value' : 'overflows its box'))
+      : 'NOT DETECTED';
+    check(`${c.id}  "${c.text}"`, detected, how);
   }
 
   console.log('\nMoney probe — positive controls (each MUST NOT be detected):');
   for (const c of cases.filter((x) => !x.expect)) {
     const row = byCase.get(c.id);
-    const flagged = !!row && (row.clipped || row.wrongDigits || row.signLost);
+    const flagged = !!row && (row.clipped || row.wrongDigits || row.signLost || row.needsEye);
     check(`${c.id}  "${c.text}"`, !flagged, flagged ? `false positive: ${row.reason || 'wrongDigits'}` : 'correctly clean');
   }
   await ctx.close();

@@ -96,6 +96,21 @@
   <div class="narrow-clip"><span class="money" data-case="BAD-8" data-expect-detect="clipped"><span>UGX</span>3.5M</span></div>
 </div>
 
+<div class="case"><span class="tag">BAD-9 amount inside mixed text, truncated (loses a trailing zero)</span>
+  <div class="ellipsis" style="width:150px"><span class="money" data-case="BAD-9" data-expect-detect="clipped">1 loan running · UGX 800,000 lent</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-10 amount inside mixed text, cut by a clipping ancestor</span>
+  <div class="narrow-clip" style="width:90px"><span class="money" data-case="BAD-10" data-expect-detect="clipped">5 × UGX 10,000</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-11 LEADING digits painted over by an opaque sibling</span>
+  <div class="row" style="position:relative">
+    <div class="cell opaque" style="position:absolute;left:0;top:0;width:60px;height:24px"></div>
+    <div class="cell" style="width:200px;white-space:nowrap"><span class="money" data-case="BAD-11" data-expect-detect="clipped">UGX 104,568,166.69</span></div>
+  </div>
+</div>
+
 <h2>Must NOT be detected</h2>
 
 <div class="case"><span class="tag">OK-1 ordinary figure with room</span>
@@ -119,6 +134,9 @@
     <span class="money" data-case="OK-5b">UGX 500</span> ·
     <span class="money" data-case="OK-5c">UGX 0.02</span>
   </div>
+</div>
+<div class="case"><span class="tag">OK-8 amount inside mixed text, with room</span>
+  <div class="wide"><span class="money" data-case="OK-8">1 loan running · UGX 800,000 lent</span></div>
 </div>
 <div class="case"><span class="tag">OK-7 compact figure with room</span>
   <div class="wide"><span class="money" data-case="OK-7"><span>UGX</span>3.5M</span></div>

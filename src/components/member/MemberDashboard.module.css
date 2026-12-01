@@ -8,7 +8,7 @@
 .dashboard :global([data-sidebar] > div:last-child) { background: linear-gradient(100deg,#ffffff08,#c4a35120); margin: 12px; border-radius: 18px; border: 1px solid #ffffff12; }
 .dashboard :global([data-member-dashboard] [data-hero] > div:last-child) { min-height: 220px; align-items: center; padding: 30px 34px; }
 .dashboard :global([data-hero] h1) { overflow-wrap: anywhere; }
-.dashboard :global([data-hero] p:first-child) { font-size: 13px; font-weight: 700; }
+.dashboard :global([data-hero] [data-hero-context]) { font-size: 13px; font-weight: 700; }
 .dashboard :global([data-hero] p:last-of-type) { font-size: 16px; max-width: 560px; color: #e2eafa; margin-top: 16px; }
 .content { display: flex; flex-direction: column; gap: 20px; padding-bottom: 12px; }
 .accountHeader { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 82px; padding: 14px 32px; border-bottom: 1px solid #e5ebf4; }
@@ -101,7 +101,7 @@
   .content { gap: 16px; padding-top: 16px; }
   .dashboard :global([data-member-dashboard] [data-hero] > div:last-child) { padding: 26px 22px; min-height: 234px; }
   .dashboard :global([data-member-dashboard] [data-hero] > img) { width: 420% !important; left: -130% !important; object-position: left 55%; }
-  .dashboard :global([data-hero] p:first-child) { font-size: 12px; }
+  .dashboard :global([data-hero] [data-hero-context]) { font-size: 12px; }
   .dashboard :global([data-hero] p:last-of-type) { font-size: 14px; line-height: 1.7; }
   .balanceGrid { grid-template-columns: 1fr; gap: 14px; }
   .balanceCard { padding: 20px; gap: 18px; }

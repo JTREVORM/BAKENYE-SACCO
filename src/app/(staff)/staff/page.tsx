@@ -89,7 +89,7 @@ export default async function StaffDashboard({
 
       {seesFinance ? (
         <Suspense fallback={<StatGridSkeleton />}>
-          <FundsStrip fullAmounts />
+          <FundsStrip />
         </Suspense>
       ) : null}
 
@@ -187,8 +187,12 @@ async function Metrics() {
     );
   }
 
+  // No column utilities on the grid below: `OverviewDashboard.module.css`
+  // sets its columns with a higher-specificity rule, so `lg:grid-cols-*` here
+  // would be inert. Leaving dead classes in place implies a layout decision
+  // that is not being made here.
   return (
-    <section data-overview-metrics aria-label="SACCO overview" className="grid grid-cols-2 gap-3 sm:gap-gutter lg:grid-cols-3 xl:grid-cols-5">
+    <section data-overview-metrics aria-label="SACCO overview" className="grid gap-3 sm:gap-gutter">
         <KpiCard
           icon="group"
           tone="primary"
@@ -237,9 +241,20 @@ async function Metrics() {
           tone={m.overdue_count > 0 ? 'danger' : 'warning'}
           label="Loans Outstanding"
           value={<Money value={m.outstanding_loans} />}
-          footnote={`${m.active_loan_count} ${m.active_loan_count === 1 ? 'loan' : 'loans'} running${
-            m.overdue_count > 0 ? ` · ${m.overdue_count} overdue` : ''
-          } · ${formatUGX(m.active_loan_value)} lent`}
+          footnote={
+            // The figure is a node, not part of the template string, so it can
+            // be held together. A footnote has none of the protection the tile
+            // value has, and at 1440 this line broke between "UGX" and
+            // "800,000" — visible in this phase's own committed evidence and
+            // caught by an independent review, not by me. `nowrap` here is the
+            // narrow, tested exception the standard allows: one figure, in one
+            // line of supporting text that has room for it.
+            <>
+              {m.active_loan_count} {m.active_loan_count === 1 ? 'loan' : 'loans'} running
+              {m.overdue_count > 0 ? ` · ${m.overdue_count} overdue` : ''} ·{' '}
+              <Money value={m.active_loan_value} className="whitespace-nowrap" /> lent
+            </>
+          }
           href="/staff/loans"
         />
     </section>
@@ -479,7 +494,15 @@ async function UpcomingReminders() {
                   <span className="block truncate text-body-md font-semibold text-on-surface">
                     {r.title}
                   </span>
-                  <span className="block truncate text-label-md font-normal text-on-surface-variant">
+                  {/* Not truncated.
+                      `r.detail` carries an amount — "UGX 76,666.67 due" — and
+                      at 320px this line was ellipsis-truncated to
+                      "UGX 76,666.67 du…". Today only the word is lost, but the
+                      figure sits one digit of SACCO growth away from losing a
+                      digit silently, on a route and width the gate covers.
+                      A reminder may take a second line; a figure may not be
+                      shortened. */}
+                  <span className="block text-label-md font-normal text-on-surface-variant">
                     {r.detail}
                   </span>
                 </span>

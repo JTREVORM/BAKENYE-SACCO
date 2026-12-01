@@ -60,7 +60,7 @@ export default async function AdministrationDashboard({
           straight from the account ledger. */}
       {seesFinance ? (
         <Suspense fallback={<StatGridSkeleton />}>
-          <FundsStrip fullAmounts />
+          <FundsStrip />
         </Suspense>
       ) : null}
 

@@ -150,7 +150,6 @@ function Figure({ label, value, tone }: { label: string; value: unknown; tone?: 
       <dd>
         <Money
           value={value}
-          compact
           className={clsx('text-body-lg font-body-lg mt-0.5 font-bold', tone ?? 'text-on-surface')}
         />
       </dd>

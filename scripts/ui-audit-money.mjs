@@ -52,6 +52,33 @@ const WIDTHS = [
 ];
 
 
+
+/**
+ * Wait until the page has stopped moving.
+ *
+ * These dashboards stream their panels in through Suspense, so a fixed delay
+ * is a guess that is sometimes wrong — and when it is wrong, the probe walks a
+ * page whose layout is still changing underneath it. That produced occlusion
+ * reports on `/staff/admin` that came and went between otherwise identical
+ * runs: 2, then 1, then 0. A gate that answers differently each run is not a
+ * gate, and the fault was the measurement moment, not the check.
+ *
+ * So: let the network go quiet, then watch the document height until it holds
+ * still twice in a row before measuring anything.
+ */
+async function settle(page) {
+  await page.waitForLoadState('networkidle').catch(() => {});
+  let last = -1;
+  let stable = 0;
+  for (let i = 0; i < 40 && stable < 2; i += 1) {
+    const h = await page.evaluate(() => document.documentElement.scrollHeight
+      + (document.querySelector('.overflow-y-auto')?.scrollHeight ?? 0));
+    stable = h === last ? stable + 1 : 0;
+    last = h;
+    await page.waitForTimeout(120);
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium',
@@ -86,9 +113,9 @@ async function run() {
       for (const route of audience.routes) {
         try {
           await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
-          await page.waitForTimeout(1300);
+          await settle(page);
           const rows = await page.evaluate(probe);
-          const bad = rows.filter((r) => r.clipped || r.split || r.tiny || r.escapesParent || r.wrongDigits);
+          const bad = rows.filter((r) => r.clipped || r.split || r.tiny || r.escapesParent || r.escapesFrame || r.wrongDigits || r.needsEye);
           report.push({ audience: audience.label, width: name, route, amounts: rows.length, defects: bad });
           const flag = bad.length ? `${bad.length} DEFECT` : 'ok';
           console.log(`${audience.label} @${name} ${route.padEnd(22)} ${String(rows.length).padStart(3)} amounts  ${flag}`);

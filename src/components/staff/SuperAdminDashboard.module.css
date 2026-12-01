@@ -15,7 +15,7 @@
 .dashboard :global([data-hero] > div:nth-child(3)) { background: linear-gradient(0deg,#061e3c40,transparent 65%); }
 .dashboard :global([data-hero] > div:last-child) { min-height: 170px; padding: 26px 36px 24px; align-items: flex-end; gap: 20px; }
 .dashboard :global([data-hero] h1) { font-size: 38px; letter-spacing: -.025em; }
-.dashboard :global([data-hero] p:first-child) { color: #ffc400; font-size: 16px; letter-spacing: .12em; }
+.dashboard :global([data-hero] [data-hero-context]) { color: #ffc400; font-size: 16px; letter-spacing: .12em; }
 .dashboard :global([data-hero] p:last-of-type) { color: white; font-size: 18px; margin-top: 6px; }
 .dashboard :global([data-hero] a) { color: white; border: 1px solid #ffffffa0; border-radius: 20px; background: linear-gradient(110deg,#ffffff30,#061f41); backdrop-filter: blur(8px); box-shadow: 0 3px 8px #0003; }
 .dashboard :global([data-hero] .bg-gold-gradient) { width: 59px; height: 5px; background: #ffbf10; margin-top: 14px; }

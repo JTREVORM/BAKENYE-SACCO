@@ -22,7 +22,10 @@
   line-height: 1.18;
   margin-top: 9px;
 }
-.overview :global([data-overview-dashboard] > [data-hero] p:first-child) {
+/* Retargeted from `p:first-child`, which stopped matching when the kicker
+   was removed and the <h1> became the first child. Positional selectors in
+   this chrome have now silently orphaned twice; this one names its target. */
+.overview :global([data-overview-dashboard] > [data-hero] [data-hero-context]) {
   font-size: 14px;
   letter-spacing: .08em;
 }
@@ -94,9 +97,14 @@
 @media (max-width: 479px) {
   .overview :global([data-overview-metrics]) { grid-template-columns: minmax(0, 1fr); }
 }
-/* 15rem, not 16rem. The overview carries five headline figures; at a 16rem
-   minimum only four fit inside `max-w-content`, which left the fifth alone
-   on a row of its own beside three tiles' worth of empty space. 15rem fits
-   all five and still leaves room for the longest figure the SACCO holds —
-   measured, not assumed, at 320 through 1920. */
-.overview :global([data-overview-metrics]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+/* 15rem, not 16rem.
+   This was narrowed while the overview briefly carried five headline figures,
+   so that five would fit inside `max-w-content`. The fifth was merged away in
+   the same commit and the justification outlived it — an independent review
+   caught the comment describing a layout that no longer existed. Four tiles
+   fit at 16rem, so 15rem now buys nothing and costs headroom: it is the width
+   each figure has to live in. Returned to 16rem.
+
+   Note this rule beats the Tailwind column utilities on the element
+   (specificity 0-2-0 against 0-1-0), so the grid is set here and only here. */
+.overview :global([data-overview-metrics]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }

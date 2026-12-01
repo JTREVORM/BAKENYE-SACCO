@@ -13,16 +13,14 @@
       "control": "mobile menu",
       "opened": true,
       "closedByEscape": true,
-      "focusAfter": "BODY"
+      "focusAfter": "Open menu"
     }
   ],
   "overlaps": [
     {
       "route": "/",
-      "total": 2,
-      "byKind": {
-        "dialog over page (intentional)": 2
-      }
+      "total": 0,
+      "byKind": {}
     },
     {
       "route": "/savings",

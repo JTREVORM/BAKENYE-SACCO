@@ -1,0 +1,124 @@
+[
+  {
+    "width": 1440,
+    "label": "sidebar active item (text + gold marker on navy)",
+    "route": "/staff/admin",
+    "need": 4.5,
+    "ratio": 11.12,
+    "textPixels": 1066,
+    "groundPixels": 44054,
+    "coverage": 2.4,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "label": "sidebar inactive item on navy",
+    "route": "/staff/admin",
+    "need": 4.5,
+    "ratio": 7.34,
+    "textPixels": 957,
+    "groundPixels": 44163,
+    "coverage": 2.1,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "label": "hero headline over photograph",
+    "route": "/staff/admin",
+    "need": 3,
+    "ratio": 13.79,
+    "textPixels": 16336,
+    "groundPixels": 81520,
+    "coverage": 16.7,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "label": "hero kicker pill over photograph",
+    "route": "/staff/admin",
+    "need": 4.5,
+    "ratio": 6.54,
+    "textPixels": 2677,
+    "groundPixels": 21611,
+    "coverage": 11,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "label": "member hero headline over photograph",
+    "route": "/",
+    "need": 3,
+    "ratio": 14.03,
+    "textPixels": 16756,
+    "groundPixels": 48012,
+    "coverage": 25.9,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "label": "Sign In button label on gradient",
+    "route": "/login",
+    "need": 4.5,
+    "ratio": 12.41,
+    "textPixels": 1478,
+    "groundPixels": 106402,
+    "coverage": 1.4,
+    "pass": true
+  },
+  {
+    "width": 390,
+    "label": "sidebar active item (text + gold marker on navy)",
+    "route": "/staff/admin",
+    "notRendered": true
+  },
+  {
+    "width": 390,
+    "label": "sidebar inactive item on navy",
+    "route": "/staff/admin",
+    "notRendered": true
+  },
+  {
+    "width": 390,
+    "label": "hero headline over photograph",
+    "route": "/staff/admin",
+    "need": 3,
+    "ratio": 12.96,
+    "textPixels": 8594,
+    "groundPixels": 31270,
+    "coverage": 21.6,
+    "pass": true
+  },
+  {
+    "width": 390,
+    "label": "hero kicker pill over photograph",
+    "route": "/staff/admin",
+    "need": 4.5,
+    "ratio": 6.33,
+    "textPixels": 2674,
+    "groundPixels": 21614,
+    "coverage": 11,
+    "pass": true
+  },
+  {
+    "width": 390,
+    "label": "member hero headline over photograph",
+    "route": "/",
+    "need": 3,
+    "ratio": 7.17,
+    "textPixels": 8860,
+    "groundPixels": 31004,
+    "coverage": 22.2,
+    "pass": true
+  },
+  {
+    "width": 390,
+    "label": "Sign In button label on gradient",
+    "route": "/login",
+    "need": 4.5,
+    "ratio": 12.41,
+    "textPixels": 1700,
+    "groundPixels": 73820,
+    "coverage": 2.3,
+    "pass": true
+  }
+]

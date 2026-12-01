@@ -38,8 +38,8 @@ const OUT = process.argv[3] ?? 'docs/ui-modernization/phase3/money.json';
 const PASSWORD = process.env.AUDIT_PASSWORD ?? 'AuditPass!2026';
 
 /** Routes worth asking about, per audience. */
-const STAFF = ['/staff/admin', '/staff', '/staff/members', '/staff/transactions', '/staff/savings', '/staff/loans', '/staff/finance'];
-const MEMBER = ['/', '/savings', '/loans', '/transactions', '/profile'];
+const STAFF = ['/staff/admin', '/staff', '/staff/members', '/staff/transactions', '/staff/savings', '/staff/loans', '/staff/finance', '/staff/reports', '/staff/shares'];
+const MEMBER = ['/', '/savings', '/loans', '/transactions', '/profile', '/statements', '/reports', '/shares'];
 
 /** The widths a cashier or member actually holds. */
 const WIDTHS = [
@@ -108,8 +108,34 @@ const probe = () => {
       for (let i = 1; i < tops.length; i += 1) if (tops[i] - tops[i - 1] > gap) lines += 1;
     } catch { /* leave at 1 */ }
 
-    const clips = /hidden|clip/.test(cs.overflowX) || cs.textOverflow === 'ellipsis';
-    const clipped = clips && el.scrollWidth - el.clientWidth > 1;
+    // Clipping is asked of the element AND of its ancestors, geometrically.
+    //
+    // An amount is usually a `<span>`, which has no overflow of its own; the
+    // box that cuts it is an ancestor with `truncate` or `overflow-hidden`.
+    // Asking only the element reported `/profile` and `/statements` clean
+    // while they were clipping figures, and let a real regression through.
+    //
+    // Two things this must NOT call clipped, both learned by over-reporting:
+    //
+    //  - content inside a horizontal scroller. `overflow-x: auto` means the
+    //    reader can reach it, so the walk stops at the first scrollable
+    //    ancestor. Without that, every cell of a wide table counts as clipped
+    //    because the panel around the scroller is `overflow-hidden`.
+    //  - an ancestor that merely has *something* overflowing it. Testing
+    //    `scrollWidth > clientWidth` on the ancestor flagged every KPI tile,
+    //    because each one holds a decorative blurred circle positioned
+    //    outside its own box. The only question that matters is whether THIS
+    //    element's rectangle falls outside the clipping box's rectangle.
+    let clipped = false;
+    const ownRect = rect;
+    for (let node = el; node && node !== document.body; node = node.parentElement) {
+      const ncs = node === el ? cs : getComputedStyle(node);
+      if (/auto|scroll/.test(ncs.overflowX)) break; // reachable by scrolling
+      const clips = /hidden|clip/.test(ncs.overflowX) || ncs.textOverflow === 'ellipsis';
+      if (!clips) continue;
+      const box = node.getBoundingClientRect();
+      if (ownRect.right > box.right + 1 || ownRect.left < box.left - 1) { clipped = true; break; }
+    }
 
     out.push({
       text: text.slice(0, 40),

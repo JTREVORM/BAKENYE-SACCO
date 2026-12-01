@@ -163,7 +163,7 @@ export function TotalFundsCard({
             <dt className="text-label-md font-medium text-primary-fixed-dim">
               {ACCOUNT_TYPE_META[p.type].label}
             </dt>
-            <dd className="tabular text-body-md font-semibold text-white">{formatUGX(p.value)}</dd>
+            <dd className="tabular whitespace-nowrap text-body-md font-semibold text-white">{formatUGX(p.value)}</dd>
           </div>
         ))}
       </dl>

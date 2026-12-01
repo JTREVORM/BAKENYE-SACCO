@@ -144,9 +144,9 @@ export function Statement({
                     <th className="p-3 font-semibold">Date</th>
                     <th className="p-3 font-semibold">Reference</th>
                     <th className="p-3 font-semibold">Description</th>
-                    <th className="p-3 text-right font-semibold">Money in</th>
-                    <th className="p-3 text-right font-semibold">Money out</th>
-                    <th className="p-3 text-right font-semibold">Balance</th>
+                    <th className="whitespace-nowrap p-3 text-right font-semibold">Money in</th>
+                    <th className="whitespace-nowrap p-3 text-right font-semibold">Money out</th>
+                    <th className="whitespace-nowrap p-3 text-right font-semibold">Balance</th>
                   </tr>
                 </thead>
                 <tbody className="text-body-md font-body-md text-on-surface divide-outline-variant/70 divide-y">
@@ -154,7 +154,7 @@ export function Statement({
                     <td className="p-3" colSpan={5}>
                       <em>Opening balance</em>
                     </td>
-                    <td className="tabular p-3 text-right font-semibold">
+                    <td className="tabular whitespace-nowrap p-3 text-right font-semibold">
                       {formatUGX(statement.opening_balance)}
                     </td>
                   </tr>
@@ -175,11 +175,11 @@ export function Statement({
                             <span className="text-on-surface-variant"> — {r.description}</span>
                           ) : null}
                         </td>
-                        <td className="tabular text-tertiary p-3 text-right">
+                        <td className="tabular text-tertiary whitespace-nowrap p-3 text-right">
                           {isIn ? formatUGX(r.amount) : ''}
                         </td>
-                        <td className="tabular p-3 text-right">{isOut ? formatUGX(r.amount) : ''}</td>
-                        <td className="tabular p-3 text-right font-semibold">
+                        <td className="tabular whitespace-nowrap p-3 text-right">{isOut ? formatUGX(r.amount) : ''}</td>
+                        <td className="tabular whitespace-nowrap p-3 text-right font-semibold">
                           {isIn || isOut ? formatUGX(r.running_balance) : ''}
                         </td>
                       </tr>
@@ -190,9 +190,9 @@ export function Statement({
                     <td className="p-3" colSpan={3}>
                       Closing balance
                     </td>
-                    <td className="tabular text-tertiary p-3 text-right">{formatUGX(totalIn)}</td>
-                    <td className="tabular p-3 text-right">{formatUGX(totalOut)}</td>
-                    <td className="tabular p-3 text-right">{formatUGX(closing)}</td>
+                    <td className="tabular text-tertiary whitespace-nowrap p-3 text-right">{formatUGX(totalIn)}</td>
+                    <td className="tabular whitespace-nowrap p-3 text-right">{formatUGX(totalOut)}</td>
+                    <td className="tabular whitespace-nowrap p-3 text-right">{formatUGX(closing)}</td>
                   </tr>
                 </tbody>
               </table>

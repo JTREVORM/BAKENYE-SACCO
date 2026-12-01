@@ -56,6 +56,22 @@ async function signIn(page, id) {
   await page.fill('input[type="password"]', 'AuditPass!2026');
   await Promise.all([page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 45_000 }).catch(() => {}), page.click('button[type="submit"]')]);
   await page.waitForLoadState('networkidle').catch(() => {});
+  if (new URL(page.url()).pathname.startsWith('/login')) {
+    throw new Error(`sign-in failed for ${id} — still on /login. Is the gateway up?`);
+  }
+  // Dismiss the once-per-sign-in install offer, the way a person would.
+  //
+  // Without this the probe measures the wrong thing and says so confidently:
+  // the offer is a modal <dialog>, it takes focus, and every later reading of
+  // document.activeElement is about the offer rather than about the control
+  // under test. That is exactly how this probe came to report that the mobile
+  // drawer does not restore focus after Escape, which it does. Dismissing it
+  // here makes the probe measure the product instead of its own interference.
+  await page.waitForTimeout(2200);
+  if (await page.locator('dialog[open]').count()) {
+    await page.locator('dialog[open] >> text=Not Now').click().catch(() => {});
+    await page.waitForTimeout(400);
+  }
 }
 const hasRing = (s) => (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || /inset|rgb/.test(s.boxShadow || '');
 
@@ -93,15 +109,21 @@ const results = { traversal: [], escape: [], overlaps: [], notes: [] };
   await p.goto(`${BASE}/staff/members`, { waitUntil: 'domcontentloaded' });
   await p.waitForLoadState('networkidle').catch(() => {});
   await p.waitForTimeout(600);
-  const menu = p.locator('button[aria-label*="menu" i], button[aria-expanded]').first();
+  // The drawer's own "Close menu" button is earlier in the DOM than the
+  // header's "Open menu", and it is hidden until the drawer opens — so
+  // `.first()` on a loose selector picked a hidden control, clicked nothing,
+  // and reported that the drawer would not open. Ask for the opener, and
+  // require that it is visible.
+  const menu = p.locator('button[aria-label="Open menu"]:visible').first();
   let opened = false;
   if (await menu.count()) {
-    await menu.click().catch(() => {});
+    await menu.focus().catch(() => {});
+    await menu.press('Enter').catch(() => {});
     await p.waitForTimeout(500);
-    opened = await p.evaluate(() => !!document.querySelector('dialog[open], [role=dialog]'));
+    opened = await p.evaluate(() => !!document.querySelector('dialog[open][aria-label="Navigation"]'));
     await p.keyboard.press('Escape');
     await p.waitForTimeout(500);
-    const stillOpen = await p.evaluate(() => !!document.querySelector('dialog[open], [role=dialog]'));
+    const stillOpen = await p.evaluate(() => !!document.querySelector('dialog[open][aria-label="Navigation"]'));
     const focusBack = await p.evaluate(() => {
       const a = document.activeElement;
       return a ? (a.getAttribute('aria-label') || a.tagName) : 'body';

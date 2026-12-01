@@ -274,7 +274,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
       <p className="text-label-md font-label-md text-on-surface-variant mb-1">
         {label}
       </p>
-      <p className="text-display-currency font-display-currency text-on-surface tabular">{value}</p>
+      <p className="text-display-currency font-display-currency text-on-surface tabular whitespace-nowrap">{value}</p>
       {note ? (
         <p className="text-label-md font-label-md text-on-surface-variant mt-1 normal-case">
           {note}

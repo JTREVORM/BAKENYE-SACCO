@@ -142,7 +142,16 @@ for (const [name, rs, purpose, who] of MODULES) {
   lines.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const r of rs) {
     const exists = all.includes(r);
-    const roles = roleAccess?.get(r)?.length ? roleAccess.get(r).join(', ') : (exists ? '_not observed_' : '**route not found**');
+    // Say WHY a route has no observed roles, rather than leaving a bare gap
+    // that reads as an oversight. Three honest reasons account for all of them.
+    const why = /\[/.test(r)
+      ? '_dynamic route — the sweep walks literal paths_'
+      : /^\/dev\//.test(r)
+        ? '_developer preview — out of scope_'
+        : /^\/(login|change-password)$/.test(r)
+          ? '_the sweep signs in, so it never sees this signed-out_'
+          : '_not observed_';
+    const roles = roleAccess?.get(r)?.length ? roleAccess.get(r).join(', ') : (exists ? why : '**route not found**');
     const n = NOTES[r] ?? {};
     const mark = { done: '✅', gate: '✅', assessed: '—', pending: '☐' }[n.status ?? 'pending'];
     const insp = n.status === 'done' || n.status === 'gate' || n.status === 'assessed' ? '✅' : '☐';

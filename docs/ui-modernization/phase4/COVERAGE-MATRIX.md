@@ -16,12 +16,12 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/login` | _not observed_ | MAJOR-02 (closed). Craft floor: eyebrow above the headline; four generic trust badges | Brand composition — recorded for a decision, not changed unilaterally | — | ✅ | ☐ | Eyebrow and trust badges are brand copy; await direction |
-| `/forgot-password` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/reset-password` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/change-password` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/no-member-record` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/help` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/login` | _the sweep signs in, so it never sees this signed-out_ | MAJOR-02 (closed). Craft floor: eyebrow above the headline; four generic trust badges | Brand composition — recorded for a decision, not changed unilaterally | — | ✅ | ☐ | Eyebrow and trust badges are brand copy; await direction |
+| `/forgot-password` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/reset-password` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/change-password` | _the sweep signs in, so it never sees this signed-out_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/no-member-record` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/help` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer, member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Member portal — overview
 
@@ -30,9 +30,9 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/more` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/notifications` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/more` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/notifications` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Member portal — savings
 
@@ -41,8 +41,8 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/savings` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/savings/deposit` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/savings` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/savings/deposit` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Member portal — loans
 
@@ -51,11 +51,11 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/loans` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/loans/[id]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/loans/apply` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/loans/repay` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/guarantees` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/loans` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/loans/[id]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/loans/apply` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/loans/repay` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/guarantees` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Member portal — shares
 
@@ -64,8 +64,8 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/shares` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/shares/buy` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/shares` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/shares/buy` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Member portal — records
 
@@ -74,11 +74,11 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/transactions` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/transactions/[id]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/statements` | _not observed_ | UI-046 money columns split a figure in a printed record | Money columns non-breaking inside the existing horizontal scroller | ✅ | ✅ | ✅ | — |
-| `/reports` | _not observed_ | F1 — same cause as /profile | Tile row wraps | ✅ | ✅ | ✅ | — |
-| `/profile` | _not observed_ | F1 — savings rendered UGX 426,00 at 320 (CRITICAL) | Tile row wraps instead of forcing three columns | ✅ | ✅ | ✅ | — |
+| `/transactions` | member | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/transactions/[id]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/statements` | member | UI-046 money columns split a figure in a printed record | Money columns non-breaking inside the existing horizontal scroller | ✅ | ✅ | ✅ | — |
+| `/reports` | member | F1 — same cause as /profile | Tile row wraps | ✅ | ✅ | ✅ | — |
+| `/profile` | member | F1 — savings rendered UGX 426,00 at 320 (CRITICAL) | Tile row wraps instead of forcing three columns | ✅ | ✅ | ✅ | — |
 
 ## Staff dashboards
 
@@ -87,11 +87,11 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff` | super_admin, admin | Duplicate figures (hero panel vs KPI row); two notations for one figure; eyebrow above h1; UI-036 heading sizes | Remove the duplicate panel; exact figures; lending tile leads with what is owed; page names itself; one heading scale | ✅ | ✅ | ✅ | — |
-| `/staff/admin` | super_admin, admin | UI-036: two panel-title sizes on one page; UI-041 Recent Transactions hides 111px | One heading scale (done). Table column fit still open | ✅ | ✅ | ✅ | Recent Transactions still hides the Status and Open columns at 1440 |
-| `/staff/desk` | super_admin, admin | UI-036 heading sizes | One heading scale | ✅ | ✅ | ✅ | — |
-| `/staff/loans-desk` | super_admin, admin | UI-036 heading sizes | One heading scale | ✅ | ✅ | ✅ | — |
-| `/staff/savings/collect` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | Duplicate figures (hero panel vs KPI row); two notations for one figure; eyebrow above h1; UI-036 heading sizes | Remove the duplicate panel; exact figures; lending tile leads with what is owed; page names itself; one heading scale | ✅ | ✅ | ✅ | — |
+| `/staff/admin` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | UI-036: two panel-title sizes on one page; UI-041 Recent Transactions hides 111px | One heading scale (done). Table column fit still open | ✅ | ✅ | ✅ | Recent Transactions still hides the Status and Open columns at 1440 |
+| `/staff/desk` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | UI-036 heading sizes | One heading scale | ✅ | ✅ | ✅ | — |
+| `/staff/loans-desk` | super_admin, admin, manager, cashier, loan_officer, accountant, viewer | UI-036 heading sizes | One heading scale | ✅ | ✅ | ✅ | — |
+| `/staff/savings/collect` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Members register
 
@@ -100,12 +100,12 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/members` | super_admin, admin | UI-042 figures truncated at 320/390; UI-044 filter row collision | Wrapping figure row; chips hold a basis so the sort control wraps | ✅ | ✅ | ✅ | — |
-| `/staff/members/[id]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/members/[id]/edit` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/members/[id]/ledger` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/members/new` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/membership-fees` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/members` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | UI-042 figures truncated at 320/390; UI-044 filter row collision | Wrapping figure row; chips hold a basis so the sort control wraps | ✅ | ✅ | ✅ | — |
+| `/staff/members/[id]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/members/[id]/edit` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/members/[id]/ledger` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/members/new` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/membership-fees` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Savings module
 
@@ -114,10 +114,10 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/savings` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/savings/record` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/savings/records` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/savings/performance` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/savings` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/savings/record` | super_admin, admin, manager, cashier, field_officer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/savings/records` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/savings/performance` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Shares module
 
@@ -126,8 +126,8 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/shares` | super_admin, admin | Compact figure clipped by its own card at 768 (CRITICAL class) | Stat row three-up only from lg so the figure has room | ✅ | ✅ | ✅ | — |
-| `/staff/shares/sell` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/shares` | super_admin, admin, manager, cashier, accountant, viewer | Compact figure clipped by its own card at 768 (CRITICAL class) | Stat row three-up only from lg so the figure has room | ✅ | ✅ | ✅ | — |
+| `/staff/shares/sell` | super_admin, admin, manager, cashier | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Loans module
 
@@ -136,13 +136,13 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/loans` | super_admin, admin | UI-042 overdue figure truncated at 320/390 | Wrapping figure row | ✅ | ✅ | ✅ | — |
-| `/staff/loans/[id]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/loans/[id]/repay` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/loans/new` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/loans/products` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/loans/products/[id]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/loans/products/new` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/loans` | super_admin, admin, manager, cashier, loan_officer, accountant, viewer | UI-042 overdue figure truncated at 320/390 | Wrapping figure row | ✅ | ✅ | ✅ | — |
+| `/staff/loans/[id]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/loans/[id]/repay` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/loans/new` | super_admin, admin, manager, loan_officer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/loans/products` | super_admin, admin, manager, cashier, loan_officer, accountant, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/loans/products/[id]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/loans/products/new` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Transactions
 
@@ -151,9 +151,9 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/transactions` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/transactions/[id]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/transactions/cash` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/transactions` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/transactions/[id]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/transactions/cash` | super_admin, admin, manager, cashier | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Finance and treasury
 
@@ -162,23 +162,23 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/finance` | super_admin, admin | One split figure at 320 inside the approved chrome | Chrome now editable; not yet addressed | ☐ | ☐ | ☐ | — |
-| `/staff/finance/[type]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/accounts` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/expenses` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/income-expenses` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/ledger` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/payments` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/receipts` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/reconciliation` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/reconciliation/new` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/reports` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/transfers` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/new/collection` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/new/expense` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/new/payment` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/new/receipt` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/finance/new/transfer` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance` | super_admin, admin, manager, cashier, accountant | One split figure at 320 inside the approved chrome | Chrome now editable; not yet addressed | ☐ | ☐ | ☐ | — |
+| `/staff/finance/[type]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/accounts` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/expenses` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/income-expenses` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/ledger` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/payments` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/receipts` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/reconciliation` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/reconciliation/new` | super_admin, admin, manager, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/reports` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/transfers` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/new/collection` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/new/expense` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/new/payment` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/new/receipt` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/finance/new/transfer` | super_admin, admin, manager, cashier, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Reports
 
@@ -187,9 +187,9 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/staff/reports` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/reports/members` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/reports/statement` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/reports` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/reports/members` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/reports/statement` | super_admin, admin, manager, loan_officer, accountant, field_officer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Administration
 
@@ -200,10 +200,10 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/staff/users` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 | `/staff/roles` | super_admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/settings` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/audit` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/profile` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/staff/notifications` | super_admin, admin | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/settings` | super_admin, admin, manager | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/audit` | super_admin, admin, manager, accountant | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/profile` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/staff/notifications` | super_admin, admin, manager, cashier, loan_officer, accountant, field_officer, viewer | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Developer previews — OUT OF SCOPE
 
@@ -212,12 +212,12 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/dev/preview` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/dev/preview/certification` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/dev/preview/dashboard` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/dev/preview/member` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/dev/preview/receipt` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
-| `/dev/preview/staff/[dashboard]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/dev/preview` | _developer preview — out of scope_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/dev/preview/certification` | _developer preview — out of scope_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/dev/preview/dashboard` | _developer preview — out of scope_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/dev/preview/member` | _developer preview — out of scope_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/dev/preview/receipt` | _developer preview — out of scope_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/dev/preview/staff/[dashboard]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
 
 ## Catch-all — OUT OF SCOPE
 
@@ -226,4 +226,4 @@ Status key: ✅ redesigned or gate-corrected, inspected in a browser · — asse
 
 | Route | Roles with access | Phase 1–3 defects | Proposed improvement | Implemented | Inspected | Functional | Outstanding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/admin/[[...path]]` | _not observed_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |
+| `/admin/[[...path]]` | _dynamic route — the sweep walks literal paths_ | — | — *(not assessed in Phase 4)* | ☐ | ☐ | ☐ | — |

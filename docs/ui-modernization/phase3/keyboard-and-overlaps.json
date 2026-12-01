@@ -1,0 +1,34 @@
+{
+  "traversal": [
+    {
+      "route": "/staff/members",
+      "stops": 40,
+      "noRing": 0,
+      "offscreen": 0,
+      "first": "Skip to main content"
+    }
+  ],
+  "escape": [
+    {
+      "control": "mobile menu",
+      "opened": true,
+      "closedByEscape": true,
+      "focusAfter": "BODY"
+    }
+  ],
+  "overlaps": [
+    {
+      "route": "/",
+      "total": 2,
+      "byKind": {
+        "dialog over page (intentional)": 2
+      }
+    },
+    {
+      "route": "/savings",
+      "total": 0,
+      "byKind": {}
+    }
+  ],
+  "notes": []
+}

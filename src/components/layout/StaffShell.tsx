@@ -8,6 +8,7 @@ import dashboardStyles from '@/components/staff/SuperAdminDashboard.module.css';
 import overviewStyles from '@/components/staff/OverviewDashboard.module.css';
 import staffStyles from '@/components/staff/StaffDashboard.module.css';
 import { Sidebar } from './Sidebar';
+import { SkipLink } from './SkipLink';
 import { ScrollArea } from '@/components/ui/scroll';
 import { clsx } from '@/lib/clsx';
 import { Icon, Avatar } from '@/components/ui/primitives';
@@ -52,6 +53,7 @@ export function StaffShell({
       pathname === '/staff' && overviewStyles.overview,
       staffDashboard && staffStyles.workspace,
     )}>
+      <SkipLink />
       <Sidebar
         items={nav}
         open={menuOpen}
@@ -135,7 +137,7 @@ export function StaffShell({
 
         {/* `<main>` stays the landmark; the scrolling happens one level in so
             the pager can sit in the corner of the viewport. */}
-        <main className="flex min-h-0 flex-1 flex-col">
+        <main id="main-content" tabIndex={-1} className="flex min-h-0 flex-1 flex-col">
           <ScrollArea
             stableGutter
             wrapperClassName="flex-1"

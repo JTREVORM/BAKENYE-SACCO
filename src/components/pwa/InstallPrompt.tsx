@@ -132,6 +132,20 @@ export function InstallPrompt({
         timer = window.setTimeout(offer, 500);
         return;
       }
+      // Nor interrupt somebody who is working. A modal that takes the screen
+      // and the focus while a cashier is filling in a member's payment costs
+      // them the entry; waiting costs nothing, because this offer is never
+      // urgent. Checked rather than assumed: the drawer investigation in
+      // phase 3 caught this modal stealing focus mid-measurement.
+      const active = document.activeElement;
+      const busy =
+        active instanceof HTMLElement &&
+        (active.matches('input:not([type=hidden]), textarea, select, [contenteditable]') ||
+          active.isContentEditable);
+      if (busy || document.visibilityState !== 'visible') {
+        timer = window.setTimeout(offer, 1500);
+        return;
+      }
       rememberOffered(nonce!);
       clearCookie();
       setOpen(true);

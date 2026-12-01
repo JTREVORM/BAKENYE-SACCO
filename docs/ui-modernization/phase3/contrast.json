@@ -1,0 +1,218 @@
+[
+  {
+    "title": "/login @1440",
+    "rows": [
+      {
+        "label": "field label (Member Number)",
+        "missing": true
+      },
+      {
+        "label": "identifier placeholder",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(251,252,254)",
+        "fontSize": 15.5024,
+        "ratio": 5.53,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "hint: international phone",
+        "missing": true
+      },
+      {
+        "label": "Forgot Password link",
+        "fg": "rgb(18, 58, 134)",
+        "bg": "rgb(224,230,239)",
+        "fontSize": 13.7799,
+        "ratio": 8.47,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "Sign In button label",
+        "fg": "rgb(255, 255, 255)",
+        "onImage": "linear-gradient(110deg, rgb(18, 58, 134), rg",
+        "fontSize": 18.9474,
+        "need": 3
+      },
+      {
+        "label": "Secure and Confidential body",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(238,242,249)",
+        "fontSize": 12.488,
+        "ratio": 5.06,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "hero headline",
+        "fg": "rgb(248, 250, 255)",
+        "bg": "rgb(10,33,72)",
+        "fontSize": 52.5359,
+        "ratio": 15.19,
+        "need": 3,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "title": "/login @390",
+    "rows": [
+      {
+        "label": "field label (Member Number)",
+        "missing": true
+      },
+      {
+        "label": "identifier placeholder",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(247,249,251)",
+        "fontSize": 16,
+        "ratio": 5.38,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "hint: international phone",
+        "missing": true
+      },
+      {
+        "label": "Forgot Password link",
+        "fg": "rgb(18, 58, 134)",
+        "bg": "rgb(163,176,196)",
+        "fontSize": 14,
+        "ratio": 4.84,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "Sign In button label",
+        "fg": "rgb(255, 255, 255)",
+        "onImage": "linear-gradient(110deg, rgb(18, 58, 134), rg",
+        "fontSize": 20,
+        "need": 3
+      },
+      {
+        "label": "Secure and Confidential body",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(238,242,249)",
+        "fontSize": 12,
+        "ratio": 5.06,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "hero headline",
+        "fg": "rgb(248, 250, 255)",
+        "bg": "rgb(10,33,72)",
+        "fontSize": 30,
+        "ratio": 15.19,
+        "need": 3,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "title": "/staff/admin @1440",
+    "rows": [
+      {
+        "label": "sidebar active label",
+        "fg": "rgb(255, 255, 255)",
+        "onImage": "linear-gradient(100deg, rgba(255, 255, 255, ",
+        "fontSize": 15,
+        "need": 4.5
+      },
+      {
+        "label": "sidebar active icon",
+        "fg": "rgb(232, 184, 0)",
+        "onImage": "linear-gradient(100deg, rgba(255, 255, 255, ",
+        "fontSize": 21,
+        "need": 3
+      },
+      {
+        "label": "sidebar inactive label",
+        "fg": "rgba(255, 255, 255, 0.65)",
+        "onImage": "linear-gradient(rgb(16, 46, 96), rgb(10, 33,",
+        "fontSize": 15,
+        "need": 4.5
+      },
+      {
+        "label": "header search placeholder",
+        "fg": "rgb(90, 103, 130)",
+        "onImage": "linear-gradient(110deg, rgb(229, 236, 246), ",
+        "fontSize": 14,
+        "need": 4.5
+      },
+      {
+        "label": "header user role",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(248,250,255)",
+        "fontSize": 12,
+        "ratio": 5.44,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "page h1",
+        "fg": "rgb(255, 255, 255)",
+        "bg": "rgb(10,33,72)",
+        "fontSize": 38,
+        "ratio": 15.86,
+        "need": 3,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "title": "/staff/members @1440",
+    "rows": [
+      {
+        "label": "sidebar active label",
+        "fg": "rgb(255, 255, 255)",
+        "onImage": "linear-gradient(rgb(16, 46, 96), rgb(10, 33,",
+        "fontSize": 15,
+        "need": 4.5
+      },
+      {
+        "label": "sidebar active icon",
+        "fg": "rgb(232, 184, 0)",
+        "onImage": "linear-gradient(rgb(16, 46, 96), rgb(10, 33,",
+        "fontSize": 21,
+        "need": 3
+      },
+      {
+        "label": "sidebar inactive label",
+        "fg": "rgba(255, 255, 255, 0.65)",
+        "onImage": "linear-gradient(rgb(16, 46, 96), rgb(10, 33,",
+        "fontSize": 15,
+        "need": 4.5
+      },
+      {
+        "label": "header search placeholder",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(238,242,249)",
+        "fontSize": 14,
+        "ratio": 5.06,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "header user role",
+        "fg": "rgb(90, 103, 130)",
+        "bg": "rgb(255,255,255)",
+        "fontSize": 12,
+        "ratio": 5.68,
+        "need": 4.5,
+        "pass": true
+      },
+      {
+        "label": "page h1",
+        "fg": "rgb(17, 24, 39)",
+        "bg": "rgb(238,242,249)",
+        "fontSize": 26,
+        "ratio": 15.8,
+        "need": 3,
+        "pass": true
+      }
+    ]
+  }
+]

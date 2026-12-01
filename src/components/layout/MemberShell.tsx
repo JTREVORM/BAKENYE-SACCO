@@ -1,4 +1,5 @@
 import { TopAppBar } from './TopAppBar';
+import { SkipLink } from './SkipLink';
 import { MemberDesktopRail } from './MemberDesktopRail';
 import { ScrollArea } from '@/components/ui/scroll';
 import { clsx } from '@/lib/clsx';
@@ -41,6 +42,7 @@ export function MemberShell({
 }) {
   return (
     <div data-member-shell={dashboard || undefined} className="bg-background text-on-background flex h-[100dvh] overflow-hidden">
+      <SkipLink />
       <MemberDesktopRail unreadCount={unreadCount} homeActive={dashboard} />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -57,7 +59,7 @@ export function MemberShell({
         {/* `<main>` stays the landmark; the scrolling itself happens one level
             in, so the up/down pager can be anchored to the corner of the
             viewport rather than travelling with the content. */}
-        <main className="flex min-h-0 flex-1 flex-col">
+        <main id="main-content" tabIndex={-1} className="flex min-h-0 flex-1 flex-col">
           <ScrollArea
             stableGutter
             wrapperClassName="flex-1"

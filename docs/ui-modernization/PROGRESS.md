@@ -383,3 +383,75 @@ no functional regression was found in 24 checks across nine roles. Conditional o
 your decision, and on the independent-review limitation above.
 
 **Next:** stopped. Awaiting explicit authorization of Phase 3.
+
+---
+
+# Phase 3 — Application shell, navigation and layout architecture
+
+**Authorized:** 2026-12-01. **Baseline commit:** `8e48c82` (end of Phase 2).
+**Branch:** `ui-modernization`.
+
+Scope as authorized: the application shell, navigation and layout architecture; MAJOR-02
+approved for *visual* resolution; UI-029 approved for reassessment and visual resolution; the
+gold rail and hero kickers may be visually redesigned where justified, provided no meaningful
+information is removed. Phase 2's visual-verification weakness must be corrected **before**
+further redesign work. Authentication behaviour, session management, authorization, security
+policies, database functions and rate-limiting are untouchable.
+
+## §3 — Verification recovery (the Phase 2 weakness)
+
+Phase 2's verification measured the DOM and generated screenshots. It did not **look** at them.
+That is exactly where the damage was: both MAJOR regressions the independent review found
+(UI-034 gold-on-gold rail, UI-035 lost `<dl>` on `/profile`) were invisible to DOM measurement
+because DOM measurement never resolves a colour against what is actually behind it.
+
+Three things were built to close that gap, and all three were run:
+
+| Instrument | What it does | Evidence |
+| --- | --- | --- |
+| `scripts/ui-audit-contrast.mjs` | Reads **computed** colour off rendered nodes, composites translucent text over the resolved backdrop, and reports "on image/gradient" rather than guessing where a ratio is not computable | `phase3/contrast.json` |
+| `scripts/ui-audit-keyboard.mjs` | Real `Tab` traversal, real `Escape`, and overlap classification that separates *dialog over page* and *positioned overlay* from a **genuine collision** | `phase3/keyboard-and-overlaps.json` |
+| Direct visual inspection | Rendered screenshots opened and examined, not merely produced | `phase3/shots/` |
+
+Visual inspection found two defects that no measurement had reported:
+
+- **UI-036 (MINOR)** — `/staff/admin` Recent Transactions: the type column clips to `St…` and a
+  floating chevron sits over the table's own header row. Seen by looking; no DOM check flagged it.
+- **UI-037 (MINOR)** — member stat tiles at 390px wrap `UGX` onto its own line, splitting a
+  currency from its figure.
+
+One reported Phase 3 defect turned out **not** to exist. Focus did not return to the menu button
+after `Escape` on the mobile drawer — `document.activeElement` read `BODY`. Instrumented with
+`[DEBUG-f9c1]` under `diagnosing-bugs`: the native `<dialog>` already restores focus correctly,
+and the measurement had been contaminated by the PWA install modal taking focus mid-run. The
+instrumentation did, however, expose a **real latent ordering flaw in my own hook**: the `[open]`
+effect's cleanup removed the `close` listener *before* calling `dialog.close()`, so the restore
+handler could never fire. Moved to a mount-only effect. Instrumentation removed.
+
+## §3 — Authentication functional verification (post-change)
+
+Required because MAJOR-02 touched the sign-in screen's presentation. Five checks, all run in a
+real browser against the isolated stack:
+
+| Check | Result |
+| --- | --- |
+| Valid credentials sign in | **PASS** → `/staff/admin` |
+| Invalid password is rejected | **PASS** → stays on `/login` |
+| An error message is shown | **PASS** — "Invalid login credentials. Please check your identifier and password" |
+| Unknown identifier is rejected | **PASS** → stays on `/login` |
+| Sign out ends the session | **PASS** → `/login`, and `/staff/members` afterwards redirects to `/login?next=%2Fstaff%2Fmembers` |
+
+The first run of the sign-out check reported FAIL. That was the harness, not the product: the PWA
+install offer — which by design appears once per sign-in — was open and intercepting pointer
+events, so Playwright could not reach the menu. Re-run with the modal dismissed as a user would
+dismiss it, sign-out passes and the session is genuinely terminated, not merely navigated away
+from. **Recorded here because a FAIL was observed and the reason it was not a regression is
+evidence, not an aside.**
+
+## §3 — MAJOR-02 resolved visually
+
+`/login` was the one screen still speaking a different visual language: a translucent glass card,
+a gold halo, and body text below the contrast floor. Resolved in `login.module.css` only — no
+change to the form, its action, its fields, its redirect or any auth code. Every text pair on the
+screen now computes at or above its WCAG floor at both 1440px and 390px (lowest: 4.84:1 on the
+Forgot Password link at 390px, floor 4.5:1), confirmed on rendered pixels.

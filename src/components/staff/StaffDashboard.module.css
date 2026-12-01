@@ -9,7 +9,12 @@
 .workspace :global([data-staff-dashboard] > [data-hero] p:last-of-type) { max-width: 760px; line-height: 1.6; }
 .workspace :global([data-staff-dashboard] section:has(> header)) { background: linear-gradient(125deg, #fff, #f7f9fd); box-shadow: 0 5px 22px #193f6c07; }
 .workspace :global([data-staff-dashboard] section > header) { min-height: 64px; padding: 16px 20px; border-color: var(--staff-line); gap: 12px; }
-.workspace :global([data-staff-dashboard] section > header h3) { font-size: 16px; font-weight: 700; line-height: 1.4; }
+/* UI-036: matched `h3` until phase 2 moved `Panel` to `h2` for a correct
+   heading order, which silently orphaned this rule and left panel titles at
+   17px/650 where the chrome specifies 16px/700. Matching `:is(h2, h3, h4)`
+   keeps the chrome working whichever level the heading order requires — the
+   accessible structure and the visual design stop fighting each other. */
+.workspace :global([data-staff-dashboard] section > header :is(h2, h3, h4)) { font-size: 16px; font-weight: 700; line-height: 1.4; }
 .workspace :global([data-staff-dashboard] section > header > div:first-child > span) { border-radius: 50%; }
 .workspace :global([data-staff-dashboard] table) { table-layout: auto; }
 .workspace :global([data-staff-dashboard] th) { background: #eaf0f7; color: #152b50; font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: nowrap; }

@@ -10,38 +10,8 @@
     "audience": "staff",
     "width": "320",
     "route": "/staff",
-    "amounts": 14,
+    "amounts": 11,
     "defects": [
-      {
-        "text": "UGX 4,354,000",
-        "tag": "dd",
-        "cls": "tabular text-[17px] font-bold leading-tight text-white",
-        "fontSize": 17,
-        "lines": 2,
-        "clipped": false,
-        "reason": null,
-        "signLost": false,
-        "wrongDigits": false,
-        "escapesParent": 0,
-        "split": true,
-        "tiny": false,
-        "count": 1
-      },
-      {
-        "text": "UGX 2,503,333.31",
-        "tag": "dd",
-        "cls": "tabular text-[17px] font-bold leading-tight text-white",
-        "fontSize": 17,
-        "lines": 2,
-        "clipped": false,
-        "reason": null,
-        "signLost": false,
-        "wrongDigits": false,
-        "escapesParent": 2,
-        "split": true,
-        "tiny": false,
-        "count": 1
-      },
       {
         "text": "UGX 2,503,333.31",
         "tag": "div",
@@ -197,7 +167,7 @@
     "audience": "staff",
     "width": "390",
     "route": "/staff",
-    "amounts": 13,
+    "amounts": 11,
     "defects": [
       {
         "text": "UGX 2,503,333.31",
@@ -383,7 +353,7 @@
     "audience": "staff",
     "width": "768",
     "route": "/staff",
-    "amounts": 13,
+    "amounts": 11,
     "defects": [
       {
         "text": "UGX 2,503,333.31",
@@ -615,7 +585,7 @@
     "audience": "staff",
     "width": "1280",
     "route": "/staff",
-    "amounts": 11,
+    "amounts": 9,
     "defects": [
       {
         "text": "UGX 2,000,000",
@@ -787,7 +757,7 @@
     "audience": "staff",
     "width": "1440",
     "route": "/staff",
-    "amounts": 11,
+    "amounts": 9,
     "defects": [
       {
         "text": "UGX 2,000,000",

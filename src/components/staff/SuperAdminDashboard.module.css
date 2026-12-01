@@ -21,7 +21,14 @@
 .dashboard :global([data-hero] .bg-gold-gradient) { width: 59px; height: 5px; background: #ffbf10; margin-top: 14px; }
 .dashboard :global([data-admin-panels] > div > section) { border-radius: 21px; background: linear-gradient(120deg,#fff,#f7f9fd); box-shadow: 0 4px 20px #12345c07; height: 100%; }
 .dashboard :global([data-admin-panels] section > header) { padding: 14px 18px 10px; min-height: 55px; border: none; }
-.dashboard :global([data-admin-panels] h3) { font-size: 16px; font-weight: 700; }
+/* UI-036, same cause as in StaffDashboard.module.css: this matched `h3`
+   until `Panel` moved to `h2`, after which it styled nothing. */
+.dashboard :global([data-admin-panels] :is(h2, h3, h4)) { font-size: 16px; font-weight: 700; }
+/* Panels outside `[data-admin-panels]` — Security activity, Administration —
+   were left at the component's 17px/650 while their neighbours took the
+   chrome's 16px/700, so one dashboard showed two panel-title sizes. One
+   heading scale per surface. */
+.dashboard :global(section > header :is(h2, h3, h4)) { font-size: 16px; font-weight: 700; line-height: 1.4; }
 .dashboard :global([data-admin-panels] header > div > span) { width: 33px; height: 33px; border-radius: 50%; }
 .dashboard :global([data-admin-panels] table) { font-size: 12px; }
 .dashboard :global([data-admin-panels] th) { background: #eaf0f7; color: #0b1735; padding: 6px 10px; font-size: 12px; text-transform: none; letter-spacing: 0; }

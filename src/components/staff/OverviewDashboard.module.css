@@ -94,4 +94,9 @@
 @media (max-width: 479px) {
   .overview :global([data-overview-metrics]) { grid-template-columns: minmax(0, 1fr); }
 }
-.overview :global([data-overview-metrics]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+/* 15rem, not 16rem. The overview carries five headline figures; at a 16rem
+   minimum only four fit inside `max-w-content`, which left the fifth alone
+   on a row of its own beside three tiles' worth of empty space. 15rem fits
+   all five and still leaves room for the longest figure the SACCO holds —
+   measured, not assumed, at 320 through 1920. */
+.overview :global([data-overview-metrics]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }

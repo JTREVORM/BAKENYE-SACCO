@@ -99,9 +99,8 @@ export default async function DashboardPreview({
           />
         ) : (
           <BrandHero
-            eyebrow="SACCO Overview · Super Admin"
-            nameTop="BAKENYE UNITY AND"
-            nameBottom="DEVELOPMENT SACCO"
+            title="SACCO Overview"
+            context="Bakenye Unity and Development SACCO · Super Admin"
             description="Your savings, our priority. Together we build a stronger and more prosperous community."
             figures={
               <HeroFigures

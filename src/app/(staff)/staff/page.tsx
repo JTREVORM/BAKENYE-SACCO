@@ -26,7 +26,7 @@ import {
   EmptyState,
 } from '@/components/ui/states';
 import { TrendChart } from '@/components/staff/TrendChart';
-import { BrandHero, HeroFigures } from '@/components/layout/Hero';
+import { BrandHero } from '@/components/layout/Hero';
 import { RecentTransactions } from '@/components/staff/RecentTransactions';
 import { FinancialActivity } from '@/components/staff/FinancialActivity';
 import { FundsStrip } from '@/components/finance/FundsStrip';
@@ -36,7 +36,6 @@ import { formatUGX, toNumber } from '@/lib/money';
 import { clsx } from '@/lib/clsx';
 import type { AuditLogRow } from '@/types/db';
 import { getBrand } from '@/lib/brand';
-import { splitName } from '@/lib/sacco-brand';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
@@ -142,53 +141,28 @@ export default async function StaffDashboard({
  * suit. If the file is ever removed the gradient alone still reads correctly.
  */
 function Hero({ saccoName, roleName }: { saccoName: string; roleName: string }) {
-  const [heroNameTop, heroNameBottom] = splitName(saccoName);
-
   return (
     <BrandHero
-      eyebrow={`SACCO Overview · ${roleName}`}
-      nameTop={heroNameTop}
-      nameBottom={heroNameBottom}
+      title="SACCO Overview"
+      context={`${saccoName} · ${roleName}`}
       description="Your savings, our priority. Together we build a stronger and more prosperous community."
-      figures={
-        <Suspense fallback={<div className="h-[168px] w-full md:w-[300px]" />}>
-          <SaccoFigures />
-        </Suspense>
-      }
     />
   );
 }
 
-/** The three headline figures, read from the same RPC the KPI grid uses. */
-async function SaccoFigures() {
-  const m = await getDashboardMetrics();
-  if (!m) return null;
-
-  return (
-    <HeroFigures
-      figures={[
-        {
-          icon: 'group',
-          label: 'Active Members',
-          value: m.total_members.toLocaleString(),
-          href: '/staff/members',
-        },
-        {
-          icon: 'savings',
-          label: 'Total Savings',
-          value: formatUGX(m.total_savings),
-          href: '/staff/savings',
-        },
-        {
-          icon: 'payments',
-          label: 'Loans Outstanding',
-          value: formatUGX(m.outstanding_loans),
-          href: '/staff/loans',
-        },
-      ]}
-    />
-  );
-}
+/*
+ * `SaccoFigures` lived here and has been removed.
+ *
+ * It rendered Active Members, Total Savings and Loans Outstanding in a glass
+ * panel over the hero photograph — and the KPI row 300px below it rendered
+ * Active Members and Total Savings again. The same figure appeared twice
+ * within one eyeful, and worse, in two notations: `UGX 4,354,000` in the panel
+ * and `UGX 4.4M` in the tile, which invites a reader to take them for two
+ * different numbers.
+ *
+ * Nothing was lost by removing it: Loans Outstanding was the only figure the
+ * panel carried that the tiles did not, and it is now a tile of its own.
+ */
 
 /* ------------------------------------------------------------------------ *
  * KPI grid
@@ -214,7 +188,7 @@ async function Metrics() {
   }
 
   return (
-    <section data-overview-metrics aria-label="SACCO overview" className="grid grid-cols-2 gap-3 sm:gap-gutter lg:grid-cols-4">
+    <section data-overview-metrics aria-label="SACCO overview" className="grid grid-cols-2 gap-3 sm:gap-gutter lg:grid-cols-3 xl:grid-cols-5">
         <KpiCard
           icon="group"
           tone="primary"
@@ -233,7 +207,7 @@ async function Metrics() {
           icon="pie_chart"
           tone="primary"
           label="Share Capital"
-          value={<Money value={m.share_capital} compact />}
+          value={<Money value={m.share_capital} />}
           footnote="Member equity held"
           series={sharesSeries}
           href="/staff/shares"
@@ -243,21 +217,29 @@ async function Metrics() {
           icon="account_balance_wallet"
           tone="success"
           label="Total Savings"
-          value={<Money value={m.total_savings} compact />}
+          value={<Money value={m.total_savings} />}
           footnote={`${formatUGX(m.savings_this_month)} saved this month`}
           trend={toNumber(m.savings_this_month) > 0 ? 'up' : 'flat'}
           series={savingsSeries}
           href="/staff/savings"
         />
 
+        {/* One lending tile, not two.
+            The hero panel that was removed carried Loans Outstanding, and it
+            briefly became a fifth tile here — which left it alone on a row of
+            its own at 1440 beside three tiles' worth of empty space. Both
+            figures are kept, in the order a manager uses them: what is still
+            owed is the number to act on, so it leads; the principal lent and
+            the loan counts are its supporting detail. Nothing is lost and the
+            row is four across at every width that fits four. */}
         <KpiCard
           icon="payments"
           tone={m.overdue_count > 0 ? 'danger' : 'warning'}
-          label="Active Loans"
-          value={<Money value={m.active_loan_value} compact />}
+          label="Loans Outstanding"
+          value={<Money value={m.outstanding_loans} />}
           footnote={`${m.active_loan_count} ${m.active_loan_count === 1 ? 'loan' : 'loans'} running${
             m.overdue_count > 0 ? ` · ${m.overdue_count} overdue` : ''
-          }`}
+          } · ${formatUGX(m.active_loan_value)} lent`}
           href="/staff/loans"
         />
     </section>

@@ -112,29 +112,37 @@ function GoldRule({ className }: { className?: string }) {
  * ------------------------------------------------------------------------ */
 
 export function BrandHero({
-  eyebrow,
-  nameTop,
-  nameBottom,
+  title,
+  context,
   description,
   figures,
 }: {
-  eyebrow: string;
-  nameTop: string;
-  nameBottom: string;
+  /** What this page is. The organisation's name is context, not the title. */
+  title: string;
+  /** Who is signed in and which organisation, as one supporting line. */
+  context: string;
   description: string;
   /** Rendered beside the headline; typically `<HeroFigures />`. */
   figures?: React.ReactNode;
 }) {
   return (
     <HeroShell artwork="landscape" priority aside={figures}>
-      <HeroKicker>{eyebrow}</HeroKicker>
-      <h1 className="mt-2 text-[26px] font-bold uppercase leading-[1.12] tracking-tight text-white md:text-[36px]">
-        {nameTop}
-        <br />
-        {nameBottom}
+      {/* The organisation's name was the `<h1>` here, under an eyebrow reading
+          "SACCO Overview · <role>". That is backwards for an internal screen:
+          a manager signing in already knows which SACCO they work for, and
+          what they need from a page heading is which page it is. So the page
+          names itself, and the organisation and role become the supporting
+          line — the same information, in the order that serves the reader.
+          It also retires the tracked-uppercase eyebrow above a heading, which
+          is a pattern this product uses nowhere else. */}
+      <h1 className="text-[28px] font-bold leading-[1.12] tracking-tight text-white md:text-[38px]">
+        {title}
       </h1>
-      <GoldRule className="mt-4" />
-      <p className="text-body-lg mt-4 max-w-md text-white/80">{description}</p>
+      <GoldRule className="mt-3" />
+      <p className="text-label-md mt-3 font-semibold uppercase tracking-[0.08em] text-secondary-fixed-dim">
+        {context}
+      </p>
+      <p className="text-body-lg mt-2 max-w-md text-white/80">{description}</p>
     </HeroShell>
   );
 }

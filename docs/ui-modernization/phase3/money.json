@@ -1,0 +1,481 @@
+[
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff/admin",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff",
+    "amounts": 10,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff/members",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff/transactions",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff/savings",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff/loans",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "320",
+    "route": "/staff/finance",
+    "amounts": 7,
+    "defects": [
+      {
+        "text": "UGX 104,568,166.69",
+        "tag": "span",
+        "cls": "tabular whitespace-nowrap relative z-10 mt-5 block text-[32px] font-bo",
+        "fontSize": 26,
+        "lines": 2,
+        "clipped": false,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff/admin",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff",
+    "amounts": 10,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff/members",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff/transactions",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff/savings",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff/loans",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "390",
+    "route": "/staff/finance",
+    "amounts": 7,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff/admin",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff",
+    "amounts": 10,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff/members",
+    "amounts": 4,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff/transactions",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff/savings",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff/loans",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "768",
+    "route": "/staff/finance",
+    "amounts": 8,
+    "defects": [
+      {
+        "text": "UGX 54,553,166.69",
+        "tag": "dd",
+        "cls": "tabular text-body-md font-semibold text-white",
+        "fontSize": 14,
+        "lines": 2,
+        "clipped": false,
+        "split": true,
+        "tiny": false,
+        "count": 1
+      },
+      {
+        "text": "UGX 104.6M",
+        "tag": "text",
+        "cls": "",
+        "fontSize": 11,
+        "lines": 1,
+        "clipped": false,
+        "split": false,
+        "tiny": true,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff/admin",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff",
+    "amounts": 10,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff/members",
+    "amounts": 4,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff/transactions",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff/savings",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff/loans",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1280",
+    "route": "/staff/finance",
+    "amounts": 7,
+    "defects": [
+      {
+        "text": "UGX 104.6M",
+        "tag": "text",
+        "cls": "",
+        "fontSize": 11,
+        "lines": 1,
+        "clipped": false,
+        "split": false,
+        "tiny": true,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff/admin",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff",
+    "amounts": 10,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff/members",
+    "amounts": 4,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff/transactions",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff/savings",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff/loans",
+    "amounts": 2,
+    "defects": []
+  },
+  {
+    "audience": "staff",
+    "width": "1440",
+    "route": "/staff/finance",
+    "amounts": 7,
+    "defects": [
+      {
+        "text": "UGX 104.6M",
+        "tag": "text",
+        "cls": "",
+        "fontSize": 11,
+        "lines": 1,
+        "clipped": false,
+        "split": false,
+        "tiny": true,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "audience": "member",
+    "width": "320",
+    "route": "/",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "320",
+    "route": "/savings",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "320",
+    "route": "/loans",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "320",
+    "route": "/transactions",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "320",
+    "route": "/profile",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "390",
+    "route": "/",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "390",
+    "route": "/savings",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "390",
+    "route": "/loans",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "390",
+    "route": "/transactions",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "390",
+    "route": "/profile",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/savings",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/loans",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/transactions",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "768",
+    "route": "/profile",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1280",
+    "route": "/",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1280",
+    "route": "/savings",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1280",
+    "route": "/loans",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1280",
+    "route": "/transactions",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1280",
+    "route": "/profile",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1440",
+    "route": "/",
+    "amounts": 5,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1440",
+    "route": "/savings",
+    "amounts": 3,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1440",
+    "route": "/loans",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1440",
+    "route": "/transactions",
+    "amounts": 1,
+    "defects": []
+  },
+  {
+    "audience": "member",
+    "width": "1440",
+    "route": "/profile",
+    "amounts": 1,
+    "defects": []
+  }
+]

@@ -1,11 +1,53 @@
 /* Shared geometry: dashboard themes must not reposition the value or chart. */
-.card { min-width: 0; height: 100%; gap: 18px; border-radius: 21px; }
+
+/*
+ * The card is a query container, so the figure can be sized by the space it
+ * actually has.
+ *
+ * It used to be sized by the viewport — `clamp(24px, 1.8vw, 32px)`. In a layout
+ * with a fixed 364px rail that is the wrong unit, and it fails in a way that is
+ * easy to miss: the tile does NOT grow with the viewport the way `vw` does, so
+ * between 1280px and 1440px the grid goes four-up, the tile gets *narrower*
+ * (260px → 220px) while the type gets *larger* (24px → 25.9px), and
+ * `UGX 104,568,166.69` stops fitting. Measured, not inferred.
+ */
+.card { min-width: 0; height: 100%; gap: 18px; border-radius: 21px; container-type: inline-size; }
 .header { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
 .header p { font-size: 14px; line-height: 1.45; }
 .body { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .body > div { width: 100%; min-width: 0; }
-.value { font-size: clamp(24px, 1.8vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
-.value > span { max-width: 100%; flex-wrap: wrap; }
+
+/*
+ * `cqi` is a share of the card, so a four-up row at 1440 and a two-up row at
+ * 768 both get type in proportion to the box the figure has to live in.
+ */
+.value {
+  font-size: clamp(20px, 8.5cqi, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The figure stays on one line: "UGX" belongs to the digits beside it, and a
+   line break between them reads as a label above a number. */
+.value > span { max-width: 100%; flex-wrap: nowrap; }
+
+/*
+ * The safety net, and the order of harms behind it.
+ *
+ * A clipped figure is the worst outcome — `UGX 104,568,166.6` with the last
+ * digit cut off is wrong, not merely ugly, and nothing on screen says it is
+ * truncated. A split figure is second-worst: "UGX" stranded above its amount
+ * is ugly and briefly confusing, but every digit is there. So when a card is
+ * narrow enough that even 20px cannot hold the amount, the figure is allowed
+ * to wrap rather than to lose a digit.
+ */
+@container (max-width: 190px) {
+  .value, .value > span { white-space: normal; }
+  .value > span { flex-wrap: wrap; }
+}
+
 .body p { align-items: flex-start; line-height: 1.5; }
 .body p > span:first-child { margin-top: 2px; }
 .chart { align-self: flex-end; opacity: .65; }

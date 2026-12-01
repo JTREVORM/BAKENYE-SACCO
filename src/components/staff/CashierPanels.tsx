@@ -12,7 +12,7 @@ export type CashierReceipt = Pick<ReceiptRegisterRow, 'id' | 'receipt_no' | 'tra
 export function CashierFigures({ m }: { m: Pick<DashboardMetrics, 'todays_collections' | 'savings_this_month' | 'savers_this_month' | 'total_members'> }) {
   return (
     <section aria-label="Today" className="grid grid-cols-2 gap-gutter lg:grid-cols-4">
-      <KpiCard icon="payments" label="Collected today" value={formatUGX(m.todays_collections)} tone="success" />
+      <KpiCard icon="payments" label="Collected today" value={<Money value={m.todays_collections} />} tone="success" />
       <KpiCard
         icon="savings"
         label="Saved this month"

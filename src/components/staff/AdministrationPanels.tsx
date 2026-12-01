@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import { KpiCard, Panel, Badge, Icon } from '@/components/ui/primitives';
+import { KpiCard, Panel, Badge, Icon, Money} from '@/components/ui/primitives';
 import { EmptyState } from '@/components/ui/states';
 import { formatAgo } from '@/lib/format';
-import { formatUGX } from '@/lib/money';
 import type { AuditLogRow, DashboardMetrics } from '@/types/db';
 import type { SecurityOverview } from '@/types/access';
 
@@ -64,8 +63,8 @@ export function AdminSaccoFigures({ m }: { m: Pick<DashboardMetrics, 'total_memb
         }
         trend={m.members_this_month > 0 ? 'up' : 'flat'}
       />
-      <KpiCard icon="savings" label="Total savings" value={formatUGX(m.total_savings)} tone="success" href="/staff/savings" />
-      <KpiCard icon="payments" label="Loans outstanding" value={formatUGX(m.outstanding_loans)} tone="accent" footnote={`${m.active_loan_count} active`} href="/staff/loans" />
+      <KpiCard icon="savings" label="Total savings" value={<Money value={m.total_savings} />} tone="success" href="/staff/savings" />
+      <KpiCard icon="payments" label="Loans outstanding" value={<Money value={m.outstanding_loans} />} tone="accent" footnote={`${m.active_loan_count} active`} href="/staff/loans" />
       <KpiCard
         icon="pending_actions"
         label="Loans awaiting a decision"

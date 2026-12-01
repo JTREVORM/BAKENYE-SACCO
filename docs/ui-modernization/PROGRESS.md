@@ -415,9 +415,9 @@ Three things were built to close that gap, and all three were run:
 
 Visual inspection found two defects that no measurement had reported:
 
-- **UI-036 (MINOR)** — `/staff/admin` Recent Transactions: the type column clips to `St…` and a
+- **UI-041 (MINOR)** — `/staff/admin` Recent Transactions: the type column clips to `St…` and a
   floating chevron sits over the table's own header row. Seen by looking; no DOM check flagged it.
-- **UI-037 (MINOR)** — member stat tiles at 390px wrap `UGX` onto its own line, splitting a
+- **UI-042 (MINOR)** — member stat tiles at 390px wrap `UGX` onto its own line, splitting a
   currency from its figure.
 
 One reported Phase 3 defect turned out **not** to exist. Focus did not return to the menu button

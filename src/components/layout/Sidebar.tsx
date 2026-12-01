@@ -307,29 +307,26 @@ function SidebarFooter({ collapsed = false }: { collapsed?: boolean }) {
     );
   }
 
+  // The crest is not repeated here.
+  //
+  // This plaque used to carry a second copy of the SACCO's crest, 40px below
+  // the one in the lockup at the top of the same 280px column — the same mark
+  // twice in one eyeful, under a *different* tagline from the one the lockup
+  // shows. Both phrases are the SACCO's own words and both are kept; the
+  // duplicate mark is not a word and has gone, which also lets the plaque sit
+  // on one line instead of two.
   return (
     <div className="mt-auto shrink-0 px-3 pb-4 pt-3">
-      <div className="flex items-center gap-3 rounded-2xl border border-secondary-fixed-dim/30 bg-white/[0.07] px-3 py-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/95 p-0.5 ring-1 ring-secondary-fixed-dim/60">
-          <Image
-            src="/brand/bnd-logo.png"
-            alt=""
-            width={36}
-            height={36}
-            className="h-full w-full rounded-full object-contain"
-          />
-        </span>
-        <p className="min-w-0 flex-1 text-[12px] font-semibold leading-snug text-secondary-fixed">
-          Stronger Members
-          <br />
-          Brighter Futures
-        </p>
+      <div className="flex items-center gap-2.5 rounded-2xl border border-secondary-fixed-dim/30 bg-white/[0.07] px-3 py-2.5">
         <Icon
           name="eco"
-          size={20}
+          size={18}
           className="shrink-0 text-secondary-fixed-dim/80"
           filled={false}
         />
+        <p className="min-w-0 flex-1 text-[12px] font-semibold leading-snug text-secondary-fixed">
+          Stronger Members, Brighter Futures
+        </p>
       </div>
     </div>
   );

@@ -90,7 +90,13 @@ export function MembersBrowser({
         />
 
         <div className="flex flex-wrap items-center gap-3">
-          <ScrollRow label="Filter by status" wrapperClassName="min-w-0 flex-1" className="no-scrollbar flex gap-2">
+          {/* `basis-40` is what makes the wrap actually happen. The row is
+              `flex-wrap`, but a `flex-1 min-w-0` child shrinks to nothing rather
+              than wrapping its sibling, so at 320px the chips were squeezed into
+              126px and `Active` was cut mid-word against the Sort label. With a
+              basis the chips refuse to go below 160px and the sort control drops
+              to its own line instead. */}
+          <ScrollRow label="Filter by status" wrapperClassName="min-w-0 flex-1 basis-40" className="no-scrollbar flex gap-2">
             {STATUSES.map((s) => (
               <button
                 key={s.value}
@@ -186,7 +192,15 @@ export function MembersBrowser({
                     </div>
                   </div>
 
-                  <dl className="border-outline-variant mt-3 grid grid-cols-3 gap-2 border-t pt-3">
+                  {/* A wrapping row rather than a fixed three-column grid.
+                      A grid gives each figure a third of the card whatever the
+                      figure is, which at 320px was 85px — and 85px is where
+                      `UGX 537,500` became `UGX 537…`. Here each figure asks for
+                      6rem and grows into whatever is left, so three sit across
+                      when three fit and the third drops to its own line when
+                      they do not. The layout follows the amounts instead of the
+                      amounts being cut to fit the layout. */}
+                  <dl className="border-outline-variant mt-3 flex flex-wrap gap-x-3 gap-y-2 border-t pt-3">
                     <Figure label="Savings" value={m.savings_balance} />
                     <Figure label="Shares" value={m.share_value} />
                     <Figure
@@ -236,7 +250,7 @@ export function MembersBrowser({
                       {/* What they have saved since the first of the month.
                         There is no target beside it, because there is none. */}
                       <td className="p-4">
-                        <span className="text-on-surface tabular font-semibold">
+                        <span className="text-on-surface tabular whitespace-nowrap font-semibold">
                           {formatUGX(m.savings_this_month)}
                         </span>
                         <span className="text-on-surface-variant block text-xs">
@@ -309,11 +323,20 @@ export function MembersBrowser({
   );
 }
 
+/**
+ * One of the three figures under a member in the card list.
+ *
+ * The amount is never truncated. It used to be: at 320px and 390px the three
+ * columns left about 85px each, and `UGX 537,500` was rendered as `UGX 537…`
+ * — a sum a cashier cannot read and could take for a tenth of itself. The
+ * label may still truncate, because a clipped word is recoverable and a
+ * clipped figure is not.
+ */
 function Figure({ label, value, tone }: { label: string; value: unknown; tone?: string }) {
   return (
-    <div className="min-w-0">
+    <div className="min-w-[6rem] flex-1">
       <dt className="text-label-md font-label-md text-on-surface-variant truncate">{label}</dt>
-      <dd className={clsx('text-body-md font-body-md truncate font-semibold', tone ?? 'text-on-surface')}>
+      <dd className={clsx('text-body-md font-body-md font-semibold', tone ?? 'text-on-surface')}>
         <Money value={value} />
       </dd>
     </div>

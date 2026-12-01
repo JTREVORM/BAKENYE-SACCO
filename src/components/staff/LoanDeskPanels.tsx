@@ -21,7 +21,7 @@ export function LoanPortfolioFigures({ pending, live, outstanding, overdue, over
     <section aria-label="Portfolio" className="grid grid-cols-2 gap-gutter lg:grid-cols-4">
       <KpiCard icon="pending_actions" label="Awaiting assessment" value={pending.count ?? 0} tone={(pending.count ?? 0) > 0 ? 'warning' : 'neutral'} />
       <KpiCard icon="payments" label="Active loans" value={live.length} tone="primary" href="/staff/loans" />
-      <KpiCard icon="account_balance" label="Outstanding" value={formatUGX(outstanding)} tone="accent" />
+      <KpiCard icon="account_balance" label="Outstanding" value={<Money value={outstanding} />} tone="accent" />
       <KpiCard
         icon="warning"
         label="In arrears"

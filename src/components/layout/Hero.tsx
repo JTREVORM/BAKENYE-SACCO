@@ -74,6 +74,29 @@ export function HeroShell({
   );
 }
 
+/**
+ * The line that says which dashboard this is.
+ *
+ * It used to be a tracked-uppercase block sitting directly above the `<h1>` —
+ * the "kicker above heading" pattern the detector flags, and a shape this
+ * product uses nowhere else. An earlier pass answered that by deleting the
+ * words, which on the member hero removed "Member Dashboard" outright and lost
+ * real information; that was reverted.
+ *
+ * So the words stay and only the shape changes. A pill is what the heroes
+ * already use for hero metadata — the member number and the status badge sit
+ * a few lines below it — so this reads as the same family instead of as a
+ * borrowed magazine device, and it no longer needs letter-spacing to justify
+ * itself.
+ */
+function HeroKicker({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-label-md text-secondary-fixed-dim inline-flex items-center rounded-full bg-white/10 px-3 py-1 font-semibold ring-1 ring-inset ring-white/20">
+      {children}
+    </p>
+  );
+}
+
 /** The gold rule that sits under every hero headline. */
 function GoldRule({ className }: { className?: string }) {
   return (
@@ -104,9 +127,7 @@ export function BrandHero({
 }) {
   return (
     <HeroShell artwork="landscape" priority aside={figures}>
-      <p className="text-secondary-fixed-dim text-label-md font-semibold uppercase tracking-[0.16em]">
-        {eyebrow}
-      </p>
+      <HeroKicker>{eyebrow}</HeroKicker>
       <h1 className="mt-2 text-[26px] font-bold uppercase leading-[1.12] tracking-tight text-white md:text-[36px]">
         {nameTop}
         <br />
@@ -143,7 +164,7 @@ export function HeroFigures({
               <Icon name={f.icon} size={19} />
             </span>
             <div className="min-w-0 flex-1">
-              <dd className="tabular text-[17px] font-bold leading-tight text-white">{f.value}</dd>
+              <dd className="tabular whitespace-nowrap text-[17px] font-bold leading-tight text-white">{f.value}</dd>
               <dt className="text-label-md font-medium leading-snug text-white/70">{f.label}</dt>
             </div>
             <Icon
@@ -197,16 +218,17 @@ export function WelcomeHero({
         ) : null
       }
     >
-      <p className="text-secondary-fixed-dim text-label-md font-semibold uppercase tracking-[0.16em]">
-        {roleName} Dashboard
-      </p>
+      <HeroKicker>{roleName} Dashboard</HeroKicker>
       <h1 className="mt-2 text-[26px] font-bold leading-[1.15] tracking-tight text-white md:text-[36px]">
         Welcome back, {first}
       </h1>
-      <p className="text-body-lg mt-2 text-white/80">
+      {/* Under the headline, as in `BrandHero`. Trailing the subtitle it was a
+          64px bar with nothing after it, which reads as something unfinished
+          rather than as the brand accent it is. */}
+      <GoldRule className="mt-3" />
+      <p className="text-body-lg mt-3 text-white/80">
         {today} <span className="text-white/50">·</span> {subtitle}
       </p>
-      <GoldRule className="mt-4" />
     </HeroShell>
   );
 }
@@ -231,12 +253,11 @@ export function MemberHero({
 
   return (
     <HeroShell artwork="community" priority>
-      <p className="text-secondary-fixed-dim text-label-md font-semibold uppercase tracking-[0.16em]">
-        Member Dashboard
-      </p>
+      <HeroKicker>Member Dashboard</HeroKicker>
       <h1 className="mt-2 text-[24px] font-bold leading-[1.15] tracking-tight text-white md:text-[32px]">
         Welcome, {first}
       </h1>
+      <GoldRule className="mt-3" />
       <div className="mt-3 flex flex-wrap items-center gap-2.5">
         {memberNo ? (
           <span className="tabular text-label-md rounded-full bg-white/15 px-3 py-1 font-semibold text-white ring-1 ring-inset ring-white/20">
@@ -246,7 +267,6 @@ export function MemberHero({
         {status}
       </div>
       {description ? <p className="mt-4 text-body-lg text-white/85">{description}</p> : null}
-      <GoldRule className="mt-4" />
     </HeroShell>
   );
 }

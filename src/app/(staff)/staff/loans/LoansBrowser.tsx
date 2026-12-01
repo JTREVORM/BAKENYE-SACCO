@@ -150,7 +150,11 @@ export function LoansBrowser({
                     <LoanStatusBadge status={l.status} />
                   </div>
 
-                  <dl className="border-outline-variant mt-3 grid grid-cols-3 gap-2 border-t pt-3">
+                  {/* A wrapping row, not a three-column grid: a third of a 320px card
+                      is 78px, and `UGX 590,000.01` needs 113px, so the grid was
+                      clipping overdue balances to `UGX 590…`. See the identical
+                      note in `MembersBrowser`. */}
+                  <dl className="border-outline-variant mt-3 flex flex-wrap gap-x-3 gap-y-2 border-t pt-3">
                     <Cell label="Principal" value={l.principal} />
                     <Cell label="Outstanding" value={l.outstanding} />
                     <Cell
@@ -267,11 +271,15 @@ export function LoansBrowser({
   );
 }
 
+/**
+ * One of the three figures under a loan. The amount is never truncated —
+ * an overdue balance shown as `UGX 590…` is worse than no figure at all.
+ */
 function Cell({ label, value, tone }: { label: string; value: unknown; tone?: string }) {
   return (
-    <div className="min-w-0">
+    <div className="min-w-[6rem] flex-1">
       <dt className="text-label-md font-label-md text-on-surface-variant truncate">{label}</dt>
-      <dd className={clsx('text-body-md font-body-md truncate font-semibold', tone ?? 'text-on-surface')}>
+      <dd className={clsx('text-body-md font-body-md font-semibold', tone ?? 'text-on-surface')}>
         <Money value={value} />
       </dd>
     </div>

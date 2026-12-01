@@ -30,16 +30,35 @@ export function Money({
   sign?: boolean;
   cents?: boolean;
 }) {
+  // A figure is one word.
+  //
+  // `formatUGX` joins the currency to the digits with an ordinary space, which
+  // is a legal line-break opportunity, so a narrow box splits "UGX" away from
+  // the amount it belongs to. Measured on 11 distinct elements across staff and
+  // member screens — including "UGX 0", which rules out the number merely being
+  // long. `src/lib/money.ts` is a protected file and its output is asserted by
+  // `scripts/money.test.mjs`, so the break is prevented here, in the layer
+  // whose job the rendering is, rather than by changing what the formatter
+  // returns.
+  //
+  // `whitespace-nowrap` is deliberately *not* paired with truncation anywhere:
+  // a clipped amount ("UGX 537…") is worse than a wrapped one, because it can
+  // be misread as a smaller sum. Where a figure will not fit, the container
+  // must give it room — see `MembersBrowser`'s `Figure`.
   if (compact) {
     const { prefix, amount } = formatCompactUGX(value);
     return (
-      <span className={clsx('tabular flex items-baseline', className)}>
+      <span className={clsx('tabular flex items-baseline whitespace-nowrap', className)}>
         <span className="mr-1.5 text-[0.6em] font-semibold opacity-60">{prefix}</span>
         {amount}
       </span>
     );
   }
-  return <span className={clsx('tabular', className)}>{formatUGX(value, { sign, cents })}</span>;
+  return (
+    <span className={clsx('tabular whitespace-nowrap', className)}>
+      {formatUGX(value, { sign, cents })}
+    </span>
+  );
 }
 
 

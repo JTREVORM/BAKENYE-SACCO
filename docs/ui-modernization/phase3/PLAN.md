@@ -77,11 +77,15 @@ sits close enough to §12 that it is yours to approve, not mine to take.
 
 `All` / `Activ` / `Sort` / `[Name ▾]` — the Active chip is clipped against the Sort label.
 
-## P5 — Dashboard tiles cost ~300px each at phone width
+## P5 — ~~Dashboard tiles cost ~300px each at phone width~~ **withdrawn**
 
-One figure and one caption in a 300px-tall card. Three cards fill a phone screen and a half.
-Tightening the mobile rhythm is the part of UI-030's complaint that can be answered without
-touching the scroll architecture.
+I wrote this from a screenshot and it is wrong. The capture was at
+`deviceScaleFactor: 2`, so the 300px I measured with my eye was 150 CSS pixels. Measured
+properly, a KPI card at 390px is **149px** tall with 16px padding, holding an icon, a label, a
+figure and a caption. That is a reasonable density, not a defect, and nothing is changed for it.
+
+Recording the withdrawal rather than quietly dropping it, because an eyeballed number that is
+out by a factor of two is exactly the kind of thing that should not survive into a report.
 
 ## P6 — UI-030, the scroll architecture — **evaluated, not changed (MAJOR)**
 

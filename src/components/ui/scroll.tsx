@@ -407,6 +407,38 @@ export function ScrollRow({
     return (
       <div className={clsx('group relative min-w-0', wrapperClassName)}>
         {viewport}
+        {/* Edge fades.
+         *
+         * Without them a sideways table simply stops: on the staff dashboard
+         * the Recent Transactions panel hides 111px, which cuts the `Status`
+         * heading to `St` and slices every status pill in half down a hard
+         * vertical line. That reads as a rendering fault, not as "there is
+         * more this way" — and the arrow sitting on the same hard edge read as
+         * something covering the data rather than as chrome.
+         *
+         * A fade says the content continues, costs no layout, and gives the
+         * button a surface to sit on. Each side appears only when that side
+         * actually has more, so neither is ever a decoration.
+         *
+         * It is 20px, not the 56px first tried. 56px looked better in
+         * isolation and was wrong here: on a ledger the rightmost column is
+         * the amount, and a wide gradient visibly dimmed the last digits of
+         * `UGX 76,666.67`. Fading a figure to signal that a table scrolls
+         * trades the thing the screen is for against a hint about how to use
+         * it. 20px reaches the cut and not the data.
+         */}
+        {scrollable && !atStart ? (
+          <div
+            aria-hidden="true"
+            className="from-surface pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r to-transparent"
+          />
+        ) : null}
+        {scrollable && !atEnd ? (
+          <div
+            aria-hidden="true"
+            className="from-surface pointer-events-none absolute inset-y-0 right-0 z-10 w-5 bg-gradient-to-l to-transparent"
+          />
+        ) : null}
         {scrollable ? (
           <>
             <ScrollButton

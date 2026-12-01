@@ -312,7 +312,36 @@ in the rest spread, so the trailing `{...rest}` put the caller's value back over
 **11. Major issues requiring approval.** MAJOR-01 (deferred by instruction, untouched) and
 MAJOR-02 (new).
 
-**12–15. Test, accessibility, responsive and functional results.** In the handover; all green.
+**12–15. Test, accessibility, responsive and functional results.**
+
+Static and unit: typecheck, ESLint, production build, `test:money` 23/23, `test:phone` 36/36 —
+all pass. Impeccable detector over 240 source files: **2 findings → 0**.
+
+Functional, nine roles against the isolated stack: **24/24**, including every role landing where
+RBAC says, a signed-out visitor kept out, a member kept out of staff routes, search, the ledger,
+labels on every registration-form control, and **every `aria-describedby` resolving to an element
+that exists (5/5)**.
+
+Responsive: the repository's own nine-width audit **45/45**; 15 representative routes at **320px
+and 390px with no horizontal overflow**.
+
+The 76-route × 3-viewport sweep, before → after:
+
+| Metric | Desktop | Tablet | Mobile |
+| --- | --- | --- | --- |
+| Heading-level skips | 26 → **0** | 26 → **0** | 27 → **0** |
+| Pages with ≠1 `<h1>` | 12 → **0** | 12 → **0** | 11 → **0** |
+| Inputs without a label | 7 → **0** | 7 → **0** | 7 → **0** |
+| Overlapping controls | 91 → **83** | 121 → **111** | 16 → 16 |
+| Page horizontal overflow | 0 → 0 | 0 → 0 | 0 → 0 |
+| Console errors | 0 → 0 | 0 → 0 | 0 → 0 |
+| Routes that stopped rendering | **0** | **0** | **0** |
+
+Text clipping reads 21 → 21, 20 → 20 and 12 → 13. The one increment is the `sr-only` `h1` added
+to `/savings` for mobile — a 1×1 clipping box, which is what `sr-only` is. The comparison tool
+excludes `sr-only` elements, but its element descriptor keeps only the first three class names and
+this element's `sr-only` falls past that, so the exclusion missed it. A metric artefact, not a
+defect.
 
 **16. Scores**, re-derived against the original rubric dimension by dimension, counting only what
 was measured and refusing credit where the dominant problem is untouched.

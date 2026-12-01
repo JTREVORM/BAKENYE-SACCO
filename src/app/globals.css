@@ -87,6 +87,31 @@
     border-radius: 6px;
   }
 
+  /*
+   * ...and a ring that can actually be seen on the navy chrome.
+   *
+   * `colors.primary` is #123a86. Against the rail's gradient — #102e60 at the
+   * top through #061531 at the foot — that measures 1.25:1, where WCAG 2.2
+   * asks 3:1 of a focus indicator. So a keyboard user tabbing through the
+   * navigation had a ring drawn in navy on navy: present in the DOM,
+   * invisible on the screen.
+   *
+   * Worth saying how this was missed, because the lesson is the point. The
+   * keyboard probe reported "40 stops reached; without a visible ring: 0" —
+   * and it was right about what it measured, which is whether an outline
+   * exists. Whether the outline can be SEEN is a different question, and
+   * nothing was asking it until the rail was looked at in a screenshot.
+   *
+   * The gold is the chrome's own accent and reads at 9.8:1 on the darkest
+   * part of that gradient.
+   */
+  /* Both rails carry `data-sidebar` and both drawers are the Navigation
+     dialog, so these two selectors cover staff and member alike. */
+  [data-sidebar] :focus-visible,
+  dialog[aria-label='Navigation'] :focus-visible {
+    outline-color: theme('colors.secondary-fixed-dim');
+  }
+
   /* Money and references read as tabular figures so columns line up. */
   .tabular {
     font-variant-numeric: tabular-nums;

@@ -88,7 +88,13 @@ async function Register({ canSell }: { canSell: boolean }) {
 
   return (
     <div className="mt-6 flex flex-col gap-6">
-      <section className="gap-gutter grid grid-cols-1 sm:grid-cols-3">
+      {/* Three across only where three figures fit.
+          `sm:grid-cols-3` put three cards into the content column from 640px,
+          which between 640 and 1023 leaves each card about 110px of inside
+          width — and `UGX 3.5M` at display size needs 115px, so the total
+          share capital was cut by its own card and read as `UGX 3.5`. The
+          figure is the point of the card; the column count gives way to it. */}
+      <section className="gap-gutter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <div className="bg-primary text-on-primary shadow-pop relative overflow-hidden rounded-xl p-5">
           <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10 blur-xl" />
           <p className="text-label-md font-label-md text-primary-fixed-dim relative z-10">

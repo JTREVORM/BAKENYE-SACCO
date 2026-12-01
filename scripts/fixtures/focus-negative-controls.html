@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus probe negative controls</title>
+<!--
+  Deliberately defective focus indicators.
+
+  The Phase 3 review proved the keyboard probe would accept a ring that was
+  fully transparent, because its test asked whether an outline existed rather
+  than whether it could be seen. These fixtures pin that down: each BAD case
+  must be reported as having NO visible ring, each OK case must be accepted.
+-->
+<style>
+  body { font: 16px system-ui, sans-serif; padding: 20px; }
+  button { display: block; margin: 10px 0; padding: 8px 14px; }
+  /* BAD-F1: Tailwind's `outline-none` — a 2px TRANSPARENT outline. */
+  .bad-transparent-outline:focus { outline: 2px solid transparent; outline-offset: 2px; box-shadow: none; }
+  /* BAD-F2: a shadow that serialises containing "rgb" but is fully transparent. */
+  .bad-transparent-shadow:focus { outline: none; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0); }
+  /* BAD-F3: a ring declared, then overridden by a later box-shadow. */
+  .bad-overridden:focus { outline: none; box-shadow: 0 0 0 2px rgb(18, 58, 134); }
+  .bad-overridden:focus { box-shadow: inset 2px 2px 6px rgba(0,0,0,0); }
+  /* BAD-F4: zero-width outline. */
+  .bad-zero-width:focus { outline: 0 solid rgb(18,58,134); box-shadow: none; }
+
+  /* OK-F1: a real outline. */
+  .ok-outline:focus { outline: 2px solid rgb(18, 58, 134); outline-offset: 2px; }
+  /* OK-F2: a real ring drawn with a shadow. */
+  .ok-shadow:focus { outline: none; box-shadow: 0 0 0 3px rgb(232, 184, 0); }
+</style>
+</head>
+<body>
+<button class="bad-transparent-outline" data-case="BAD-F1" data-expect-detect="noRing">transparent outline</button>
+<button class="bad-transparent-shadow" data-case="BAD-F2" data-expect-detect="noRing">transparent shadow</button>
+<button class="bad-overridden" data-case="BAD-F3" data-expect-detect="noRing">ring overridden by a later shadow</button>
+<button class="bad-zero-width" data-case="BAD-F4" data-expect-detect="noRing">zero-width outline</button>
+<button class="ok-outline" data-case="OK-F1">real outline</button>
+<button class="ok-shadow" data-case="OK-F2">real shadow ring</button>
+</body>
+</html>

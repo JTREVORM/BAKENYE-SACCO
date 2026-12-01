@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money probe negative controls</title>
+<!--
+  Deliberately defective fixtures for the monetary display probe.
+
+  These are NOT application code and must never be imported by it. They exist
+  so the probe can be shown to FAIL on known-bad rendering, which is the only
+  thing that makes a green run on the real application mean anything. A probe
+  that passes correct implementations but cannot detect defective ones is not
+  a release gate.
+
+  Every case below is a defect class that actually reached production in this
+  project, or one the governance names explicitly:
+
+    BAD-1  past the viewport edge          (/staff/shares @768 showed "UGX 10,00")
+    BAD-2  cut by a clipping ancestor      (the registers showed "UGX 537…")
+    BAD-3  text overflowing its own box    (what `whitespace-nowrap` introduced)
+    BAD-4  painted over by an opaque sibling (/profile @320 showed "UGX 426,00")
+    BAD-5  silently shortened by ellipsis
+    BAD-6  the minus sign clipped off a negative amount
+    BAD-7  rendered digits disagree with the underlying value
+
+  And the controls that must NOT trip, because a probe that cries wolf gets
+  ignored, which is how three real losses were waved through:
+
+    OK-1   an ordinary figure with room
+    OK-2   a figure that wraps (ugly, complete — the safe failure)
+    OK-3   a figure past the viewport but inside a horizontal scroller
+    OK-4   a figure overlapped by a TRANSPARENT sibling
+    OK-5   zero, a small amount, and a fractional amount
+    OK-6   a long figure in a generous container
+-->
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 16px; background: #eef2f9; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #5a6782; margin: 20px 0 6px; }
+  .case { background: #fff; border: 1px solid #dde4ef; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+  .tag { font-size: 11px; color: #5a6782; display: block; margin-bottom: 4px; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  .narrow-clip { width: 72px; overflow: hidden; white-space: nowrap; }
+  .narrow-nowrap { width: 72px; white-space: nowrap; }
+  .ellipsis { width: 72px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .row { display: flex; gap: 0; }
+  .cell { width: 72px; }
+  .opaque { background: #fff; position: relative; z-index: 2; }
+  .seethrough { background: transparent; position: relative; z-index: 2; }
+  .scroller { width: 140px; overflow-x: auto; }
+  .wide { width: 320px; }
+  .offscreen-host { width: 100%; overflow: visible; }
+  .pushed { margin-left: calc(100vw - 60px); white-space: nowrap; }
+  .clip-left { width: 72px; overflow: hidden; direction: rtl; text-align: left; }
+</style>
+</head>
+<body>
+
+<h2>Must be detected</h2>
+
+<div class="case"><span class="tag">BAD-1 past the viewport edge</span>
+  <div class="offscreen-host"><span class="money pushed" data-case="BAD-1" data-expect-detect="clipped">UGX 10,000</span></div>
+</div>
+<div class="case"><span class="tag">BAD-1b pushed beyond the right edge, page does not scroll</span>
+  <div class="offscreen-host"><span class="money pushed" data-case="BAD-1b" data-expect-detect="clipped">UGX 1,815,000</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-2 cut by a clipping ancestor</span>
+  <div class="narrow-clip"><span class="money" data-case="BAD-2" data-expect-detect="clipped">UGX 537,500</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-3 text overflowing its own box (nowrap)</span>
+  <div class="narrow-nowrap"><span class="money" data-case="BAD-3" data-expect-detect="escapes">UGX 104,568,166.69</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-4 painted over by an opaque sibling</span>
+  <div class="row">
+    <div class="cell" style="white-space:nowrap"><span class="money" data-case="BAD-4" data-expect-detect="clipped">UGX 426,000</span></div>
+    <div class="cell opaque">Shares</div>
+  </div>
+</div>
+
+<div class="case"><span class="tag">BAD-5 silently shortened by ellipsis</span>
+  <div class="ellipsis"><span class="money" data-case="BAD-5" data-expect-detect="clipped">UGX 2,503,333.31</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-6 minus sign clipped off a negative amount</span>
+  <div class="clip-left"><span class="money" data-case="BAD-6" data-expect-detect="clipped">-UGX 1,966,666.66</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-7 rendered digits disagree with the underlying value</span>
+  <div><span class="money" data-case="BAD-7" data-expect-detect="wrongDigits" data-money-expected="UGX 426,000">UGX 42,600</span></div>
+</div>
+
+<div class="case"><span class="tag">BAD-8 compact figure clipped by its own card (currency in a child span)</span>
+  <div class="narrow-clip"><span class="money" data-case="BAD-8" data-expect-detect="clipped"><span>UGX</span>3.5M</span></div>
+</div>
+
+<h2>Must NOT be detected</h2>
+
+<div class="case"><span class="tag">OK-1 ordinary figure with room</span>
+  <div class="wide"><span class="money" data-case="OK-1">UGX 537,500</span></div>
+</div>
+<div class="case"><span class="tag">OK-2 wraps — ugly but complete</span>
+  <div class="cell"><span class="money" data-case="OK-2">UGX 104,568,166.69</span></div>
+</div>
+<div class="case"><span class="tag">OK-3 past the viewport but inside a horizontal scroller</span>
+  <div class="scroller"><div style="width:420px;white-space:nowrap"><span class="money" data-case="OK-3">UGX 54,553,166.69</span></div></div>
+</div>
+<div class="case"><span class="tag">OK-4 overlapped by a TRANSPARENT sibling</span>
+  <div class="row">
+    <div class="cell" style="white-space:nowrap"><span class="money" data-case="OK-4">UGX 426,000</span></div>
+    <div class="cell seethrough">&nbsp;</div>
+  </div>
+</div>
+<div class="case"><span class="tag">OK-5 zero, small, fractional</span>
+  <div class="wide">
+    <span class="money" data-case="OK-5a">UGX 0</span> ·
+    <span class="money" data-case="OK-5b">UGX 500</span> ·
+    <span class="money" data-case="OK-5c">UGX 0.02</span>
+  </div>
+</div>
+<div class="case"><span class="tag">OK-7 compact figure with room</span>
+  <div class="wide"><span class="money" data-case="OK-7"><span>UGX</span>3.5M</span></div>
+</div>
+<div class="case"><span class="tag">OK-6 long figure, generous container</span>
+  <div class="wide"><span class="money" data-case="OK-6" data-money-expected="UGX 104,568,166.69">UGX 104,568,166.69</span></div>
+</div>
+
+</body>
+</html>

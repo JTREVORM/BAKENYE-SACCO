@@ -1218,6 +1218,30 @@ the governance says the existing design wins until someone decides otherwise. Re
 | "11 checkbox sites" | **10**, in 8 files. Verified: `grep -ro border-control-border src/ \| wc -l` |
 | `tailwind.config.ts` asserted "text colours are used at full opacity" — false at 33 sites | Rewritten to state the real rule and the one exception, with the measured range (4.93–9.19:1) |
 
+## Phase 3 additions
+
+| ID | Severity | Finding | Status |
+| --- | --- | --- | --- |
+| UI-041 | MINOR | `/staff/admin` Recent Transactions hid 111px of an 838px table in a 727px viewport: the `Status` heading cut to `St`, every status pill sliced in half down a hard vertical line, and the scroll arrow sitting on the same hard edge | **Fixed** — overlay scrollers fade 20px at whichever edge still has content (`ui/scroll.tsx`). 20px, not 56px: the wider gradient dimmed the last digits of `UGX 76,666.67` |
+| UI-042 | **MAJOR by impact** | The currency was breaking onto its own line on 11 distinct elements, including `UGX 0` — and in the member and loan registers the figure was **truncated** to `UGX 537…`, which a cashier can read as a tenth of the real sum | **Fixed.** `formatUGX` joins currency and digits with a breaking space and `money.ts` is protected, so the break is prevented in the presentation layer. Registers use a wrapping row instead of a fixed three-column grid. 13 defect groups → 1 |
+| UI-043 | **MAJOR** | The focus ring was `colors.primary` (#123a86) on the navy rail (#102e60 → #061531): **1.25:1**, where WCAG 2.2 requires 3:1 of a focus indicator. A keyboard user crossing the navigation had a ring present in the DOM and invisible on screen | **Fixed** — both rails and both drawers take the chrome's gold: 7.14:1 at worst, 9.74:1 at best. Found by *looking* at a screenshot; the keyboard probe had reported "without a visible ring: 0", which was true of whether an outline exists and silent on whether it can be seen |
+| UI-044 | MINOR | `/staff/members` at 320px squeezed the status chips into 126px, cutting `Active` to `Activ` against the sort control | **Fixed** — the chips hold a 160px basis so the sort control wraps to its own line |
+| UI-045 | MINOR | The staff rail carried a second copy of the crest, under a *different* tagline from the lockup above it: `brand.motto` at the top, a hardcoded "Stronger Members, Brighter Futures" at the foot | **Fixed** — both phrases kept, duplicate mark removed, plaque now one line |
+| UI-046 | MINOR | The member statement rendered its money columns by hand with no `nowrap`, so `UGX 12,000` sat on two lines **in a printed financial record**; `/staff/shares` and the finance account cards did the same | **Fixed** |
+| UI-047 | MINOR | The PWA install offer takes the screen and the focus immediately after every sign-in, and will land on a cashier mid-entry | **Partly fixed** — it now waits while a field has focus, or the tab is hidden. *Whether it should appear at all on a staff sign-in is a product decision, not mine* |
+| UI-048 | INF | The member rail offers **Sign out**; staff must find it in the header dropdown, and the staff mobile drawer has no sign-out at all | **Recorded, not changed.** Adding an auth control to the staff rail sits close enough to Phase 3 §12 that it is yours to approve |
+| UI-029 | — | Reassessed as authorized. The gold rail marker **stays**: two dashboard CSS modules draw and depend on it, and removing it once produced gold-on-gold at 1.16:1 on five staff screens. The hero kicker keeps its words and changes shape — a pill, which the heroes already use for metadata — because the earlier removal deleted "Member Dashboard" and lost information | **Resolved** |
+| UI-030 | MAJOR | The document still does not scroll on any authenticated route: `/staff` holds 5,870px in a 779px pane at 390×844. Costs Android Chrome's collapsing URL bar on every member screen | **Evaluated, not changed** — see `phase3/UI-030-EVALUATION.md`. Architectural, so it needs your approval |
+| MAJOR-02 | MAJOR | The sign-in screen's separate visual language | **Resolved visually.** `login.module.css` only; no change to the form, its action, its fields, its redirect or any auth code. Every text pair now meets its contrast floor at 1440 and 390 (lowest 4.84:1) |
+
+### Withdrawn after measurement
+
+| ID | Claim | Why withdrawn |
+| --- | --- | --- |
+| P5 (plan item, never an issue ID) | "Dashboard tiles cost ~300px each at phone width" | Read off a 2× screenshot. Measured, a KPI card at 390px is **149px**. Recorded rather than quietly dropped |
+
+---
+
 ### Accepted, not fixed — recorded for a later phase
 
 | ID | Finding | Why not now |

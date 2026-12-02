@@ -290,6 +290,20 @@ export const moneyProbe = () => {
       }
     }
 
+    // (g) misleadingly abbreviated.
+    //
+    //     `UGX3.5M` for 3,450,000 overstates by 50,000, and when a sibling
+    //     screen shows the same quantity exactly, a reader has two different
+    //     numbers for one fact. The standard bans it outright, and the ban had
+    //     no check behind it — which is how four screens kept shipping rounded
+    //     figures after the overview stopped.
+    //
+    //     A chart axis is the documented exception: its scale is labelled and
+    //     abbreviating it is conventional, so anything inside an <svg> is left
+    //     alone.
+    const inChart = !!el.closest('svg');
+    const abbreviated = !inChart && /[KMB]$/.test(text.replace(/\s+$/, ''));
+
     // (f) the rendered digits disagree with the underlying value, where the
     //     DOM states it. A figure can be perfectly laid out and still wrong.
     const expected = el.getAttribute('data-money-expected');
@@ -354,6 +368,7 @@ export const moneyProbe = () => {
       eyeReason,
       signLost,
       wrongDigits,
+      abbreviated,
       expected: expected || undefined,
       escapesParent: escapesParent > 1 ? escapesParent : 0,
       escapesFrame: escapesFrame > 1 ? escapesFrame : 0,
@@ -372,7 +387,7 @@ export const moneyProbe = () => {
   // cannot see one.
   const seen = new Map();
   for (const r of out) {
-    const k = [r.cls, r.caseId, r.text, r.clipped, r.reason, r.needsEye, r.split, r.tiny, r.signLost, r.wrongDigits, r.escapesParent > 0, r.escapesFrame > 0]
+    const k = [r.cls, r.caseId, r.text, r.clipped, r.reason, r.needsEye, r.split, r.tiny, r.signLost, r.wrongDigits, r.abbreviated, r.escapesParent > 0, r.escapesFrame > 0]
       .join('|');
     if (!seen.has(k)) seen.set(k, { ...r, count: 1 });
     else seen.get(k).count += 1;

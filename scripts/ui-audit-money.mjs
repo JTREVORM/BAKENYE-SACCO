@@ -115,7 +115,7 @@ async function run() {
           await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
           await settle(page);
           const rows = await page.evaluate(probe);
-          const bad = rows.filter((r) => r.clipped || r.split || r.tiny || r.escapesParent || r.escapesFrame || r.wrongDigits || r.needsEye);
+          const bad = rows.filter((r) => r.clipped || r.split || r.tiny || r.escapesParent || r.escapesFrame || r.wrongDigits || r.needsEye || r.abbreviated);
           report.push({ audience: audience.label, width: name, route, amounts: rows.length, defects: bad });
           const flag = bad.length ? `${bad.length} DEFECT` : 'ok';
           console.log(`${audience.label} @${name} ${route.padEnd(22)} ${String(rows.length).padStart(3)} amounts  ${flag}`);

@@ -70,7 +70,7 @@ const browser = await chromium.launch({
     // deterministic on this product, so it is reported for a person to confirm
     // rather than failing a build. The control still has to prove the probe
     // can see it.
-    const detected = !!row && (row.clipped || row.wrongDigits || row.escapesParent || row.escapesFrame || row.signLost || row.needsEye);
+    const detected = !!row && (row.clipped || row.wrongDigits || row.escapesParent || row.escapesFrame || row.signLost || row.needsEye || row.abbreviated);
     const how = detected
       ? (row.reason || row.eyeReason || (row.wrongDigits ? 'digits disagree with the stated value' : 'overflows its box'))
       : 'NOT DETECTED';
@@ -80,7 +80,7 @@ const browser = await chromium.launch({
   console.log('\nMoney probe — positive controls (each MUST NOT be detected):');
   for (const c of cases.filter((x) => !x.expect)) {
     const row = byCase.get(c.id);
-    const flagged = !!row && (row.clipped || row.wrongDigits || row.signLost || row.needsEye);
+    const flagged = !!row && (row.clipped || row.wrongDigits || row.signLost || row.needsEye || row.abbreviated);
     check(`${c.id}  "${c.text}"`, !flagged, flagged ? `false positive: ${row.reason || 'wrongDigits'}` : 'correctly clean');
   }
   await ctx.close();

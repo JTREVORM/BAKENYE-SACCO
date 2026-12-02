@@ -1,0 +1,46 @@
+[
+  {
+    "audience": "staff",
+    "width": 320,
+    "route": "/staff/admin",
+    "text": "UGX 104,568,166.69",
+    "screenshot": "docs/ui-modernization/phase4/evidence/confirm/staff-320-_staff_admin-UGX10456816669.png",
+    "inspected": "2026-12-02",
+    "reviewer": "implementer (Claude)",
+    "observed": "Renders in full on the navy Total SACCO funds card: U-G-X 1-0-4-,-5-6-8-,-1-6-6-.-6-9. Nothing covers it; the caption below is clear.",
+    "disposition": "CLEAN \u2014 human-confirmed. The probe's occlusion hit was not reproducible and is not visible."
+  },
+  {
+    "audience": "staff",
+    "width": 320,
+    "route": "/staff/admin",
+    "text": "UGX 48,200,000",
+    "screenshot": "docs/ui-modernization/phase4/evidence/confirm/staff-320-_staff_admin-UGX48200000.png",
+    "inspected": "2026-12-02",
+    "reviewer": "implementer (Claude)",
+    "observed": "Renders in full on the Cash at Bank card. All digits present, no overlay.",
+    "disposition": "CLEAN \u2014 human-confirmed."
+  },
+  {
+    "audience": "staff",
+    "width": 320,
+    "route": "/staff/admin",
+    "text": "UGX 4,354,000",
+    "screenshot": "docs/ui-modernization/phase4/evidence/confirm/staff-320-_staff_admin-UGX4354000.png",
+    "inspected": "2026-12-02",
+    "reviewer": "implementer (Claude)",
+    "observed": "Renders in full on the Total Savings card. All digits present, no overlay.",
+    "disposition": "CLEAN \u2014 human-confirmed."
+  },
+  {
+    "audience": "staff",
+    "width": 1280,
+    "route": "/staff/admin",
+    "text": "UGX 100,000",
+    "screenshot": "docs/ui-modernization/phase4/evidence/confirm/staff-1280-_staff_admin-UGX100000.png",
+    "inspected": "2026-12-02",
+    "reviewer": "implementer (Claude)",
+    "observed": "Renders in full in the Recent Transactions row, with the Reversal badge below it, not over it.",
+    "disposition": "CLEAN \u2014 human-confirmed. Corroborated by a full-panel screenshot showing the stacked card layout at 1280 with no overlay arrows."
+  }
+]

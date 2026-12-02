@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { clsx } from '@/lib/clsx';
+import { SignOutControl } from './SignOutControl';
 import { Icon } from '@/components/ui/primitives';
 import { ScrollArea } from '@/components/ui/scroll';
 import { MEMBER_NAV, MEMBER_MORE_NAV } from '@/lib/rbac';
@@ -146,17 +147,7 @@ export function MemberDrawer({ unreadCount = 0, homeActive = false }: { unreadCo
         </nav>
 
         <div className="shrink-0 border-t border-white/10 p-3">
-          {/* A plain form posting to the server action, so the drawer never
-                needs the Supabase browser SDK. */}
-          <form method="post" action="/auth/signout">
-            <button
-              type="submit"
-              className="text-button-text flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              <Icon name="logout" size={20} filled={false} />
-              Sign out
-            </button>
-          </form>
+          <SignOutControl surface="rail" />
         </div>
       </div>
     </dialog>

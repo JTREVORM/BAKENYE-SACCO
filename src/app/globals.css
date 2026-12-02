@@ -216,6 +216,25 @@
    * clearer than a specificity ladder that has to be re-derived by whoever
    * reads this next.
    */
+  /*
+   * Checkboxes and radios meet the WCAG 2.2 AA target size.
+   *
+   * They were hand-rolled at `h-5 w-5` — 20px — in a dozen files, which is
+   * 126 of the ~130 target-size findings in this product and the single
+   * largest accessibility defect outstanding since Phase 1. SC 2.5.8 asks for
+   * 24x24 CSS pixels.
+   *
+   * Set here rather than edited at each call site so it cannot drift back and
+   * so a checkbox written tomorrow is correct by default. 24px is the
+   * standard size for these controls and costs no meaningful density; this is
+   * not a blanket enlargement of every control, which would.
+   */
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+  }
+
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {

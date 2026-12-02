@@ -37,10 +37,10 @@
     "label": "hero kicker pill over photograph",
     "route": "/staff/admin",
     "need": 4.5,
-    "ratio": 13.81,
-    "textPixels": 5777,
-    "groundPixels": 123247,
-    "coverage": 4.5,
+    "ratio": 13.82,
+    "textPixels": 6233,
+    "groundPixels": 122791,
+    "coverage": 4.8,
     "pass": true
   },
   {
@@ -59,10 +59,10 @@
     "label": "Sign In button label on gradient",
     "route": "/login",
     "need": 4.5,
-    "ratio": 12.41,
-    "textPixels": 1478,
-    "groundPixels": 106402,
-    "coverage": 1.4,
+    "ratio": 15.18,
+    "textPixels": 4496,
+    "groundPixels": 114224,
+    "coverage": 3.8,
     "pass": true
   },
   {
@@ -93,10 +93,10 @@
     "label": "hero kicker pill over photograph",
     "route": "/staff/admin",
     "need": 4.5,
-    "ratio": 10.64,
-    "textPixels": 3151,
-    "groundPixels": 56041,
-    "coverage": 5.3,
+    "ratio": 10.79,
+    "textPixels": 3372,
+    "groundPixels": 55820,
+    "coverage": 5.7,
     "pass": true
   },
   {
@@ -115,10 +115,10 @@
     "label": "Sign In button label on gradient",
     "route": "/login",
     "need": 4.5,
-    "ratio": 12.41,
-    "textPixels": 1700,
-    "groundPixels": 73820,
-    "coverage": 2.3,
+    "ratio": 15.29,
+    "textPixels": 3496,
+    "groundPixels": 62224,
+    "coverage": 5.3,
     "pass": true
   }
 ]

@@ -9,6 +9,7 @@ import overviewStyles from '@/components/staff/OverviewDashboard.module.css';
 import staffStyles from '@/components/staff/StaffDashboard.module.css';
 import { Sidebar } from './Sidebar';
 import { SkipLink } from './SkipLink';
+import { SignOutControl } from './SignOutControl';
 import { ScrollArea } from '@/components/ui/scroll';
 import { clsx } from '@/lib/clsx';
 import { Icon, Avatar } from '@/components/ui/primitives';
@@ -244,18 +245,7 @@ function AccountMenu({
             {showSettings ? <MenuLink href="/staff/settings" icon="settings" label="Settings" /> : null}
           </div>
           <div className="border-t border-outline-variant/70 p-1.5">
-            {/* A form posting to the server action, so the shell never pulls
-                the Supabase browser SDK into its bundle. */}
-            <form method="post" action="/auth/signout">
-              <button
-                type="submit"
-                role="menuitem"
-                className="flex h-11 w-full items-center gap-3 rounded-full px-3 text-left text-body-md font-medium text-error transition-colors hover:bg-error-container"
-              >
-                <Icon name="logout" size={19} />
-                Sign out
-              </button>
-            </form>
+            <SignOutControl surface="menu" />
           </div>
         </div>
       ) : null}

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { AuthShell } from '@/components/auth/AuthShell';
-import { Icon } from '@/components/ui/primitives';
+import { LoginScene } from '@/app/(auth)/login/LoginScene';
 import { getSessionUser } from '@/lib/auth';
 import { landingPath } from '@/lib/rbac';
 import { getRules } from '@/lib/settings';
@@ -27,17 +26,17 @@ export default async function ChangePasswordPage() {
   const first = user.fullName.trim().split(/\s+/)[0];
 
   return (
-    <AuthShell>
-      <div className="bg-surface rounded-[32px] p-5 shadow-neu-lg sm:p-8">
-        <Icon name="key" size={30} className="text-primary" filled={false} />
-        <h1 className="text-on-surface mt-3 text-[26px] font-extrabold leading-tight tracking-tight sm:text-[30px]">
-          Choose your password
-        </h1>
-        <p className="text-on-surface-variant mt-2 text-[14px] leading-relaxed sm:text-[15px]">
-          Welcome, {first}. You signed in with a temporary password from the SACCO. Choose your own now -
-          nobody at the SACCO will know it.
-        </p>
-        <p className="text-on-surface-variant mt-2 text-[13px]">
+    // The same signed-out presentation as sign-in. This page used `AuthShell`,
+    // a second split-screen with its own navy panel and 21 more raw hexes, so
+    // the two screens a member sees before they are signed in looked like two
+    // different products. `LoginScene` supplies the card, the heading and the
+    // security note; this page supplies its own body.
+    <LoginScene
+      heading="Choose your password"
+      introduction={`Welcome, ${first}. You signed in with a temporary password from the SACCO. Choose your own now — nobody at the SACCO will know it.`}
+    >
+      <div>
+        <p className="text-body-md text-on-surface-variant">
           {user.memberNo ? (
             <>
               From now on, sign in with <span className="font-mono">{user.memberNo}</span> or your phone
@@ -53,12 +52,12 @@ export default async function ChangePasswordPage() {
         <form method="post" action="/auth/signout" className="mt-4 text-center">
           <button
             type="submit"
-            className="text-on-surface-variant h-touch-target-min text-[13px] font-semibold hover:text-primary"
+            className="text-on-surface-variant min-h-touch-target-min text-button-text hover:text-primary"
           >
             Not you? Sign out
           </button>
         </form>
       </div>
-    </AuthShell>
+    </LoginScene>
   );
 }

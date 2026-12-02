@@ -1,0 +1,17 @@
+{
+  "/staff/members/[id]": "/staff/members/4e5f69a2-178f-412c-a8e5-1ce0e7e35c63",
+  "/staff/loans/products/[id]": "/staff/loans/products/61889aa5-0da0-410b-95a3-8d75714fdeff",
+  "/staff/loans/[id]": "/staff/loans/4b38602e-2d15-4e60-a3b7-19988b20656b",
+  "/staff/transactions/[id]": "/staff/transactions/9f031b2c-e20a-4695-806f-0d4276662a23",
+  "/staff/finance/[type]": "/staff/finance/cash",
+  "/dev/preview/staff/[dashboard]": "/dev/preview/staff/admin",
+  "/loans/[id]": "/loans/4b38602e-2d15-4e60-a3b7-19988b20656b",
+  "/transactions/[id]": "/transactions/9f031b2c-e20a-4695-806f-0d4276662a23",
+  "[id]": "4e5f69a2-178f-412c-a8e5-1ce0e7e35c63",
+  "[[...path]]": "x",
+  "[dashboard]": "admin",
+  "[type]": "cash",
+  "/staff/members/[id]/edit": "/staff/members/4e5f69a2-178f-412c-a8e5-1ce0e7e35c63/edit",
+  "/staff/members/[id]/ledger": "/staff/members/4e5f69a2-178f-412c-a8e5-1ce0e7e35c63/ledger",
+  "/staff/loans/[id]/repay": "/staff/loans/4b38602e-2d15-4e60-a3b7-19988b20656b/repay"
+}

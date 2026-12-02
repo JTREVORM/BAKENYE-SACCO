@@ -12,7 +12,9 @@ export function RecoverySupport() {
           meeting a 28px corner has its ends clipped by the curve, and the
           colour it was drawn in (#bf9644) matched no token in the system. The
           card's own ring and shadow close the shape without it. */}
-      <article className="mt-6 rounded-3xl bg-surface p-6 shadow-card sm:p-8" aria-labelledby="login-heading">
+      {/* Not a card. `LoginScene` already renders the surface this sits on, and
+          a card inside a card is two boxes deep for one piece of content. */}
+      <div>
         <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-background text-on-surface">
           <Icon name="lock" size={28} />
         </span>
@@ -25,7 +27,7 @@ export function RecoverySupport() {
         <Link href="/login" className="bg-ink hover:bg-ink-soft focus-visible:outline-ink mt-7 flex min-h-touch-target-primary items-center justify-center gap-2 rounded-full px-4 py-3 font-semibold text-white transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
           <Icon name="arrow_back" size={20} />Back to Sign In
         </Link>
-      </article>
+      </div>
     </LoginScene>
   );
 }

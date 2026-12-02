@@ -10,6 +10,7 @@ import { ScrollArea } from '@/components/ui/scroll';
 import type { NavItem } from '@/lib/rbac';
 import { useBrand } from '@/components/brand/BrandProvider';
 import { RailBackdrop } from './RailBackdrop';
+import { SignOutControl } from './SignOutControl';
 import { splitName } from '@/lib/sacco-brand';
 import { useMobileNavigationDialog } from '@/components/ui/useMobileNavigationDialog';
 
@@ -218,6 +219,16 @@ export function Sidebar({
           <RailBackdrop />
           <BrandLockup onClose={onClose} />
           {navList(false)}
+          {/* UI-048, the discoverability half.
+              A staff user on a phone had no way to sign out from here: they
+              had to close the drawer, find the avatar in the header and open a
+              dropdown, while a member signing out from their drawer had the
+              control in front of them. This posts to the same
+              `/auth/signout` form the header menu already posts to — a second
+              route to an existing action, not a change to the action. */}
+          <div className="shrink-0 border-t border-white/10 p-3">
+            <SignOutControl surface="rail" />
+          </div>
           <SidebarFooter />
         </div>
       </dialog>

@@ -71,7 +71,7 @@ export default async function StaffProfilePage() {
         <ChangePasswordForm />
       </section>
 
-      <SignOutButton label="Sign out" />
+      <SignOutButton />
     </div>
   );
 }

@@ -1,0 +1,484 @@
+[
+  {
+    "role": "super_admin",
+    "width": 390,
+    "route": "/staff",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 5015,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 390,
+    "route": "/staff/admin",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 3759,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 390,
+    "route": "/staff/members",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1463,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto no-scrollbar flex gap-2",
+        "y": 0,
+        "x": 326
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 390,
+    "route": "/staff/transactions",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1366,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto no-scrollbar flex gap-2",
+        "y": 0,
+        "x": 318
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 390,
+    "route": "/staff/finance/ledger",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 3359,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto no-scrollbar flex gap-2",
+        "y": 0,
+        "x": 1230
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 390,
+    "route": "/staff/reports",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 2962,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 1440,
+    "route": "/staff",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1930,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto",
+        "y": 0,
+        "x": 107
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto",
+        "y": 0,
+        "x": 74
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 1440,
+    "route": "/staff/admin",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1209,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto",
+        "y": 0,
+        "x": 111
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 1440,
+    "route": "/staff/members",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-dark space-y-0.5",
+        "y": 79,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 598,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 1440,
+    "route": "/staff/transactions",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1354,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 1440,
+    "route": "/staff/finance/ledger",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-dark space-y-0.5",
+        "y": 479,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1311,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto",
+        "y": 0,
+        "x": 290
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "super_admin",
+    "width": 1440,
+    "route": "/staff/reports",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter p-contain",
+        "y": 1189,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 390,
+    "route": "/",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 1601,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [
+      {
+        "tag": "header",
+        "cls": "fixed left-0 top-0 z-50 w-full bg-surface/95 pt-safe s",
+        "y": 0,
+        "x": 0,
+        "position": "fixed",
+        "z": "50"
+      }
+    ],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 390,
+    "route": "/savings",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 1567,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [
+      {
+        "tag": "header",
+        "cls": "fixed left-0 top-0 z-50 w-full bg-surface/95 pt-safe s",
+        "y": 0,
+        "x": 0,
+        "position": "fixed",
+        "z": "50"
+      }
+    ],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 390,
+    "route": "/statements",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 653,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto no-scrollbar flex gap-2",
+        "y": 0,
+        "x": 108
+      }
+    ],
+    "nestedY": [],
+    "pinned": [
+      {
+        "tag": "header",
+        "cls": "fixed left-0 top-0 z-50 w-full bg-surface/95 pt-safe s",
+        "y": 0,
+        "x": 0,
+        "position": "fixed",
+        "z": "50"
+      }
+    ],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 390,
+    "route": "/transactions",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 813,
+        "x": 0
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 overflow-x-auto no-scrollbar flex gap-2",
+        "y": 0,
+        "x": 318
+      }
+    ],
+    "nestedY": [],
+    "pinned": [
+      {
+        "tag": "header",
+        "cls": "fixed left-0 top-0 z-50 w-full bg-surface/95 pt-safe s",
+        "y": 0,
+        "x": 0,
+        "position": "fixed",
+        "z": "50"
+      }
+    ],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 1440,
+    "route": "/",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 594,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 1440,
+    "route": "/savings",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 1108,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 1440,
+    "route": "/statements",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 709,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  },
+  {
+    "role": "member",
+    "width": 1440,
+    "route": "/transactions",
+    "documentScrolls": false,
+    "documentHeight": 844,
+    "viewport": 844,
+    "scrollers": [
+      {
+        "tag": "div",
+        "cls": "min-h-0 flex-1 overflow-y-auto scroll-gutter safe-pt s",
+        "y": 789,
+        "x": 0
+      }
+    ],
+    "nestedY": [],
+    "pinned": [],
+    "offscreenFocus": 0
+  }
+]

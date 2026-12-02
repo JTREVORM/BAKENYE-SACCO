@@ -30,7 +30,6 @@ import { BrandHero } from '@/components/layout/Hero';
 import { RecentTransactions } from '@/components/staff/RecentTransactions';
 import { FinancialActivity } from '@/components/staff/FinancialActivity';
 import { FundsStrip } from '@/components/finance/FundsStrip';
-import { ScrollArea } from '@/components/ui/scroll';
 import { daysUntil, formatAgo, formatDate, toISODate, LOAN_STATUS_LABELS } from '@/lib/format';
 import { formatUGX, toNumber } from '@/lib/money';
 import { clsx } from '@/lib/clsx';
@@ -610,7 +609,6 @@ async function RecentActivity() {
       title="Recent Activity"
       icon="history"
       action={<ViewAllLink href="/staff/audit" />}
-      className="max-h-[520px]"
       padded={false}
       bodyClassName="flex min-h-0 flex-col"
     >
@@ -622,7 +620,16 @@ async function RecentActivity() {
           description="Member registrations, savings and loan decisions will appear here."
         />
       ) : (
-        <ScrollArea controls="edge" wrapperClassName="min-h-0 flex-1" className="p-5">
+        /* UI-030, the one genuine nested-scroller defect the investigation
+           found. This panel capped itself at 520px and scrolled internally —
+           inside the page scroller — so a wheel gesture over it was trapped
+           for 77px before the page resumed. It was clipping a list that is
+           already bounded: the query fetches exactly 8 rows and "View all"
+           goes to the full audit log. The bound is the row count, not a pixel
+           height, so the cap and the inner scroller are gone and the page is
+           the only thing that scrolls here. Measured after: 0 nested
+           scrollers on /staff at 390 and 1440. */
+        <div className="p-5">
           <ol className="space-y-0">
           {rows.map((a, i) => (
             <li key={a.id} className="flex gap-3.5">
@@ -648,7 +655,7 @@ async function RecentActivity() {
             </li>
             ))}
           </ol>
-        </ScrollArea>
+        </div>
       )}
     </Panel>
   );
